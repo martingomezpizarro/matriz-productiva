@@ -560,6 +560,11 @@ const TEC = {
     hitos:[["24-nov-2026","YPF presenta la solicitud de adhesión al RIGI, la segunda del «Hub Norte»"]],
     nota:"Área Narambuena, en el norte de Vaca Muerta.",
     src:["seFrac","ypfNaramb"] }),
+  "og-gprk": VM({ prod:OIL,
+    nums:[["Inversión declarada","Más de US$ 1.000 M (solicitud RIGI)","gprkRIGI"],["Producción","De ≈ 1.500 a ≈ 20.000 bbl/d en tres años (objetivo)","gprkRIGI"],["Inversión 2026 en Loma Jarillosa Este","US$ 80–100 M (estimada)","gprkRIGI"],["Compra a Pluspetrol","US$ 115 M por los dos bloques","gprkAcq"],["Participaciones","GeoPark 100% en Loma Jarillosa Este y 95% en Puesto Silva Oeste (operador) · GyP 5% en Puesto Silva Oeste","gprkAcq"]],
+    hitos:[["16-oct-2025","GeoPark cierra la compra a Pluspetrol y toma la operación de los dos bloques"],["mar-2026","Empieza la perforación de los primeros pozos en Loma Jarillosa Este"],["may-2026","GeoPark y GyP piden el RIGI para el desarrollo integrado de los dos bloques"],["1-dic-2026","El Ministerio de Economía anuncia la aprobación del Comité Evaluador (resolución pendiente)"]],
+    nota:"Bloques Loma Jarillosa Este y Puesto Silva Oeste, en la ventana de petróleo de Vaca Muerta, en el límite con Río Negro.",
+    src:["seFrac","gprkAcq","gprkRIGI"] }),
   "og-arglng": {
     met:"GNL integrado: gas de Vaca Muerta tratado en tierra, llevado por gasoductos dedicados a la costa y licuado a −162 °C en buques de licuefacción flotantes (FLNG) amarrados frente a la costa.",
     proc:["Perforación y terminación de pozos no convencionales en Neuquén","Plantas de tratamiento de gas","Trenes de fraccionamiento de líquidos","Gasoductos dedicados hasta el Golfo San Matías","Pretratamiento y licuefacción a bordo de los FLNG","Almacenaje a bordo y carga de buques metaneros (transferencia barco a barco)"],

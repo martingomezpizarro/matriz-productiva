@@ -218,4 +218,5 @@ Object.assign(SRC, {
   aldePR25:{ t:"Aldebaran Resources – Comunicado de la PEA de Altar (30-oct-2025)", u:"https://wp-aldebaranresources-2023.s3.ca-central-1.amazonaws.com/media/2025/10/29162541/2025-Oct-30-PRESS-PEA-FINAL-R.pdf" },
   celASX26:{ t:"Challenger Gold – Prefactibilidad de Hualilán (ASX, 18-may-2026)", u:"https://announcements.asx.com.au/asxpdf/20260518/pdf/06zpms1stxbw15.pdf" },
   frdPR26: { t:"Fredonia Mining – Resultados de la PEA de El Dorado Monserrat (31-ago-2026)", u:"https://www.taiwannews.com.tw/news/6431100" },
+  gprkAcq: { t:"GeoPark – Comunicado: cierre de la compra de Loma Jarillosa Este y Puesto Silva Oeste a Pluspetrol (16-oct-2025)", u:"https://www.geo-park.com/press_releases/geopark-completes-acquisition-in-vaca-muerta-and-initiates-operatorship-of-two-high-quality-blocks/" },
 });
