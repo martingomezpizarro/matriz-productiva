@@ -25,7 +25,7 @@
 // ============================================================
 
 const RIGI_META = {
-  actualizado: "2026-12-02",
+  actualizado: "2026-12-03",
   nota: "Montos de las resoluciones del Boletín Oficial. Cuando la resolución informa activos computables y total, se muestran ambos.",
   portal: "https://www.argentina.gob.ar/economia/rigi"
 };
@@ -66,6 +66,7 @@ const RIGI_SRC = {
   ypfArgLNG: { t: "YPF – Argentina LNG presentó su solicitud de adhesión al RIGI (comunicado, 13-ago-2026)", u: "https://argentina-lng.ypf.com/assets/pdf/ENG-Argentina-LNG-Adhesion-RIGI.pdf" },
   ypfBdT:    { t: "YPF – Comunicado: solicitud de adhesión al RIGI del proyecto Bajo del Toro (30-oct-2026)", u: "https://novedades.ypf.com/noticias.html" },
   ypfNaramb: { t: "YPF – Anuncio: solicitud de adhesión al RIGI del proyecto Narambuena (24-nov-2026)", u: "https://novedades.ypf.com/noticias.html" },
+  nqnGprk:   { t:"Gobierno del Neuquén – El proyecto de GeoPark y GyP en Vaca Muerta obtuvo la aprobación del Comité Evaluador del RIGI (1-dic-2026)", u:"https://www.neuqueninforma.gob.ar/noticias/2026/12/01/268185-con-participacion-de-gyp-el-proyecto-de-geopark-en-vaca-muerta-obtuvo-la-aprobacion-del-comite-evaluador-del-rigi" },
   gprkRIGI:  { t:"GeoPark – Comunicado: solicitud de adhesión al RIGI de su hub no convencional en Vaca Muerta (15-may-2026)", u:"https://www.geo-park.com/news/geopark-applies-to-join-rigi/" },
   rtQ2rigi:  { t: "Rio Tinto – reporte de operaciones 2T 2026 (Sal de Vida, solicitud RIGI)", u: "https://www.riotinto.com/en/invest/reports" },
   portalRIGI:{ t: "Ministerio de Economía – Portal oficial del RIGI", u: "https://www.argentina.gob.ar/economia/rigi" }
@@ -120,8 +121,8 @@ const RIGI = {
     cap:"Petróleo no convencional con gas asociado en el área Narambuena, norte de Vaca Muerta: ≈ 606 pozos en la vida del proyecto (21 años), meseta de ≈ 80.000 bbl/d de petróleo y ≈ 3 MMm³/d de gas entre 2035 y 2045, y exportaciones por ≈ US$ 33.000 M entre 2027 y 2059. Segundo RIGI del «Hub Norte» de YPF; solicitud presentada el 24-nov-2026, sin resolución todavía",
     verif:"empresa", src:["ypfNaramb"] },
   "og-gprk": { st:"en_evaluacion", vpu:"GeoPark con Gas y Petróleo del Neuquén (VPU que integra los dos bloques)",
-    cap:"Desarrollo integrado de Loma Jarillosa Este y Puesto Silva Oeste (petróleo no convencional): inversión de más de US$ 1.000 M para pasar de ≈ 1.500 a ≈ 20.000 bbl/d en tres años, según GeoPark. Solicitud presentada en may-2026; el Ministerio de Economía anunció el 1-dic-2026 la aprobación del Comité Evaluador, pero la resolución todavía no salió en el Boletín Oficial (los montos se cargarán con ella)",
-    verif:"empresa", src:["gprkRIGI"] },
+    cap:"Desarrollo integrado de Loma Jarillosa Este y Puesto Silva Oeste (petróleo no convencional): inversión de más de US$ 1.000 M para pasar de ≈ 1.500 a ≈ 20.000 bbl/d en tres años, según GeoPark. Solicitud presentada en may-2026; el Comité Evaluador la aprobó (anuncio del Ministerio de Economía del 1-dic-2026) y el Gobierno del Neuquén informó una inversión de US$ 1.068 M, pico de 20.000 bbl/d, 680 puestos en construcción y exportaciones por más de US$ 400 M anuales. Al 3-dic-2026 la resolución todavía no salió en el Boletín Oficial (los montos se cargarán con ella)",
+    verif:"empresa", src:["gprkRIGI","nqnGprk"] },
 
   // ---------------- MINERÍA · LITIO ----------------
   "mi-3q": { st:"aprobado", res:"1153/2026", bo:"2026-07-29", vpu:"Liex S.A. – Sucursal dedicada",
