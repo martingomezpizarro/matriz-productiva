@@ -40,7 +40,8 @@ function rowCalc(r){
   const s=toMap(r.s), d=r.d?toMap(r.d):null, a=r.a||{};
   const yoy=m=>pctv(s.get(m),s.get(ymAdd(m,-12))), mom=m=>d?pctv(d.get(m),d.get(ymAdd(m,-1))):null;
   // celda: dato oficial si la serie automática tiene el mes; si no, el adelantado
-  const cell=m=>{ if(s.has(m)) return {y:yoy(m), mo:mom(m)}; const x=a[m]; return x?{y:x.ia??null, mo:x.mm??null, ad:x}:{y:null,mo:null}; };
+  // (la columna m/m es sin estacionalidad: un mm de serie original sólo se muestra en el tooltip y el detalle)
+  const cell=m=>{ if(s.has(m)) return {y:yoy(m), mo:mom(m)}; const x=a[m]; return x?{y:x.ia??null, mo:x.sa?(x.mm??null):null, ad:x}:{y:null,mo:null}; };
   const ks=Object.keys(a).filter(m=>!s.has(m)).sort();
   return { s, d, a, yoy, mom, cell, last:r.s.length?r.s.at(-1)[0]:null, lastAd:ks.at(-1)||null };
 }

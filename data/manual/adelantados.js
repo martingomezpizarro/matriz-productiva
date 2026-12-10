@@ -35,6 +35,13 @@
 const ADEL_META = { actualizado: "2026-12-10" };
 
 const ADEL_SRC = {
+  indec_ipi_oct26:  { t:"INDEC – Índice de producción industrial manufacturero, octubre de 2026 (informe técnico del 9-dic-2026)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_12_265D36F4DD33.pdf" },
+  indec_isac_oct26: { t:"INDEC – Indicadores de coyuntura de la actividad de la construcción (ISAC), octubre de 2026 (informe técnico del 9-dic-2026)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/isac_12_26844EEEE492.pdf" },
+  indec_ica_oct26:  { t:"INDEC – Intercambio comercial argentino, octubre de 2026 (informe técnico del 19-nov-2026)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf" },
+  bcra_imm_oct26:   { t:"BCRA – Informe Monetario Mensual, octubre de 2026 (préstamos en pesos al sector privado, promedios mensuales)", u:"https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/informe-monetario-mensual-2026-10.pdf" },
+  caa_oct26:        { t:"Cámara Argentina del Acero (Acero Argentino) – producción de acero crudo de octubre de 2026, vía SteelOrbis", u:"https://www.steelorbis.com/steel-news/latest-news/argentinas-crude-steel-output-falls-57-percent-month-on-month-in-october-1494556.htm" },
+  ciccra_oct26:     { t:"CICCRA – Informe económico mensual Nº 309, octubre de 2026 (faena con datos de la Secretaría de Agricultura)", u:"https://ciccra.com.ar/wp-content/uploads/2026/11/Inf-No-309-2026-octubre.pdf" },
+  afcp_nov26:       { t:"AFCP – Despachos de cemento de noviembre de 2026 (informe provisorio), vía eduardogerman.com", u:"https://eduardogerman.com/2026/12/03/despacho-cemento-noviembre-2026-afcp/" },
 };
 
 const ADEL = [
@@ -45,16 +52,16 @@ const ADEL = [
   { k: "gasoil",   d: {} },
   { k: "minas",    d: {} },
   { k: "agro",     d: {} },
-  { k: "faena",    d: {} },
+  { k: "faena", d: { "2026-10": { v:1064000, ia:-11.6, s:"ciccra_oct26" } } },
   { k: "pesca",    d: {} },
-  { k: "ipi",      d: {} },
-  { k: "acero",    d: {} },
-  { k: "isac",     d: {} },
-  { k: "cemento",  d: {} },
+  { k: "ipi", d: { "2026-10": { v:123.0, ia:-2.7, mm:0.7, sa:true, s:"indec_ipi_oct26", f:"2026-12-09" } } },
+  { k: "acero", d: { "2026-10": { v:329.4, ia:-11.7, mm:-5.7, s:"caa_oct26", f:"2026-11-30" } } },
+  { k: "isac", d: { "2026-10": { v:163.1, ia:-3.2, mm:-4.3, sa:true, s:"indec_isac_oct26", f:"2026-12-09" } } },
+  { k: "cemento", d: { "2026-11": { v:849.33, ia:2.4, s:"afcp_nov26", f:"2026-12-03" } } },
   { k: "issp",     d: {} },
-  { k: "expo",     d: {} },
-  { k: "impo",     d: {} },
-  { k: "prest",    d: {} },
+  { k: "expo", d: { "2026-10": { v:10061, ia:26.4, mm:2.7, sa:true, s:"indec_ica_oct26", f:"2026-11-19" } } },
+  { k: "impo", d: { "2026-10": { v:6668, ia:-6.7, mm:1.5, sa:true, s:"indec_ica_oct26", f:"2026-11-19" } } },
+  { k: "prest", d: { "2026-10": { ia:-0.1, mm:0.5, sa:true, s:"bcra_imm_oct26", f:"2026-11-11" } } },
   { k: "iva",      d: {} },
   { k: "cyd",      d: {} },
 ];
