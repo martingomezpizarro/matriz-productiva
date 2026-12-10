@@ -1387,6 +1387,7 @@ function openAdmin(){
       <a class="act" href="https://claude.ai/code" target="_blank" rel="noopener"><b>RIGI y fichas → Claude</b><span>Corre solo todos los días a las 7:56. Para forzarlo: Claude → tareas programadas → «Matriz Productiva: RIGI y fichas» → ejecutar ahora.</span></a>
       <a class="act" href="https://github.com/${REPO}/actions/workflows/actualizar-datos.yml" target="_blank" rel="noopener"><b>Números → GitHub Actions</b><span>SIACAM, cotizaciones, INDEC, MAGyP. Corre el día 1 de cada mes; botón «Run workflow» para correrlo ya.</span></a>
       <a class="act" href="https://github.com/${REPO}/blob/main/scripts/actualizar-energia.bat" target="_blank" rel="noopener"><b>Energía → tu PC</b><span>El portal de la Secretaría bloquea servidores de afuera: correr scripts/actualizar-energia.bat en una PC en Argentina.</span></a>
+      <a class="act" href="https://claude.ai/code" target="_blank" rel="noopener"><b>Actividad adelantada → Claude</b><span>Corre solo los lunes: actualiza el tablero automático y carga en data/manual/adelantados.js los datos ya publicados que la serie todavía no trae${typeof ADEL_META!=="undefined"?` (revisado el ${fechaC(ADEL_META.actualizado)})`:""}.</span></a>
       <a class="act" href="https://github.com/${REPO}/edit/main/data/manual/rigi.js" target="_blank" rel="noopener"><b>Editar RIGI a mano</b><span>Abre data/manual/rigi.js en GitHub para corregir o sumar un proyecto.</span></a>
     </div>
     <h3>RIGI · revisado el ${fechaC(RIGI_META.actualizado)}</h3>

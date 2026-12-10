@@ -23,16 +23,35 @@ const pctv = (a,b)=> a==null||b==null||!b ? null : (a/b-1)*100;
 const sg = (v,d=1)=> v==null||isNaN(v) ? "–" : (v>0?"+":"")+nf(v,d);
 const qLab = q => q.replace("-Q"," · T");
 
+// ---------- datos adelantados (data/manual/adelantados.js) ----------
+// Cifras ya publicadas que la serie automática todavía no trae. Se usan sólo
+// en los meses en que la serie automática no tiene dato: la oficial manda.
+const ADEL_OK = typeof ADEL!=="undefined" && Array.isArray(ADEL);
+const adelSrc = k => (typeof ADEL_SRC!=="undefined" && ADEL_SRC[k]) || null;
+// filas del tablero: las de ACT.monitor con sus adelantados (a) + filas propias de ADEL
+function actFilas(){
+  const A=ADEL_OK?ADEL:[], am=new Map(A.map(x=>[x.k,x]));
+  const auto=ACT.monitor.map(r=>({...r, a:(am.get(r.k)||{}).d||{}}));
+  const prop=A.filter(x=>x.g&&x.n&&!ACT.monitor.some(r=>r.k===x.k)&&Object.keys(x.d||{}).length)
+    .map(x=>({k:x.k,g:x.g,n:x.n,u:x.u||"",org:x.org||"",s:[],a:x.d,propia:true}));
+  return auto.concat(prop);
+}
 function rowCalc(r){
-  const s=toMap(r.s), d=r.d?toMap(r.d):null;
-  return { s, d, yoy:m=>pctv(s.get(m),s.get(ymAdd(m,-12))), mom:m=>d?pctv(d.get(m),d.get(ymAdd(m,-1))):null, last:r.s.at(-1)[0] };
+  const s=toMap(r.s), d=r.d?toMap(r.d):null, a=r.a||{};
+  const yoy=m=>pctv(s.get(m),s.get(ymAdd(m,-12))), mom=m=>d?pctv(d.get(m),d.get(ymAdd(m,-1))):null;
+  // celda: dato oficial si la serie automática tiene el mes; si no, el adelantado
+  const cell=m=>{ if(s.has(m)) return {y:yoy(m), mo:mom(m)}; const x=a[m]; return x?{y:x.ia??null, mo:x.mm??null, ad:x}:{y:null,mo:null}; };
+  const ks=Object.keys(a).filter(m=>!s.has(m)).sort();
+  return { s, d, a, yoy, mom, cell, last:r.s.length?r.s.at(-1)[0]:null, lastAd:ks.at(-1)||null };
 }
 function monMeses(n=6){
-  // último mes con datos en al menos la mitad de las filas
-  const lasts=ACT.monitor.map(r=>r.s.at(-1)[0]).sort();
-  const ref=lasts[Math.floor(lasts.length/2)];
+  // último mes con datos oficiales en al menos la mitad de las filas, o el
+  // último mes con algún dato adelantado si es posterior
+  const C=actFilas().map(rowCalc), lasts=C.map(c=>c.last).filter(Boolean).sort();
+  const ref=[lasts[Math.floor(lasts.length/2)], ...C.map(c=>c.lastAd).filter(Boolean)].sort().at(-1);
   return d3.range(n).map(i=>ymAdd(ref,i-n+1));
 }
+const adelTip = (r,m,x) => `<b>${r.n}</b><div style="color:var(--muted)">${mlab(m)} · dato adelantado</div>${x.v!=null?trow(mlab(m),null,nf(x.v,1)+" "+r.u):""}${x.ia!=null?trow("Variación interanual",null,sg(x.ia)+"%"):""}${x.mm!=null?trow(`Variación mensual${x.sa?" (sin estacionalidad)":""}`,null,sg(x.mm)+"%"):""}<div style="color:var(--muted);margin-top:4px;max-width:260px;white-space:normal">Fuente: ${(adelSrc(x.s)||{t:x.s}).t}${x.f?`, publicado el ${fechaC(x.f)}`:""}. Todavía no está en la serie automática.</div>`;
 // color divergente: azul = crecimiento, naranja = caída, gris = sin cambio (la cifra siempre está escrita)
 function heat(v, cap=15){
   if(v==null||isNaN(v)) return "transparent";
@@ -46,27 +65,29 @@ const actSrc = k => SRC["act_"+k] ? `<a href="${SRC["act_"+k].u}" target="_blank
 // ============================================================
 function actMonitorHTML(grupos, titulo="Tablero de actividad"){
   if(!ACT_OK) return `<p class="note">Los datos de actividad todavía no se generaron. Corré el paso «actividad» de scripts/actualizar.py.</p>`;
-  const M=monMeses(), filas=ACT.monitor.filter(r=>!grupos||grupos.includes(r.g));
+  const M=monMeses(), filas=actFilas().filter(r=>!grupos||grupos.includes(r.g));
+  const hayAd=filas.some(r=>{ const c=rowCalc(r); return M.some(m=>c.cell(m).ad); });
   const gs=AGRUP.filter(([g])=>filas.some(r=>r.g===g)).sort((a,b)=>!grupos?0:grupos.indexOf(a[0])-grupos.indexOf(b[0]));
   const propias=filas.some(r=>r.sa==="propia");
   const head=`<tr><th rowspan="2" class="ind">Indicador</th>${M.map(m=>`<th colspan="2" class="mes">${mlab(m)}</th>`).join("")}</tr><tr>${M.map(()=>`<th title="Variación contra el mismo mes del año anterior, serie original">i.a.</th><th title="Variación contra el mes anterior, serie sin estacionalidad">m/m</th>`).join("")}</tr>`;
   const body=gs.map(([g,gn,sc])=>`<tr class="ag-g"><th colspan="${1+M.length*2}">${sc?`<i style="background:${cvar(sc)}"></i>`:""}${gn}</th></tr>`+
     filas.filter(r=>r.g===g).map(r=>{ const c=rowCalc(r);
-      return `<tr class="ag-r" data-act="${r.k}" tabindex="0"><td class="ind"><span class="nm">${r.n}</span><span class="u">${r.u} · ${r.org}${r.sa==="propia"?" · m/m*":""} ${actSrc(r.k)}</span></td>${M.map(m=>{ const y=c.yoy(m), mo=c.mom(m);
-        return `<td class="v" style="background:${heat(y)}" data-m="${m}" data-t="y">${sg(y)}</td><td class="v mo" style="background:${heat(mo,5)}" data-m="${m}" data-t="m">${sg(mo)}</td>`; }).join("")}</tr>
+      return `<tr class="ag-r" data-act="${r.k}" tabindex="0"><td class="ind"><span class="nm">${r.n}</span><span class="u">${r.u} · ${r.org}${r.sa==="propia"?" · m/m*":""} ${actSrc(r.k)}</span></td>${M.map(m=>{ const {y,mo,ad}=c.cell(m), cy=ad&&y!=null?" ad":"", cm=ad&&mo!=null?" ad":"";
+        return `<td class="v${cy}" style="background:${heat(y)}" data-m="${m}" data-t="y">${sg(y)}</td><td class="v mo${cm}" style="background:${heat(mo,5)}" data-m="${m}" data-t="m">${sg(mo)}</td>`; }).join("")}</tr>
         ${AC.sel===r.k?`<tr class="ag-d"><td colspan="${1+M.length*2}"><div class="vbox" id="actDet"></div></td></tr>`:""}`;
     }).join("")).join("");
   const gid=grupos?grupos.join(","):"";
   return `<div class="vcard wide actmon" id="mon-${gid||"all"}" data-g="${gid}" data-t="${titulo}"><h3>${titulo}<span class="tag">Mapa de calor</span></h3>
     <p class="sub">Variación interanual (i.a., serie original) y mensual (m/m, serie sin estacionalidad) de los últimos 6 meses. Azul: suba; naranja: baja; cuanto más intenso, mayor la variación. Tocá una fila para ver su serie.</p>
     <div class="acttab"><table>${head}${body}</table></div>
-    <p class="note">${propias?"* m/m con desestacionalización propia (STL sobre la serie oficial), porque el organismo no publica una serie sin estacionalidad. ":""}Celdas vacías: el organismo todavía no publicó ese mes. ${ACT.fallas&&ACT.fallas.length?`Sin datos en la última actualización: ${ACT.fallas.map(f=>f.split(":")[0]).join(", ")}.`:""}</p>
+    <p class="note">${propias?"* m/m con desestacionalización propia (STL sobre la serie oficial), porque el organismo no publica una serie sin estacionalidad. ":""}${hayAd?`<span class="adk">Cifras en cursiva con punto:</span> datos adelantados, ya publicados por el organismo o la cámara pero todavía no incorporados a la serie automática (revisados al ${fechaC(ADEL_META.actualizado)}; pasá el cursor para ver la fuente). `:""}Celdas vacías: el organismo todavía no publicó ese mes. ${ACT.fallas&&ACT.fallas.length?`Sin datos en la última actualización: ${ACT.fallas.map(f=>f.split(":")[0]).join(", ")}.`:""}</p>
     <div class="src">Fuente: series oficiales de INDEC, BCRA, Secretarías de Energía, Agricultura y Hacienda y cámaras republicadas por el Ministerio de Economía, vía API de Series de Tiempo (datos.gob.ar), actualizado el ${fechaC(ACT.actualizado)}. El enlace ↗ de cada fila abre la serie.</div></div>`;
 }
 function actMonitorBind(root){
   root.querySelectorAll(".acttab td.v").forEach(td=>{
-    td.onpointermove=ev=>{ const r=ACT.monitor.find(x=>x.k===td.closest("tr").dataset.act), c=rowCalc(r), m=td.dataset.m;
-      if(td.dataset.t==="y") tipOn(ev,`<b>${r.n}</b><div style="color:var(--muted)">${mlab(m)} vs ${mlab(ymAdd(m,-12))}</div>${trow(mlab(m),null,c.s.get(m)==null?"sin dato":nf(c.s.get(m),1)+" "+r.u)}${trow(mlab(ymAdd(m,-12)),null,nf(c.s.get(ymAdd(m,-12)),1))}${trow("Variación interanual",null,sg(c.yoy(m))+"%")}`);
+    td.onpointermove=ev=>{ const r=actFilas().find(x=>x.k===td.closest("tr").dataset.act), c=rowCalc(r), m=td.dataset.m, ad=c.cell(m).ad;
+      if(ad) tipOn(ev,adelTip(r,m,ad));
+      else if(td.dataset.t==="y") tipOn(ev,`<b>${r.n}</b><div style="color:var(--muted)">${mlab(m)} vs ${mlab(ymAdd(m,-12))}</div>${trow(mlab(m),null,c.s.get(m)==null?"sin dato":nf(c.s.get(m),1)+" "+r.u)}${trow(mlab(ymAdd(m,-12)),null,nf(c.s.get(ymAdd(m,-12)),1))}${trow("Variación interanual",null,sg(c.yoy(m))+"%")}`);
       else tipOn(ev,`<b>${r.n}</b><div style="color:var(--muted)">Serie sin estacionalidad${r.sa==="propia"?" (propia)":" (oficial)"}</div>${trow("Variación contra "+mlab(ymAdd(m,-1)),null,sg(c.mom(m))+"%")}`); };
     td.onpointerleave=tipOff;
   });
@@ -81,7 +102,12 @@ function actMonitorBind(root){
   });
 }
 function actDetail(box,k){
-  const r=ACT.monitor.find(x=>x.k===k); if(!box||!r) return;
+  const r=actFilas().find(x=>x.k===k); if(!box||!r) return;
+  // adelantados de la fila, con su fuente
+  const c=rowCalc(r), ads=Object.keys(c.a).filter(m=>!c.s.has(m)).sort();
+  const adHTML=ads.length?`<p class="note" style="margin-top:6px"><b>Datos adelantados:</b> ${ads.map(m=>{ const x=c.a[m], so=adelSrc(x.s);
+    return `${mlab(m)}: ${[x.ia!=null?sg(x.ia)+"% i.a.":"", x.mm!=null?sg(x.mm)+"% m/m"+(x.sa?" s.e.":""):"", x.v!=null?nf(x.v,1)+" "+r.u:""].filter(Boolean).join(", ")} (${so?`<a href="${so.u}" target="_blank" rel="noopener">${so.t}</a>`:x.s}${x.f?`, ${fechaC(x.f)}`:""})`; }).join(" · ")}</p>`:"";
+  if(!r.s.length){ box.innerHTML=adHTML||'<p class="note">Sin serie automática para esta fila.</p>'; return; }
   const S=r.s.filter(x=>x[0]>=ymAdd(r.s.at(-1)[0],-72)).map(([m,v])=>({d:pdate(m),m,v}));
   const D=r.d?r.d.filter(x=>x[0]>=S[0].m).map(([m,v])=>({d:pdate(m),m,v})):[];
   box.insertAdjacentHTML("beforeend",legend([["Serie original","var(--faint)","ln"]].concat(D.length?[[`Sin estacionalidad (${r.sa})`,"var(--ink)","ln"]]:[])));
@@ -94,6 +120,7 @@ function actDetail(box,k){
   if(D.length) F.g.append("path").datum(D).attr("d",ln).style("fill","none").style("stroke","var(--ink)").style("stroke-width",2);
   const dm=new Map(D.map(d=>[d.m,d.v]));
   crosshair(F,x,S.map(d=>d.d),i=>`<b>${mlab(S[i].m)}</b>${trow("Original",null,nf(S[i].v,1))}${dm.has(S[i].m)?trow("Sin estacionalidad",null,nf(dm.get(S[i].m),1)):""}<div style="color:var(--muted);margin-top:4px">${r.u}</div>`);
+  if(adHTML) box.insertAdjacentHTML("beforeend",adHTML);
 }
 
 // ============================================================
