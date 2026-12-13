@@ -6,6 +6,10 @@ Cada paso baja una fuente, valida lo que bajó y reescribe su archivo. Si un pas
 falla, se deja el dato anterior y se anota el error en data/auto/meta.js: nunca
 se publica un archivo a medio armar.
 
+Cada descarga se reintenta hasta 3 veces si la fuente no responde. Si igual sigue
+caída, el paso queda como fallido en meta.js con «fuenteCaida» y el job no se marca
+como fallido: sólo falla si todos los pasos fallan por un error propio del script.
+
 Uso:
     python scripts/actualizar.py                 # todos los pasos de la nube
     python scripts/actualizar.py --grupo energia # sólo Energía (desde una PC en Argentina)
@@ -26,9 +30,11 @@ import json
 import math
 import re
 import sys
+import time
 import traceback
 import unicodedata
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pandas as pd
 import requests
@@ -62,10 +68,43 @@ def slug(s) -> str:
     return norm(s).replace(" ", "-")
 
 
+class FuenteCaida(Exception):
+    """La fuente no respondió (caída, sobrecargada o bloqueada) después de reintentar. No es un error
+    del script: el paso se marca como fallido, se conserva el dato anterior y el job no se da por fallido."""
+
+
+ESPERAS = (30, 90)   # segundos entre intentos: 3 intentos en total
+CAIDOS: set[str] = set()  # servidores que ya agotaron los reintentos en esta corrida
+
+
+def _reintentable(e: Exception) -> bool:
+    if isinstance(e, (requests.ConnectionError, requests.Timeout)):
+        return True
+    r = getattr(e, "response", None)
+    return isinstance(e, requests.HTTPError) and r is not None and (r.status_code >= 500 or r.status_code == 429)
+
+
 def get(url, **kw) -> requests.Response:
-    r = requests.get(url, headers=UA, timeout=kw.pop("timeout", 180), **kw)
-    r.raise_for_status()
-    return r
+    """GET con reintentos ante cortes de la fuente (5xx, 429, timeouts, conexión rechazada).
+    Si un servidor agota los reintentos, el resto de los pedidos a ese servidor en la corrida
+    fallan enseguida, para no gastar el tiempo del job esperando a una fuente caída."""
+    host = urlparse(url).netloc
+    if host in CAIDOS:
+        raise FuenteCaida(f"{host} no respondió antes en esta corrida")
+    timeout = kw.pop("timeout", 180)
+    for intento in range(len(ESPERAS) + 1):
+        try:
+            r = requests.get(url, headers=UA, timeout=timeout, **kw)
+            r.raise_for_status()
+            return r
+        except requests.RequestException as e:
+            if not _reintentable(e):
+                raise
+            if intento == len(ESPERAS):
+                CAIDOS.add(host)
+                raise FuenteCaida(f"{host} no respondió tras {intento + 1} intentos: {e}"[:300]) from e
+            print(f"   {host} no respondió ({str(e)[:120]}); reintento en {ESPERAS[intento]} s")
+            time.sleep(ESPERAS[intento])
 
 
 def leer_js(path: Path, var: str):
@@ -797,7 +836,7 @@ def main():
         ap.error(f"pasos desconocidos: {', '.join(set(a.pasos) - set(PASOS))}")
     elegidos = a.pasos or [p for p, (g, _) in PASOS.items() if a.grupo in (g, "todo")]
     E = Estado()
-    fallas = 0
+    fallas, caidas = 0, 0
     for p in elegidos:
         print(f"→ {p}")
         try:
@@ -806,15 +845,23 @@ def main():
             print(f"   ok · {detalle}")
         except Exception as e:
             fallas += 1
+            caida = isinstance(e, FuenteCaida)
+            caidas += caida
             E.meta.setdefault("pasos", {}).setdefault(p, {})
-            E.meta["pasos"][p].update({"ok": False, "error": f"{type(e).__name__}: {e}"[:300], "intento": HOY.isoformat()})
+            E.meta["pasos"][p].update({"ok": False, "error": f"{type(e).__name__}: {e}"[:300], "intento": HOY.isoformat(),
+                                       "fuenteCaida": caida})
             print(f"   FALLÓ · {e}")
-            traceback.print_exc(limit=2)
+            if caida:  # aviso visible en el resumen de GitHub Actions, sin marcar el job como fallido
+                print(f"::warning title=Fuente caída ({p})::{str(e)[:250]}")
+            else:
+                traceback.print_exc(limit=2)
     if fallas < len(elegidos):
         E.meta["actualizado"] = HOY.isoformat()
     E.guardar()
-    print(f"\nListo: {len(elegidos) - fallas} pasos bien, {fallas} con error.")
-    sys.exit(1 if fallas == len(elegidos) else 0)
+    print(f"\nListo: {len(elegidos) - fallas} pasos bien, {fallas} con error"
+          + (f" ({caidas} por fuentes que no respondieron)." if caidas else "."))
+    # El job falla sólo si fallaron todos los pasos y al menos uno por un error propio (no por una fuente caída).
+    sys.exit(1 if fallas == len(elegidos) and caidas < fallas else 0)
 
 
 if __name__ == "__main__":
