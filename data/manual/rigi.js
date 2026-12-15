@@ -25,7 +25,7 @@
 // ============================================================
 
 const RIGI_META = {
-  actualizado: "2026-12-14",
+  actualizado: "2026-12-15",
   nota: "Montos de las resoluciones del Boletín Oficial. Cuando la resolución informa activos computables y total, se muestran ambos.",
   portal: "https://www.argentina.gob.ar/economia/rigi"
 };
@@ -35,9 +35,12 @@ const BO = (fecha, aviso) => aviso
   : `https://www.boletinoficial.gob.ar/seccion/primera/${fecha.replace(/-/g, "")}`;
 
 const RIGI_SRC = {
+  bo1_25:    { t: "Boletín Oficial – Res. ME 1/2025 (Parque Solar El Quemado y Anexos, Luz del Campo), 8-ene-2025", u: BO("2025-01-08", 319374) },
   bo302_25:  { t: "Boletín Oficial – Res. ME 302/2025 (VMOS), 21-mar-2025", u: BO("2025-03-21", 322830) },
   bo559_25:  { t: "Boletín Oficial – Res. ME 559/2025 (Southern Energy, FLNG), 5-may-2025", u: "https://www.boletinoficial.gob.ar/detalleAviso/primera/324772/1" },
   bo735_25:  { t: "Boletín Oficial – Res. ME 735/2025 (Rincón, Rio Tinto), 3-jun-2025", u: BO("2025-06-03", 326364) },
+  bo1028_25: { t: "Boletín Oficial – Res. ME 1028/2025 (Proyecto Siderúrgico Argentino Sidersa), 22-jul-2025", u: BO("2025-07-22", 328690) },
+  bo1254_25: { t: "Boletín Oficial – Res. ME 1254/2025 (Parque Eólico Olavarría, GEAR I), 27-ago-2025", u: BO("2025-08-27", 330400) },
   bo1271_25: { t: "Boletín Oficial – Res. ME 1271/2025 (Hombre Muerto Oeste, Galan), ago-2025", u: "https://www.argentina.gob.ar/economia/rigi" },
   bo1553_25: { t: "Boletín Oficial – Res. ME 1553/2025 (Los Azules), 14-oct-2025", u: BO("2025-10-14") },
   bo1842_25: { t: "Boletín Oficial – Res. ME 1842/2025 (Terminal Timbúes), 20-nov-2025", u: BO("2025-11-20", 334814) },
@@ -184,6 +187,16 @@ const RIGI = {
 
   // ---------------- ENERGÍA ELÉCTRICA ----------------
   // Sin punto en el mapa: el mapa todavía no tiene un sector de generación eléctrica.
+  "en-quemado": { n:"Parque Solar El Quemado y Anexos", prov:"Mendoza", s:"en", e:"sol",
+    st:"aprobado", res:"1/2025", bo:"2025-01-08", vpu:"Luz del Campo S.A. (YPF Luz)",
+    comp:211.6, adh:"2024-12-16", min2a:204.5, limite:"2027-01-30",
+    cap:"Parque solar fotovoltaico de 305 MW en dos etapas, en Jocolí (Las Heras, Mendoza). De la inversión declarada, US$ 117,5 M corresponden a proveedores locales y US$ 94,1 M a proveedores del exterior. Solicitud del 25-oct-2024; primer proyecto aprobado en el régimen",
+    verif:"bo_extracto", src:["bo1_25"] },
+  "en-olavarria": { n:"Parque Eólico Olavarría", prov:"Buenos Aires", s:"en", e:"eol",
+    st:"aprobado", res:"1254/2025", bo:"2025-08-27", vpu:"Generación Eléctrica Argentina Renovable I S.A. – Sucursal Dedicada PEO (GEAR I SDE)",
+    total:275.6, comp:255.1, adh:"2025-07-25", min2a:216.5, limite:"2027-11-30",
+    cap:"180 MW en Olavarría, con una estación transformadora nueva de 33/132 kV y una línea de 132 kV de ≈ 25 km hasta la E.T. Olavarría (Transba). Computables: US$ 80,4 M el primer año y US$ 136,1 M el segundo",
+    verif:"bo_extracto", src:["bo1254_25"] },
   "en-rinconada": { n:"Parque Eólico La Rinconada", prov:"Buenos Aires", s:"en", e:"eol",
     st:"aprobado", res:"1983/2026", bo:"2026-11-16", vpu:"Vientos La Rinconada S.A.U. (Grupo Techint)",
     total:230.8, comp:218.3, adh:"2026-10-23", min2a:112.1, limite:"2027-03-31",
@@ -192,6 +205,11 @@ const RIGI = {
 
   // ---------------- INDUSTRIA ----------------
   // Sin punto en el mapa: el mapa no tiene un sector industrial/automotriz.
+  "in-sidersa": { n:"Sidersa – planta siderúrgica (San Nicolás)", prov:"Buenos Aires", s:"in", e:"sid",
+    st:"aprobado", res:"1028/2025", bo:"2025-07-22", vpu:"Sidersa Acería S.D.E. (sucursal dedicada especial de Sidersa S.A.)", tipo:"Sector Siderurgia",
+    comp:286.3, adh:"2025-05-30", min2a:270.2, limite:"2026-10-31", obra:"2025-06",
+    cap:"Proyecto Siderúrgico Argentino: acería y laminadora continua en tándem para aceros largos en San Nicolás de los Arroyos, con 99,5% de chatarra como materia prima. Capacidad teórica de 360.000 t/año; 290.000 t/año proyectadas desde el cuarto año de puesta en marcha. Obra de 36 meses desde jun-2025. Computables: US$ 142,9 M el primer año y US$ 127,3 M el segundo",
+    verif:"bo_extracto", src:["bo1028_25"] },
   "in-toyota": { n:"Toyota – planta de vehículos electrificados (Zárate)", prov:"Buenos Aires", s:"in", e:"auto",
     st:"aprobado", res:"1848/2026", bo:"2026-10-22", vpu:"Toyota Argentina S.A. – Sucursal Dedicada (TASA SD)", tipo:"Ampliación de proyecto existente · sector Tecnología",
     comp:1252.9, adh:"2026-09-29", min2a:167.3, limite:"2028-09-30",
