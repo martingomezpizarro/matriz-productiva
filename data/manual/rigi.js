@@ -25,7 +25,7 @@
 // ============================================================
 
 const RIGI_META = {
-  actualizado: "2026-12-15",
+  actualizado: "2026-12-16",
   nota: "Montos de las resoluciones del Boletín Oficial. Cuando la resolución informa activos computables y total, se muestran ambos.",
   portal: "https://www.argentina.gob.ar/economia/rigi"
 };
@@ -72,6 +72,15 @@ const RIGI_SRC = {
   nqnGprk:   { t:"Gobierno del Neuquén – El proyecto de GeoPark y GyP en Vaca Muerta obtuvo la aprobación del Comité Evaluador del RIGI (1-dic-2026)", u:"https://www.neuqueninforma.gob.ar/noticias/2026/12/01/268185-con-participacion-de-gyp-el-proyecto-de-geopark-en-vaca-muerta-obtuvo-la-aprobacion-del-comite-evaluador-del-rigi" },
   gprkRIGI:  { t:"GeoPark – Comunicado: solicitud de adhesión al RIGI de su hub no convencional en Vaca Muerta (15-may-2026)", u:"https://www.geo-park.com/news/geopark-applies-to-join-rigi/" },
   rtQ2rigi:  { t: "Rio Tinto – reporte de operaciones 2T 2026 (Sal de Vida, solicitud RIGI)", u: "https://www.riotinto.com/en/invest/reports" },
+  lkeRIGI:   { t: "Lake Resources – Comunicado a la ASX: solicitud de adhesión al RIGI del proyecto Kachi (18-nov-2026)", u: "https://investorhub.lakeresources.com.au/announcements/VQd06q-submission-of-rigi-application-for-kachi-lithium-project" },
+  larRIGI:   { t: "Lithium Argentina – Informe de gestión del 3T 2026 (SEC 6-K): solicitud RIGI de PPG", u: "https://www.sec.gov/Archives/edgar/data/0001440972/000162828026072491/lar-20260930xexx992mda.htm" },
+  jujCNGR:   { t: "Gobierno de Jujuy – Jujuy avanza con un nuevo proyecto de litio que busca adherir al RIGI (CNGR, 30-mar-2026)", u: "https://prensa.jujuy.gob.ar/jujuy/jujuy-avanza-un-nuevo-proyecto-litio-que-busca-adherir-al-rigi-n123117" },
+  ngexRIGI:  { t: "NGEx Minerals – Resumen de sustentabilidad 2025: solicitud RIGI completada en abr-2026 (14-may-2026)", u: "https://ngexminerals.com/news/ngex-releases-2025-sustainability-summary-122811/" },
+  oldProsp26:{ t: "Oldelval – Actualización del prospecto 2026 (29-jun-2026): proyecto Duplicar Norte y solicitud RIGI", u: "https://www.oldelval.com/wp-content/uploads/2026/07/2026-06-29-Actualizacion-Prospecto-2026.pdf" },
+  ypfLLL:    { t: "YPF – Presentación a inversores del 2T 2026 (ago-2026): proyecto LLL Oil", u: "https://investors.ypf.com/documents/presentaciones/YPF%20-%20Investor%20Presentation%202Q26.pdf" },
+  vistQ3tr:  { t: "Vista Energy – Conferencia de resultados del 3T 2026 (transcripción, 29-oct-2026): solicitud RIGI de Bandurria Norte", u: "https://www.fool.com/earnings/call-transcripts/2026/10/29/vista-energy-vist-q3-2026-earnings-call-transcript/" },
+  vistFS3Q:  { t: "Vista Energy – Estados financieros al 30-sep-2026 (nota 2.5.1: solicitud RIGI en evaluación)", u: "https://www.vistaenergy.com/docs/vista-interimcondensedconsolidatedfinancialstatementsasof-september30-2026-mo0irc.pdf" },
+  chuPAE:    { t: "Gobierno del Chubut – Anuncio de la inversión de US$ 1.200 M de PAE en Cerro Dragón y solicitud RIGI (1-oct-2026)", u: "https://noticias.chubut.gob.ar/notas/gobierno/5481/torres-encabezo-en-la-sede-de-la-ocde-el-anuncio-de-una-inversion-de-usd-1200-millones-de-pae-para-cerro-dragon.html" },
   portalRIGI:{ t: "Ministerio de Economía – Portal oficial del RIGI", u: "https://www.argentina.gob.ar/economia/rigi" }
 };
 
@@ -124,8 +133,22 @@ const RIGI = {
     cap:"Petróleo no convencional con gas asociado en el área Narambuena, norte de Vaca Muerta: ≈ 606 pozos en la vida del proyecto (21 años), meseta de ≈ 80.000 bbl/d de petróleo y ≈ 3 MMm³/d de gas entre 2035 y 2045, y exportaciones por ≈ US$ 33.000 M entre 2027 y 2059. Segundo RIGI del «Hub Norte» de YPF; solicitud presentada el 24-nov-2026, sin resolución todavía",
     verif:"empresa", src:["ypfNaramb"] },
   "og-gprk": { st:"en_evaluacion", vpu:"GeoPark con Gas y Petróleo del Neuquén (VPU que integra los dos bloques)",
-    cap:"Desarrollo integrado de Loma Jarillosa Este y Puesto Silva Oeste (petróleo no convencional): inversión de más de US$ 1.000 M para pasar de ≈ 1.500 a ≈ 20.000 bbl/d en tres años, según GeoPark. Solicitud presentada en may-2026; el Comité Evaluador la aprobó (anuncio del Ministerio de Economía del 1-dic-2026) y el Gobierno del Neuquén informó una inversión de US$ 1.068 M, pico de 20.000 bbl/d, 680 puestos en construcción y exportaciones por más de US$ 400 M anuales. Al 14-dic-2026 la resolución todavía no salió en el Boletín Oficial (los montos se cargarán con ella)",
+    cap:"Desarrollo integrado de Loma Jarillosa Este y Puesto Silva Oeste (petróleo no convencional): inversión de más de US$ 1.000 M para pasar de ≈ 1.500 a ≈ 20.000 bbl/d en tres años, según GeoPark. Solicitud presentada en may-2026; el Comité Evaluador la aprobó (anuncio del Ministerio de Economía del 1-dic-2026) y el Gobierno del Neuquén informó una inversión de US$ 1.068 M, pico de 20.000 bbl/d, 680 puestos en construcción y exportaciones por más de US$ 400 M anuales. Al 16-dic-2026 la resolución todavía no salió en el Boletín Oficial (los montos se cargarán con ella)",
     verif:"empresa", src:["gprkRIGI","nqnGprk"] },
+
+  "og-lllo": { st:"presentado", vpu:"YPF S.A. (100%)", total:25000,
+    cap:"LLL Oil: desarrollo de petróleo no convencional en 6 bloques de Vaca Muerta, con más de 1.150 pozos y US$ 25.000 M en 15 años. Meseta desde 2032 de ≈ 240.000 bbl/d de petróleo y ≈ 10 MMm³/d de gas, con exportación por el VMOS. YPF anunció la solicitud el 15-may-2026, sin resolución todavía",
+    verif:"empresa", src:["ypfLLL"] },
+  "og-bnorte": { st:"presentado", vpu:"Vista Energy Argentina",
+    cap:"Desarrollo de petróleo no convencional en Bandurria Norte. Vista informó que, si se aprueba el RIGI, adelanta el proyecto de 2029 a 2027. Al cierre del 3T 2026 la solicitud seguía en evaluación (el monto se cargará con la resolución)",
+    verif:"empresa", src:["vistQ3tr","vistFS3Q"] },
+  "og-cd": { st:"presentado", vpu:"Pan American Energy", total:1200,
+    cap:"Recuperación terciaria con polímeros en Cerro Dragón: 22 plantas de inyección nuevas, 100 pozos nuevos (productores e inyectores) y 600 pozos a intervenir, para sumar 46 millones de barriles de petróleo y 30 BCF de gas, con un pico de más de 16.600 bbl/d adicionales. Primer proyecto de petróleo convencional presentado al régimen; anuncio del 1-oct-2026, sin resolución todavía",
+    verif:"empresa", src:["chuPAE"] },
+  "ln-dupn": { st:"presentado", vpu:"Oleoductos del Valle S.A. – Sucursal Dedicada", tipo:"Ampliación de proyecto preexistente",
+    total:382, comp:362.8,
+    cap:"Duplicar Norte: oleoducto nuevo de 24\" y ≈ 207 km entre Puesto Hernández y Allen, que suma 35.000 m³/d (≈ 220.000 bbl/d) de transporte. Solicitud presentada el 3-mar-2026; según el prospecto de jun-2026 estaba pendiente de resolución",
+    verif:"empresa", src:["oldProsp26"] },
 
   // ---------------- MINERÍA · LITIO ----------------
   "mi-3q": { st:"aprobado", res:"1153/2026", bo:"2026-07-29", vpu:"Liex S.A. – Sucursal dedicada",
@@ -148,8 +171,20 @@ const RIGI = {
     cap:"53.000 t/año de carbonato de litio grado batería por extracción directa (DLE), con potencial de 60.000 t/año. Etapa 1 de jul-2024 a dic-2027; etapa 2 de 2026 a 2029; exportación de la planta de 25.000 t/año estimada para ene-2028",
     verif:"bo_extracto", src:["bo735_25"] },
   "mi-sdv": { st:"presentado", vpu:"Rio Tinto (Sal de Vida)", total:638, verif:"empresa", src:["rtQ2rigi"] },
+  "mi-kachi": { st:"presentado", vpu:"Morena del Valle Minerals S.A.U. (Lake Resources)",
+    cap:"Litio por extracción directa (DLE) en Catamarca. Solicitud informada a la ASX el 18-nov-2026, después de la Declaración de Impacto Ambiental de sep-2026; el comunicado no informa el monto",
+    verif:"empresa", src:["lkeRIGI"] },
+  "mi-pozuelos-pastos-grandes": { st:"presentado", vpu:"Sociedad de Ganfeng (67%) y Lithium Argentina (33%)",
+    cap:"Litio en los salares de Pozuelos y Pastos Grandes: 150.000 t/año de carbonato de litio equivalente en tres etapas, la primera de 50.000 t/año. Solicitud presentada en el 1T 2026; la empresa esperaba la aprobación para fin de 2026. Lithium Argentina no informa el monto declarado en la solicitud",
+    verif:"empresa", src:["larRIGI"] },
+  "mi-jama-solaroz": { st:"presentado", vpu:"CNGR Advanced Material",
+    cap:"Planta de litio de ≈ 22.000 t/año en el Salar de Jama (Jujuy), según el Gobierno de Jujuy, que informó la presentación el 30-mar-2026 sin dar el monto",
+    verif:"empresa", src:["jujCNGR"] },
 
   // ---------------- MINERÍA · COBRE ----------------
+  "mi-lunahuasi": { st:"presentado", vpu:"NGEx Minerals (Lunahuasi)",
+    cap:"Proyecto de cobre, oro y plata en exploración en San Juan. La empresa informó que completó la solicitud en abr-2026, sin dar el monto",
+    verif:"empresa", src:["ngexRIGI"] },
   "mi-vicuna": { st:"aprobado", res:"1154/2026", bo:"2026-07-30", vpu:"Vicuña Argentina S.A.", tipo:"Proyecto estratégico de exportación de largo plazo",
     total:9737, comp:9025, adh:"2026-06-03", min2a:2009, limite:"2028-12-31",
     cap:"Mina a cielo abierto (Josemaría y Filo del Sol), concentradora, lixiviación, energía, agua y caminos. Etapa 1 hasta dic-2026 (US$ 1.129 M); etapa 2 de 2027 a 2031 (US$ 7.896 M)",

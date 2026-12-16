@@ -56,8 +56,9 @@ const TEC = {
     met:"Convencional, cuenca del Golfo San Jorge: miles de pozos verticales con recuperación secundaria (inyección de agua para empujar el crudo) y pilotos de recuperación terciaria con polímeros.",
     proc:["Pozos verticales con bombeo mecánico","Inyección de agua en capas productoras","Baterías y planta de tratamiento","Oleoducto a terminal Caleta Córdova","Exportación o refinerías locales"],
     prod:"Crudo Escalante: mediano-pesado (~24° API), muy demandado por refinerías de Asia y EE.UU.",
-    nums:[["Producción (ago-2026)","64.737 bbl/d de petróleo y 4,76 MMm³/d de gas, sumando la parte de Chubut y la de Santa Cruz","cap4"],["Ranking","4ª área petrolera del país y primera convencional (ago-2026)","cap4"],["Operador","Pan American Energy","seConc"]],
-    nota:"Es el mayor yacimiento convencional del país; produce más del 90% de su crudo sin fractura.", src:["cap4","seConc"]
+    nums:[["Producción (ago-2026)","64.737 bbl/d de petróleo y 4,76 MMm³/d de gas, sumando la parte de Chubut y la de Santa Cruz","cap4"],["Ranking","4ª área petrolera del país y primera convencional (ago-2026)","cap4"],["Operador","Pan American Energy","seConc"],["Proyecto RIGI (solicitud)","US$ 1.200 M en recuperación terciaria: 22 plantas de polímeros, 100 pozos nuevos y 600 a intervenir","chuPAE"],["Producción adicional prevista","46 millones de barriles de petróleo y 30 BCF de gas; pico de más de 16.600 bbl/d","chuPAE"]],
+    hitos:[["1-oct-2026","PAE informa la solicitud de adhesión al RIGI para la recuperación terciaria"]],
+    nota:"Es el mayor yacimiento convencional del país; produce más del 90% de su crudo sin fractura.", src:["cap4","seConc","chuPAE"]
   },
   "og-fenix": {
     met:"Gas convencional costa afuera: plataforma fija no tripulada en 70 m de agua, conectada a las instalaciones existentes de Cuenca Marina Austral 1.",
@@ -270,6 +271,12 @@ const TEC = {
     nums:[["Red total de TGS (todos sus gasoductos)","9.248 km","tgsTr"],["Plantas compresoras de TGS","32, con 772.100 HP instalados","tgsTr"]],
     nota:"TGS publica las cifras de su red completa; las de este gasoducto por separado se cargan cuando haya fuente oficial.",
     src:["tgsTr"] },
+  "ln-dupn": { met:"Oleoducto troncal de crudo en 24 pulgadas que amplía el tramo norte del sistema de Oldelval, desde Puesto Hernández hasta Allen, donde empalma con Duplicar y con el VMOS.",
+    proc:["Recepción de crudo en la cabecera Puesto Hernández","Oleoducto de 24\" por Auca Mahuida y Medanito","Unidad automática de medición en Allen","Transferencia al sistema troncal a Puerto Rosales y al VMOS"],
+    prod:"Petróleo crudo Medanito",
+    nums:[["Longitud","≈ 207 km en 24 pulgadas","oldProsp26"],["Capacidad adicional","35.000 m³/d (≈ 220.000 bbl/d)","oldProsp26"],["Capacidad resultante","47.500 m³/d entre Puesto Hernández y Medanito; 55.400 m³/d entre Medanito y Allen","oldProsp26"],["Inversión","US$ 382 M estimados · US$ 362,8 M computables en la solicitud RIGI","oldProsp26"]],
+    hitos:[["25-mar-2025","El directorio de Oldelval aprueba el proyecto"],["3-mar-2026","Solicitud de adhesión al RIGI"],["ene-2027","Puesta en marcha temprana prevista"],["mar-2027","Finalización prevista"]],
+    src:["oldProsp26"] },
   "ln-dup": { met:"Oleoducto troncal de crudo, de la cuenca Neuquina a la costa atlántica; el crudo se impulsa con estaciones de bombeo y se almacena en cabecera (Allen) y en destino (Puerto Rosales).",
     proc:["Recepción de crudo de los yacimientos en Allen (Río Negro)","Estaciones de bombeo (Chichinales, Zorrilla, Río Colorado, Salitral y otras)","Oleoducto troncal y paralelo Duplicar (525 km)","Entrega en Puerto Rosales a refinerías y a la terminal de exportación"],
     prod:"Petróleo crudo Medanito",
@@ -463,8 +470,8 @@ const TEC = {
     proc:["Pozos de bombeo de salmuera","Concentración en pozas de evaporación solar","Extracción directa (DLE) por extracción con solventes","Purificación","Precipitación de carbonato de litio"],
     prod:"Carbonato de litio (admite hidróxido o cloruro)",
     nums:[["Capacidad","150.000 t/año de carbonato de litio equivalente, en tres etapas de 50.000 t/año","larPPG25"],["Inversión","Etapa 1: US$ 1.124 M (16% de contingencia); total: US$ 3.301 M","larPPG25"],["VAN 8% / TIR","US$ 8.100 M · 32,7% después de impuestos (carbonato a US$ 18.000/t)","larPPG25"],["Recursos medidos e indicados","15,1 Mt de carbonato de litio equivalente (más 6,7 Mt inferidos)","larPPG25"],["Vida útil","30 años","larPPG25"],["Participación","Ganfeng 67% · Lithium Argentina 33%","larPPG25"],["Costo operativo supuesto","≈ US$ 5.000/t, con el que se calcula el VAN de US$ 8.100 M","larQ3c"],["Joint venture","Lithium Argentina cerró la sociedad de PPG con Ganfeng en el 3T 2026","larQ3"]],
-    hitos:[["7-nov-2025","Declaración de impacto ambiental de la etapa 1 (Salta)"],["10-nov-2025","Estudio de alcance (scoping study)"],["1S 2026","Solicitud RIGI prevista por las empresas"]],
-    src:["larPPG25","larQ3c","larQ3"]
+    hitos:[["7-nov-2025","Declaración de impacto ambiental de la etapa 1 (Salta)"],["10-nov-2025","Estudio de alcance (scoping study)"],["1T 2026","Solicitud de adhesión al RIGI presentada"],["fin de 2026","Aprobación del RIGI esperada por Lithium Argentina"]],
+    src:["larPPG25","larQ3c","larQ3","larRIGI"]
   },
 
   "mi-bajo-de-la-alumbrera": {
@@ -487,8 +494,8 @@ const TEC = {
     proc:["Pozos de producción de salmuera (11)","Extracción directa por intercambio iónico (Lilac Gen4)","Reinyección de la salmuera agotada (14 pozos)","Concentración y purificación del eluido","Carbonato de litio grado batería"],
     prod:"Carbonato de litio grado batería",
     nums:[["Capacidad","≈ 25.000 t/año de carbonato de litio equivalente","lkeAR25"],["Inversión","US$ 1.157 M (16% menos que el estudio anterior)","lkeAR25"],["Costo operativo","US$ 5.895/t LCE","lkeAR25"],["VAN 10% / TIR","US$ 1.011 M · 19,7% después de impuestos (carbonato a ≈ US$ 20.500/t)","lkeAR25"],["Reservas","626.760 t LCE (174.230 probadas y 452.540 probables)","lkeAR25"],["Recursos","11,1 Mt LCE (8,2 Mt medidos e indicados) en 275 km²","lkeAR25"],["Vida útil","25 años","lkeAR25"]],
-    hitos:[["14-may-2025","Actualización de recursos"],["4-ago-2025","Adenda del estudio de factibilidad (DFS) y reservas"],["Pendiente","Decisión final de inversión, después de la aprobación ambiental y de sumar un socio"]],
-    src:["lkeAR25"]
+    hitos:[["14-may-2025","Actualización de recursos"],["4-ago-2025","Adenda del estudio de factibilidad (DFS) y reservas"],["sep-2026","Declaración de Impacto Ambiental"],["18-nov-2026","Solicitud de adhesión al RIGI, presentada por Morena del Valle Minerals S.A.U."],["Pendiente","Aprobación del RIGI, socio y decisión final de inversión"]],
+    src:["lkeAR25","lkeRIGI"]
   },
   "mi-sierra-pintada": {
     met:"Uranio en San Rafael (Mendoza): el mayor depósito de uranio conocido del país, explotado por la CNEA en canteras a cielo abierto y procesado en el Complejo Minero Fabril Sierra Pintada. Hoy está en remediación ambiental y bajo licencia de parada prolongada.",
@@ -550,6 +557,15 @@ const TEC = {
   },
 
   // ---------------- OIL & GAS · fichas agregadas el 1-nov-2026 ----------------
+  "og-lllo": VM({ prod:OIL,
+    nums:[["Inversión declarada","US$ 25.000 M en 15 años","ypfLLL"],["Pozos","Más de 1.150","ypfLLL"],["Meseta de producción","≈ 240.000 bbl/d de petróleo y ≈ 10 MMm³/d de gas desde 2032","ypfLLL"],["Exportaciones","≈ US$ 7.000 M por año (petróleo a ≈ US$ 70/bbl)","ypfLLL"],["Bloques","6, 100% de YPF; concesiones no convencionales hasta 2059","ypfLLL"]],
+    hitos:[["15-may-2026","YPF anuncia la solicitud de adhesión al RIGI"],["2032","Comienzo de la meseta de producción prevista"]],
+    src:["seFrac","ypfLLL"] }),
+  "og-bnorte": VM({ prod:OIL,
+    nums:[["Inicio del desarrollo","2027 si se aprueba el RIGI (antes previsto para 2029)","vistQ3tr"],["Perforación","Un equipo más en 2027, sujeto a la aprobación del RIGI","vistQ3tr"]],
+    hitos:[["Al 30-sep-2026","Solicitud RIGI en evaluación"]],
+    nota:"Vista todavía no publicó en sus reportes el monto ni la cantidad de pozos del proyecto RIGI.",
+    src:["seFrac","vistQ3tr","vistFS3Q"] }),
   "og-bdt": VM({ prod:OIL,
     nums:[["Inversión total declarada","US$ 8.729 M (solicitud RIGI)","ypfBdT"],["Pozos","440 en la vida del proyecto","ypfBdT"],["Meseta de producción","≈ 80.000 bbl/d de petróleo y 3 MMm³/d de gas entre 2033 y 2040","ypfBdT"],["Exportaciones","≈ US$ 25.000 M entre 2027 y 2055","ypfBdT"],["Socios","YPF 65% (operador) · Vista 35%","ypfBdT"]],
     hitos:[["30-oct-2026","YPF presenta la solicitud de adhesión al RIGI, la primera del «Hub Norte»"]],
