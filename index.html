@@ -69,6 +69,19 @@
 .pt-s .me{color:var(--ink);font-weight:600}
 .pt-s button{appearance:none;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line)}
 .pt-row dl.pq{margin:0}
+.cosec{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.cosec-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--panel);display:grid;place-items:center;font-weight:700;font-size:14px}
+.cosec h3{margin:0;font-size:18px;font-family:var(--f-display)}.cosec p{margin:2px 0 0;font-size:13px;color:var(--muted);max-width:62ch}
+.evctl{display:flex;gap:8px;flex-wrap:wrap}.evctl .seg button{padding:5px 10px;font-size:12.5px}
+.vtabw{overflow-x:auto;max-width:100%}.vtab{width:100%;min-width:0;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.vtab th,.vtab td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.vtab th:first-child,.vtab td:first-child{text-align:left;white-space:normal}
+.vtab thead th{font-size:11px;color:var(--muted);font-weight:500}
+.vsens td small{display:block;font-size:10.5px;color:var(--muted)}
+.vsens td.pos{color:var(--ink)}.vsens td.neg{color:var(--c6,#c0392b)}
+.vsens th.on,.vsens tr.on th{color:var(--ink);font-weight:700}.vsens tr.on td{background:color-mix(in srgb,var(--c) 8%,var(--panel))}
+.lnk{border:0;background:none;color:var(--c);cursor:pointer;font-size:12.5px;padding:0}
+@media (max-width:640px){ .vtab{font-size:12px}.vtab th,.vtab td{padding:5px 4px} .evctl{width:100%} }
 .evhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 svg.evol{width:100%;height:auto;max-height:260px;overflow:visible}
 svg.evol .ev-v{font-size:12px;font-weight:700;fill:var(--ink);font-variant-numeric:tabular-nums}
@@ -949,8 +962,8 @@ body.gl-full .vtip{z-index:80}
 <script src="data/auto/meta.js?v=20261121b"></script>
 <script src="data/geo/mundo.js?v=20261121b"></script>
 <script src="data/manual/circuito.js?v=20261121b"></script>
-<script src="js/app.js?v=20261210"></script>
-<script src="js/circuito.js?v=20261121b"></script>
+<script src="js/app.js?v=20261217"></script>
+<script src="js/circuito.js?v=20261217"></script>
 <script src="data/auto/actividad.js?v=20261121b"></script>
 <script src="data/manual/ipimin.js?v=20261121b"></script>
 <script src="data/manual/adelantados.js?v=20261214"></script>

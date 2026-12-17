@@ -706,7 +706,7 @@ function miniMap(k){
   </svg>`;
 }
 function mkBlock(k){
-  const m=MK[k]; if(!m) return "";
+  const m=MK[k]; if(!m||!m.px) return "";
   const pos=Math.max(0,Math.min(100,(m.px-m.lo)/(m.hi-m.lo)*100));
   const up=(m.tgt/m.px-1)*100;
   const capTxt = m.cap>=1000?`US$ ${fmt(m.cap/1000)} mil M`:`US$ ${fmt(m.cap)} M`;
@@ -714,6 +714,7 @@ function mkBlock(k){
   return `<div class="proyblock"><p class="eyebrow">Mercado · ${m.tk} en dólares</p><div class="mk">
     <div class="f"><span>Precio</span><b>US$ ${fmt(m.px)}</b><div class="range" title="Rango de 52 semanas"><i style="left:calc(${pos}% - 1px)"></i></div><small>52 semanas: ${fmt(m.lo)} – ${fmt(m.hi)}</small></div>
     ${f("Capitalización",capTxt)}
+    ${m.pb?f("Valor libro",(()=>{ const bv=m.cap/m.pb; return bv>=1000?`US$ ${fmt(bv/1000)} mil M`:`US$ ${fmt(Math.round(bv))} M`; })(),`el mercado paga ${fmt(m.pb)} veces su patrimonio`):""}
     ${f("Precio objetivo promedio",`US$ ${fmt(m.tgt)}`,`${up>=0?"+":""}${Math.round(up)}% · ${m.n} analista${m.n>1?"s":""}`)}
     ${f("Consenso",m.rec)}
     ${f("P/E futuro",`${fmt(m.fpe)}x`)}
@@ -722,6 +723,7 @@ function mkBlock(k){
     ${m.mg!=null?f("Margen EBITDA",`${m.mg}%`):""}
   </div><p class="note">Foto del ${(()=>{const f=(META.pasos&&META.pasos.mercado&&META.pasos.mercado.ok&&META.pasos.mercado.fecha)||"2026-10-13";const [y,m,d]=f.split("-");return `${+d}-${MESL[+m-1]}-${y}`;})()} tomada de Yahoo Finance (fuente no oficial). No es una recomendación de inversión.${m.ev==null?" Esta empresa reporta en pesos, por eso no se muestran ratios sobre EBITDA.":""}</p></div>`;
 }
+const coSec=(n,t,sub)=>`<div class="cosec"><span class="cosec-n">${n}</span><div><h3>${t}</h3><p>${sub}</p></div></div>`;
 function openProfile(k, opt){
   st.coSel=k; if(st.view!=="co") setView("co");
   const c=EMP[k], xs=assetsOf(k).sort((a,b)=>secOrder.indexOf(a.s)-secOrder.indexOf(b.s)||["op","con","pro"].indexOf(a.st)-["op","con","pro"].indexOf(b.st));
@@ -751,11 +753,16 @@ function openProfile(k, opt){
       <div class="stat"><b>${xs.filter(a=>a.st!=="op").length}</b><span>En construcción o proyecto</span></div>
       <div class="stat"><b>${ok}<span style="font-size:18px;color:var(--muted)">${pr?` + ${pr}`:""}</span></b><span>RIGI aprobados${pr?" + en trámite":""}</span></div>
     </div>
-    ${(c.pq||c.pqo)?pqBlock({pq:{...(c.pq||{}),...(c.pqo?{of:c.pqo}:{})}},"Situación actual · producción de la compañía"):""}
-    ${G.hoy}${G.part}${G.proy}
-    ${mkBlock(k)}
+    ${coSec(1,"Cuánto vale hoy","Lo que paga el mercado por la empresa y cuánto vale su patrimonio en los libros.")}
+    ${mkBlock(k)||`<p class="note" style="margin:0">${c.t.length?"Sin datos de mercado cargados para esta empresa.":"No cotiza en bolsa: no hay precio de mercado ni múltiplos públicos."}</p>`}
+    ${coSec(2,"Qué genera hoy","Producción e ingresos de lo que ya está en funcionamiento, y dónde los genera.")}
+    ${(c.pq||c.pqo)?pqBlock({pq:{...(c.pq||{}),...(c.pqo?{of:c.pqo}:{})}},"Producción de la compañía"):""}
+    ${G.hoy}
     ${costBlockCompany(k, xs)}
+    ${coSec(3,"Qué viene","Los proyectos argentinos, su participación y cuánto le suman a lo que genera hoy. El precio cambia los ingresos proyectados; la producción no.")}
+    ${G.part}${G.proy}${G.anual||""}
     ${c.proy?`<div class="proyblock"><p class="eyebrow">Plan y metas de la compañía</p><ul class="proy">${c.proy.map(p=>`<li>${p.t} ${srcLink(p.s)}</li>`).join("")}</ul></div>`:""}
+    ${G.valor?coSec(4,"Cuánto valen los proyectos","Valor actual neto de los proyectos que se pueden valuar, en la parte que le toca a la empresa, contra lo que vale en bolsa. Acá sí pesa la tasa de descuento.")+G.valor:""}
     <div class="projs">
       <p class="eyebrow">Proyectos y activos · ${provs.join(", ")}</p>
       ${xs.map(a=>`<div class="proj" style="--c:${cvar(a.s)}">
@@ -780,6 +787,8 @@ function openProfile(k, opt){
   el.querySelectorAll("[data-cop2]").forEach(b=>b.onclick=()=>openProfile(b.dataset.cop2));
   el.querySelectorAll("[data-ppr]").forEach(b=>b.onclick=()=>{ GL.pr=b.dataset.ppr; glSave(); document.querySelectorAll("[data-gp]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.gp===GL.pr)); openProfile(k,{keep:true}); });
   el.querySelectorAll("[data-val2]").forEach(b=>b.onclick=()=>{ setView("gl"); valOpen(b.dataset.val2); });
+  el.querySelectorAll("[data-vr]").forEach(b=>b.onclick=()=>{ COV.r=+b.dataset.vr; openProfile(k,{keep:true}); });
+  el.querySelectorAll("[data-anm]").forEach(b=>b.onclick=()=>{ COV.modo=b.dataset.anm; openProfile(k,{keep:true}); });
   el.querySelectorAll("[data-tip]").forEach(e=>{ e.onmousemove=ev=>tipOn(ev,`<b>${e.dataset.tip}</b>`); e.onmouseleave=tipOff; });
 }
 

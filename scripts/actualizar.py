@@ -234,6 +234,8 @@ def paso_mercado(E: Estado):
                  "cap": round(i["marketCap"] / 1e6) if i.get("marketCap") else v.get("cap"),
                  "tgt": r1(i.get("targetMeanPrice"), 2), "rec": REC.get(i.get("recommendationKey"), v.get("rec")),
                  "n": i.get("numberOfAnalystOpinions"), "fpe": r1(i.get("forwardPE"))}
+            if i.get("priceToBook"):  # precio / valor libro (Yahoo lo informa ya convertido a la moneda de cotización)
+                d["pb"] = r1(i["priceToBook"], 2)
             if i.get("financialCurrency") == "USD":  # múltiplos sólo si reporta en dólares
                 d["ev"] = r1(i.get("enterpriseToEbitda"))
                 if i.get("ebitda") and i.get("totalDebt") is not None:
