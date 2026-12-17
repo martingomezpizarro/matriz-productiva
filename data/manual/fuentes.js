@@ -66,6 +66,8 @@ Object.assign(SRC, {
   tgsCer: { t:"El Economista – TGS restablece el Complejo Cerri (jun-2025)", u:"https://eleconomista.com.ar/energia/tgs-restablecio-operatividad-total-su-complejo-general-cerri-tras-historica-inundacion-n85530" },
   mega:   { t:"El Economista – Mega: plan de obras y nuevo tren de fraccionamiento", u:"https://eleconomista.com.ar/energia/midstream-modo-expansion-mega-invierte-fuerte-lidera-monetizacion-shale-n94238" },
   sesa:   { t:"MASE / LM Neuquén – Southern Energy y la capacidad de FLNG (2026)", u:"https://mase.lmneuquen.com/gas/con-sesa-argentina-concentra-el-316-la-capacidad-flng-aprobada-el-mundo-n1247195" },
+  profExp:{ t:"Profertil – Comunicado: nuevo paso hacia la expansión de su capacidad productiva (26-oct-2026)", u:"https://www.profertil.com.ar/index.php/noticias-recientes/profertil-da-un-nuevo-paso-hacia-la-expansion-de-su-capacidad-productiva" },
+  agroQ3:{ t:"Adecoagro – Resultados del 3T 2026 (SEC 6-K): segmento Fertilizantes (Profertil)", u:"https://www.sec.gov/Archives/edgar/data/0001499505/000149950526000090/er09302026.htm" },
   profer: { t:"iProfesional – Profertil: capacidad y ampliación (31-ago-2026)", u:"https://www.iprofesional.com/energia/463361-profertil-emite-on-por-90-millones-de-dolares-para-su-produccion-de-fertilizantes" },
   bcrCap: { t:"BCR – Capacidad de molienda del Gran Rosario por planta (encuesta oct-2021)", u:"https://www.bcr.com.ar/es/mercados/investigacion-y-desarrollo/informativo-semanal/noticias-informativo-semanal/el-gran-3" },
   bcrCap13:{ t:"BCR – Capacidad de molienda por planta (informe may-2013)", u:"https://www.bcr.com.ar/es/print/pdf/node/63982" },

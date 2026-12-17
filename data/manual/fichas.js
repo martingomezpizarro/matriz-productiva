@@ -44,13 +44,17 @@ const TEC = {
   "og-lac": VM({ prod:OIL, nums: fr(85,3205,54,60,12179,76489), nota:"Área con más pozos fracturados del país en 2025–2026." }),
   "og-bs":  VM({ prod:OIL, nums: fr(80,2898,50,58,11517,75040) }),
   "og-bdpo":VM({ prod:OIL, nums: fr(52,2969,51,58,11506,77532) }),
-  "og-bdc": VM({ prod:OIL, nums: fr(26,3222,56,58,9685,78476) }),
-  "og-rda": VM({ prod:OIL, nums: fr(51,2532,45,57,9889,61320) }),
+  "og-bdc": VM({ prod:OIL, nums: [...fr(26,3222,56,58,9685,78476),
+    ["Inversión total RIGI","US$ 12.240 M (etapa 1: US$ 4.175 M · etapa 2: US$ 8.065 M)","bo1808_26"],["Desarrollo RIGI","620 pozos y 4 plantas de tratamiento","bo1808_26"],["Compromiso dos primeros años","US$ 1.527 M (US$ 635 M y US$ 892 M)","bo1808_26"]],
+    hitos:[["10-sep-2026","Adhesión al RIGI"],["19-oct-2026","Res. ME 1808/2026 en el Boletín Oficial"],["30-abr-2029","Plazo para la inversión mínima RIGI"]], src:["seFrac","bo1808_26"] }),
+  "og-rda": VM({ prod:OIL, nums: [...fr(51,2532,45,57,9889,61320),
+    ["Inversión RIGI","US$ 4.521 M en activos computables","bo1025_26"],["Desarrollo RIGI","259 pozos horizontales nuevos en tres etapas (50, 70 y 139)","bo1025_26"],["Compromiso dos primeros años","US$ 1.099 M (US$ 521 M y US$ 578 M)","bo1025_26"]],
+    hitos:[["25-jun-2026","Adhesión al RIGI"],["21-jul-2026","Res. ME 1025/2026 en el Boletín Oficial"],["1-jul-2031","Plazo para la inversión mínima RIGI"]], src:["seFrac","bo1025_26"] }),
   "og-fp":  VM({ prod:"Gas seco (metano) de la ventana gasífera de Vaca Muerta y algo de condensado.", nums: fr(16,2493,49,51,10621,83998), nota:"Desarrollado para abastecer el gasoducto Perito Moreno (ex GPNK)." }),
   "og-ape": VM({ prod:"Gas y condensado de la ventana gasífera de Vaca Muerta.", nums: fr(12,2992,49,61,9717,71899) }),
   "og-lll": VM({ prod:"Gas convencional (yacimiento histórico, descubierto en 1977) y nuevos pozos de Vaca Muerta.", nums: fr(3,3100,51,61,12087,70770), nota:"Fue el mayor yacimiento de gas del país; hoy declina y se reconvierte a shale." }),
   "og-ltoldos": VM({ prod:OIL,
-    nums:[["Inversión total RIGI","US$ 6.432 M","bo1771_26"],["Desarrollo","380 pozos horizontales en 78 km²","bo1771_26"],["Horizonte del programa","Hasta 2054, en tres tramos","bo1771_26"],["Vehículo RIGI","UT RIGI Los Toldos (Tecpetrol + Gas y Petróleo del Neuquén)","bo1771_26"]],
+    nums:[["Inversión total RIGI","US$ 6.432 M","bo1771_26"],["Desarrollo","380 pozos horizontales en 78 km²","bo1771_26"],["Horizonte del programa","Hasta 2054, en tres tramos (16, 91 y 273 pozos)","bo1771_26"],["Compromiso dos primeros años","US$ 1.760 M (US$ 1.182 M y US$ 578 M)","bo1771_26"],["Vehículo RIGI","UT RIGI Los Toldos (Tecpetrol + Gas y Petróleo del Neuquén)","bo1771_26"]],
     nota:"Aprobado en el RIGI en oct-2026. Los números de fractura y producción aparecerán cuando empiece a perforar en serie.", src:["bo1771_26","seConc"] }),
   "og-cd": {
     met:"Convencional, cuenca del Golfo San Jorge: miles de pozos verticales con recuperación secundaria (inyección de agua para empujar el crudo) y pilotos de recuperación terciaria con polímeros.",
@@ -203,8 +207,9 @@ const TEC = {
     met:"Salmuera con nanofiltración y pozas de evaporación (unos 3 meses) para obtener un concentrado de cloruro de litio.",
     proc:["Pozos de salmuera (0,5% Li)","Nanofiltración: separa impurezas","Pozas de evaporación finales","Concentrado de cloruro de litio al 6% Li"],
     prod:"Concentrado de cloruro de litio (6% Li)",
-    nums:[["Fase 1","4.000 t/año LCE estabilizado","galan"],["Ampliación","+5.200 t/año (1S 2027)","galan"],["Fase 2","21.000 t/año (permisos aprobados); plan de 4 fases hasta 60.000 t/año","galan"],["Offtake","Authium (EE.UU.): 45.000 t de concentrado en 6–12 años","galan"],["Costo operativo (factibilidad fase 1, 2023)","US$ 3.963/t LCE; inversión US$ 104 M; VAN8 US$ 460 M y TIR 37,5%","galanDFS"],["Puesta en marcha","Primeras ventas de concentrado de cloruro de litio en el 4T 2026; ritmo de 4.000 t/año LCE en el 1S 2027 y 5.200 t/año en el 2S 2027","galSep26"]],
-    src:["galan","galanDFS","galSep26"]
+    nums:[["Fase 1","4.000 t/año LCE estabilizado","galan"],["Ampliación","+5.200 t/año (1S 2027)","galan"],["Fase 2","21.000 t/año (permisos aprobados); plan de 4 fases hasta 60.000 t/año","galan"],["Offtake","Authium (EE.UU.): 45.000 t de concentrado en 6–12 años","galan"],["Costo operativo (factibilidad fase 1, 2023)","US$ 3.963/t LCE; inversión US$ 104 M; VAN8 US$ 460 M y TIR 37,5%","galanDFS"],["Puesta en marcha","Primeras ventas de concentrado de cloruro de litio en el 4T 2026; ritmo de 4.000 t/año LCE en el 1S 2027 y 5.200 t/año en el 2S 2027","galSep26"],["Inversión RIGI","US$ 217 M en activos computables; 12.000 t/año LCE (Res. ME 1271/2025)","bo1271_25"]],
+    hitos:[["17-jul-2025","Adhesión al RIGI"],["28-ago-2025","Res. ME 1271/2025 en el Boletín Oficial"],["31-dic-2029","Plazo para la inversión mínima RIGI"]],
+    src:["galan","galanDFS","galSep26","bo1271_25"]
   },
 
 
@@ -236,12 +241,14 @@ const TEC = {
   "ln-vmos": { met:"Oleoducto troncal de exportación: el crudo de Vaca Muerta se impulsa con estaciones de bombeo hasta una terminal de aguas profundas con monoboyas.",
     proc:["Cabecera en Allen (Río Negro)","Oleoducto troncal de 437 km hasta Punta Colorada","4 estaciones de bombeo y 28 válvulas de bloqueo","Playa de tanques en Punta Colorada","Monoboyas mar adentro y carga de buques"],
     prod:"Crudo Medanito de Vaca Muerta para exportación",
-    nums:[["Longitud","437 km (Allen – Punta Colorada)","rnVmos"],["Capacidad","390.000 bbl/d iniciales, ampliable a 550.000 bbl/d en 2027","rnVmos"],["Capacidad base en la resolución RIGI","377.400 bbl/d","bo302_25"],["Bombeo","4 estaciones de bombeo y 28 válvulas de bloqueo","rnVmos"],["Almacenaje en destino","6 tanques de 120.000 m³","rnVmos"],["Inversión computable RIGI","US$ 2.486 M","bo302_25"]],
+    nums:[["Longitud","437 km (Allen – Punta Colorada)","rnVmos"],["Capacidad","390.000 bbl/d iniciales, ampliable a 550.000 bbl/d en 2027","rnVmos"],["Capacidad base en la resolución RIGI","377.400 bbl/d","bo302_25"],["Bombeo","4 estaciones de bombeo y 28 válvulas de bloqueo","rnVmos"],["Almacenaje en destino","6 tanques de 120.000 m³","rnVmos"],["Inversión computable RIGI","US$ 2.486 M (total declarado: US$ 2.900–3.200 M)","bo302_25"]],
+    hitos:[["6-mar-2025","Adhesión al RIGI"],["21-mar-2025","Res. ME 302/2025 en el Boletín Oficial"],["31-dic-2028","Plazo para la inversión mínima RIGI"]],
     src:["rnVmos","bo302_25"] },
   "ln-gpm": { met:"Gasoducto troncal de alta presión: el gas acondicionado en Tratayén se impulsa con plantas compresoras hasta el nodo Saturno (Salliqueló), donde empalma con el sistema troncal de TGS.",
     proc:["Acondicionamiento del gas en Tratayén (Neuquén)","Planta compresora cabecera Tratayén","Ducto de 36\" por Río Negro y La Pampa","Planta compresora Saturno (Salliqueló, Buenos Aires)","Entrega al sistema troncal"],
     prod:"Gas natural de Vaca Muerta",
-    nums:[["Longitud","573 km (Tratayén – Saturno)","crGpnk"],["Diámetro","36 pulgadas","crGpnk"],["Capacidad con compresión","21 MMm³/d","crGpnk"],["Construcción","10 meses, a cargo de ENARSA: UT Techint-Sacde (440 km) y BTU (133 km)","crGpnk"],["Ampliación RIGI (TGS)","US$ 550 M totales · US$ 513 M computables","bo676_26"]],
+    nums:[["Longitud","573 km (Tratayén – Saturno)","crGpnk"],["Diámetro","36 pulgadas","crGpnk"],["Capacidad con compresión","21 MMm³/d","crGpnk"],["Construcción","10 meses, a cargo de ENARSA: UT Techint-Sacde (440 km) y BTU (133 km)","crGpnk"],["Ampliación RIGI (TGS)","US$ 550 M totales · US$ 513 M computables","bo676_26"],["Capacidad que suma la ampliación","+14 MMm³/d, con 95.400 HP de compresión","bo676_26"]],
+    hitos:[["nov-2025","Inicio de la obra de ampliación (18 meses)"],["30-abr-2026","Adhesión al RIGI"],["13-may-2026","Res. ME 676/2026 en el Boletín Oficial"],["1-abr-2027","Inicio de operación estimado de la ampliación"]],
     src:["crGpnk","bo676_26","seSIG"] },
   "ag-tmult": { met:"Terminal portuaria multipropósito sobre la Vía Navegable Troncal (río Paraná): granel sólido, granos, carga general y líquidos en un mismo predio.",
     proc:["Ingreso de camiones y balanza","Depósito fiscal para graneles bajo control aduanero","Almacenaje en celdas, silos y tanques","Muelle sobre el Paraná","Carga y descarga de buques (importación y exportación)"],
@@ -333,8 +340,8 @@ const TEC = {
     proc:["Mina a cielo abierto (Josemaría)","Planta concentradora de sulfuros","Etapa 2: planta de óxidos de Filo del Sol (Cu, Au, Ag)","Etapa 3: ampliación del concentrador + sulfuros de Filo del Sol, planta desaladora y transporte de concentrado"],
     prod:"Concentrado de cobre con oro y plata",
     nums:[["Producción promedio (PEA, 25 años)","395.000 t de cobre, 711.000 oz de oro y 22,2 Moz de plata por año","vicPEA"],["Procesamiento objetivo","≈ 293.000 t/día","vicPEA"],["Inversión RIGI","US$ 9.737 M totales · US$ 9.025 M computables (Res. ME 1154/2026)","bo1154_26"],["Cronograma de inversión RIGI","Etapa 1 hasta dic-2026 · etapa 2 de 2027 a 2031","bo1154_26"],["Primera producción","2030 (Josemaría, según el estudio de la empresa)","vicPEA"],["Costo (estudio integrado feb-2026)","AISC neto de subproductos US$ 0,47/lb de cobre (oro y plata a US$ 3.300 y 40/oz); bruto ≈ US$ 4,18/lb","vicPEAr"],["VAN / TIR","VAN8 US$ 9.500 M · TIR 14,8%; etapa 1: US$ 7.100 M de inversión","vicPEAr"]],
-    hitos:[["jun-2026","Adhesión al RIGI"],["30-jul-2026","Res. ME 1154/2026 en el Boletín Oficial"],["dic-2028","Plazo para la inversión mínima RIGI"],["2030","Primera producción (Josemaría)"]],
-    src:["vicPEA","bo1154_26","vicPEAr"]
+    hitos:[["jun-2026","Adhesión al RIGI"],["30-jul-2026","Res. ME 1154/2026 en el Boletín Oficial"],["16-dic-2026","Res. SM 107/2026: 23 posiciones más en el listado importable con franquicia del RIGI"],["dic-2028","Plazo para la inversión mínima RIGI"],["2030","Primera producción (Josemaría)"]],
+    src:["vicPEA","bo1154_26","vicPEAr","sm107_26"]
   },
   "mi-azules": {
     met:"Pórfido de cobre a cielo abierto con lixiviación en pilas y SX-EW: produce cátodos en la mina, sin fundición ni concentrado.",
@@ -610,8 +617,9 @@ const TEC = {
     met:"Fertilizantes nitrogenados a partir de gas natural de Vaca Muerta y la Cuenca Neuquina.",
     proc:["Gas natural","Reformado con vapor → hidrógeno","Síntesis de amoníaco","Síntesis de urea","Granulado y despacho por buque y camión"],
     prod:"Urea granulada (46% N) y amoníaco",
-    nums:[["Urea","≈ 1.320.000 t/año","profer"],["Amoníaco","≈ 790.000 t/año","profer"],["Mercado","Abastece más de la mitad de la urea que usa el país","profer"],["Ampliación en estudio","Duplicar la urea: US$ 1.500–2.000 M","profer"],["Accionistas","Adecoagro 90% · ACA 10% (desde dic-2025)","profer"]],
-    src:["profer"]
+    nums:[["Urea","≈ 1.320.000 t/año","profer"],["Amoníaco","≈ 790.000 t/año","profer"],["Mercado","Abastece más de la mitad de la urea que usa el país","profer"],["Ampliación en estudio","Tren nuevo de amoníaco y urea: +1,5 Mt/año, para llegar a 2,82 Mt/año de urea; US$ 1.700 M estimados","profExp"],["Producción 3T 2026","342.000 t de urea; 960.000 t en nueve meses","agroQ3"],["Accionistas","Adecoagro 90% · ACA 10% (desde dic-2025)","profer"]],
+    hitos:[["2027","Decisión final de inversión de la ampliación"],["2031","Inicio previsto de la producción adicional (45 meses de obra)"]],
+    src:["profer","profExp","agroQ3"]
   },
   // ---------------- Fichas completadas el 3-nov-2026 ----------------
   "ag-cofco": {
