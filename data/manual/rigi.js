@@ -25,7 +25,7 @@
 // ============================================================
 
 const RIGI_META = {
-  actualizado: "2026-12-17",
+  actualizado: "2026-12-18",
   nota: "Montos de las resoluciones del Boletín Oficial. Cuando la resolución informa activos computables y total, se muestran ambos.",
   portal: "https://www.argentina.gob.ar/economia/rigi"
 };
@@ -77,6 +77,7 @@ const RIGI_SRC = {
   lkeRIGI:   { t: "Lake Resources – Comunicado a la ASX: solicitud de adhesión al RIGI del proyecto Kachi (18-nov-2026)", u: "https://investorhub.lakeresources.com.au/announcements/VQd06q-submission-of-rigi-application-for-kachi-lithium-project" },
   larRIGI:   { t: "Lithium Argentina – Informe de gestión del 3T 2026 (SEC 6-K): solicitud RIGI de PPG", u: "https://www.sec.gov/Archives/edgar/data/0001440972/000162828026072491/lar-20260930xexx992mda.htm" },
   jujCNGR:   { t: "Gobierno de Jujuy – Jujuy avanza con un nuevo proyecto de litio que busca adherir al RIGI (CNGR, 30-mar-2026)", u: "https://prensa.jujuy.gob.ar/jujuy/jujuy-avanza-un-nuevo-proyecto-litio-que-busca-adherir-al-rigi-n123117" },
+  celRIGI:   { t: "Challenger Gold – Comunicado a la ASX «Hualilan Development Advances with Clear Funding Pathway» (4-dic-2026): solicitud de adhesión al RIGI de Hualilán", u: "https://www.marketindex.com.au/asx/cel/announcements/hualilan-development-advances-with-clear-funding-pathway-6A1358898" },
   ngexRIGI:  { t: "NGEx Minerals – Resumen de sustentabilidad 2025: solicitud RIGI completada en abr-2026 (14-may-2026)", u: "https://ngexminerals.com/news/ngex-releases-2025-sustainability-summary-122811/" },
   oldProsp26:{ t: "Oldelval – Actualización del prospecto 2026 (29-jun-2026): proyecto Duplicar Norte y solicitud RIGI", u: "https://www.oldelval.com/wp-content/uploads/2026/07/2026-06-29-Actualizacion-Prospecto-2026.pdf" },
   ypfLLL:    { t: "YPF – Presentación a inversores del 2T 2026 (ago-2026): proyecto LLL Oil", u: "https://investors.ypf.com/documents/presentaciones/YPF%20-%20Investor%20Presentation%202Q26.pdf" },
@@ -137,7 +138,7 @@ const RIGI = {
     cap:"Petróleo no convencional con gas asociado en el área Narambuena, norte de Vaca Muerta: ≈ 606 pozos en la vida del proyecto (21 años), meseta de ≈ 80.000 bbl/d de petróleo y ≈ 3 MMm³/d de gas entre 2035 y 2045, y exportaciones por ≈ US$ 33.000 M entre 2027 y 2059. Segundo RIGI del «Hub Norte» de YPF; solicitud presentada el 24-nov-2026, sin resolución todavía",
     verif:"empresa", src:["ypfNaramb"] },
   "og-gprk": { st:"en_evaluacion", vpu:"GeoPark con Gas y Petróleo del Neuquén (VPU que integra los dos bloques)",
-    cap:"Desarrollo integrado de Loma Jarillosa Este y Puesto Silva Oeste (petróleo no convencional): inversión de más de US$ 1.000 M para pasar de ≈ 1.500 a ≈ 20.000 bbl/d en tres años, según GeoPark. Solicitud presentada en may-2026; el Comité Evaluador la aprobó (anuncio del Ministerio de Economía del 1-dic-2026) y el Gobierno del Neuquén informó una inversión de US$ 1.068 M, pico de 20.000 bbl/d, 680 puestos en construcción y exportaciones por más de US$ 400 M anuales. Al 17-dic-2026 la resolución todavía no salió en el Boletín Oficial (los montos se cargarán con ella)",
+    cap:"Desarrollo integrado de Loma Jarillosa Este y Puesto Silva Oeste (petróleo no convencional): inversión de más de US$ 1.000 M para pasar de ≈ 1.500 a ≈ 20.000 bbl/d en tres años, según GeoPark. Solicitud presentada en may-2026; el Comité Evaluador la aprobó (anuncio del Ministerio de Economía del 1-dic-2026) y el Gobierno del Neuquén informó una inversión de US$ 1.068 M, pico de 20.000 bbl/d, 680 puestos en construcción y exportaciones por más de US$ 400 M anuales. Al 18-dic-2026 la resolución todavía no salió en el Boletín Oficial (los montos se cargarán con ella)",
     verif:"empresa", src:["gprkRIGI","nqnGprk"] },
 
   "og-lllo": { st:"presentado", vpu:"YPF S.A. (100%)", total:25000,
@@ -176,6 +177,9 @@ const RIGI = {
     cap:"53.000 t/año de carbonato de litio grado batería por extracción directa (DLE), con potencial de 60.000 t/año. Etapa 1 de jul-2024 a dic-2027; etapa 2 de 2026 a 2029; exportación de la planta de 25.000 t/año estimada para ene-2028. La Res. SM 89/2026 (27-oct-2026) sumó 7 posiciones de bienes de capital al listado importable con franquicia",
     verif:"bo_extracto", src:["bo735_25","sm89_26"] },
   "mi-sdv": { st:"presentado", vpu:"Rio Tinto (Sal de Vida)", total:638, verif:"empresa", src:["rtQ2rigi"] },
+  "mi-hualilan": { st:"presentado", vpu:"Challenger Gold (el comunicado no nombra el vehículo)",
+    cap:"Oro-plata-zinc en Ullum (San Juan): lixiviación en pilas y luego flotación; primera producción comercial prevista para principios de 2029. Challenger informó a la ASX el 4-dic-2026 que pidió la adhesión al RIGI y que espera la confirmación en el primer semestre de 2027; el comunicado no informa el monto declarado ni la fecha exacta de presentación",
+    verif:"empresa", src:["celRIGI"] },
   "mi-kachi": { st:"presentado", vpu:"Morena del Valle Minerals S.A.U. (Lake Resources)",
     cap:"Litio por extracción directa (DLE) en Catamarca. Solicitud informada a la ASX el 18-nov-2026, después de la Declaración de Impacto Ambiental de sep-2026; el comunicado no informa el monto",
     verif:"empresa", src:["lkeRIGI"] },

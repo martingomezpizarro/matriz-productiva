@@ -454,8 +454,8 @@ const TEC = {
     proc:["Mina a cielo abierto","Chancado","Lixiviación en pilas (8 Mt/año) para el mineral oxidado","Planta de flotación (1,5 Mt/año) para el sulfurado, unos dos años después","Doré de oro y concentrados"],
     prod:"Doré de oro (lixiviación) y concentrados con oro, plata y zinc (flotación)",
     nums:[["Producción","≈ 105.000 oz AuEq/año los primeros años; ≈ 135.000 oz AuEq/año el resto de la vida útil","celPFS26"],["Producción vida útil","1,84 Moz AuEq: 1,67 Moz de oro, 6,39 Moz de plata y 74.000 t de zinc","celPFS26"],["Reservas probables","62,9 Mt a 0,75 g/t Au: 1,51 Moz de oro, 7,73 Moz de plata y 170.000 t de zinc","celPFS26"],["Inversión","US$ 267 M iniciales con contingencia; US$ 604 M en toda la vida útil","celPFS26"],["VAN 5% / TIR","US$ 1.101 M después de impuestos · 45% antes de impuestos (oro a US$ 3.500/oz)","celPFS26"],["Vida útil","14,25 años de minería","celPFS26"],["AISC (prefactibilidad may-2026)","US$ 1.618/oz de oro pagable en la vida útil","celASX26"],["Inversión previa a producción","US$ 232 M según el anuncio en ASX","celASX26"]],
-    hitos:[["18-may-2026","Actualización del estudio de prefactibilidad"],["≈ 18 meses de obra","Inicio de la lixiviación en pilas"],["+2 años","Arranque de la planta de flotación"]],
-    src:["celPFS26","celASX26"]
+    hitos:[["18-may-2026","Actualización del estudio de prefactibilidad"],["4-dic-2026","Challenger informa a la ASX su solicitud de adhesión al RIGI; espera la confirmación en el 1S 2027 y la primera producción comercial a principios de 2029"],["≈ 18 meses de obra","Inicio de la lixiviación en pilas"],["+2 años","Arranque de la planta de flotación"]],
+    src:["celPFS26","celASX26","celRIGI"]
   },
   "mi-altar": {
     met:"Pórfido de cobre-oro en Calingasta (San Juan): tajo abierto que pasa a explotación subterránea por hundimiento de bloques (block caving).",
