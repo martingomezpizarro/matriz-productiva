@@ -32,12 +32,13 @@
 //   { k:"crushing", g:"ag", n:"Molienda de soja", u:"miles de t", org:"CIARA-CEC",
 //     d:{ "2026-11":{ v:3500, ia:5.2, s:"ciara_nov26", f:"2026-12-05" } } }
 // ============================================================
-const ADEL_META = { actualizado: "2026-12-14" };
+const ADEL_META = { actualizado: "2026-12-21" };
 
 const ADEL_SRC = {
   indec_ipi_oct26:  { t:"INDEC – Índice de producción industrial manufacturero, octubre de 2026 (informe técnico del 9-dic-2026)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_12_265D36F4DD33.pdf" },
   indec_isac_oct26: { t:"INDEC – Indicadores de coyuntura de la actividad de la construcción (ISAC), octubre de 2026 (informe técnico del 9-dic-2026)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/isac_12_26844EEEE492.pdf" },
-  indec_ica_oct26:  { t:"INDEC – Intercambio comercial argentino, octubre de 2026 (informe técnico del 19-nov-2026)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf" },
+  indec_ica_nov26:  { t:"INDEC – Intercambio comercial argentino, noviembre de 2026 (informe técnico del 18-dic-2026; incluye octubre revisado)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/ica_12_264501AB5F85.pdf" },
+  arca_rec_nov26:   { t:"ARCA – Recaudación tributaria de noviembre de 2026 (1-dic-2026); variación real: nominal interanual deflactada por el IPC interanual de INDEC (31,9%)", u:"https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=6018" },
   bcra_imm_oct26:   { t:"BCRA – Informe Monetario Mensual, octubre de 2026 (préstamos en pesos al sector privado, promedios mensuales)", u:"https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/informe-monetario-mensual-2026-10.pdf" },
   caa_oct26:        { t:"Cámara Argentina del Acero (Acero Argentino) – producción de acero crudo de octubre de 2026, vía SteelOrbis", u:"https://www.steelorbis.com/steel-news/latest-news/argentinas-crude-steel-output-falls-57-percent-month-on-month-in-october-1494556.htm" },
   ciccra_oct26:     { t:"CICCRA – Informe económico mensual Nº 309, octubre de 2026 (faena con datos de la Secretaría de Agricultura)", u:"https://ciccra.com.ar/wp-content/uploads/2026/11/Inf-No-309-2026-octubre.pdf" },
@@ -45,7 +46,8 @@ const ADEL_SRC = {
   indec_ipimin_oct26: { t:"INDEC – Índice de producción industrial minero, octubre de 2026 (informe técnico del 9-dic-2026; petróleo y gas con datos de la Secretaría de Energía)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_12_2667EFB253D6.pdf" },
   indec_issp_sep26: { t:"INDEC – Indicador sintético de servicios públicos (ISSP), septiembre de 2026 (informe técnico del 10-dic-2026)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/issp_12_26E9CA9F2B48.pdf" },
   bcra_imm_nov26:   { t:"BCRA – Informe Monetario Mensual, noviembre de 2026 (préstamos en pesos al sector privado, variación real s.e.)", u:"https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/informe-monetario-mensual-2026-11.pdf" },
-  senasa_faena_nov26: { t:"Senasa – faena vacuna de noviembre de 2026 (dato preliminar), vía Bichos de Campo", u:"https://bichosdecampo.com/se-modera-la-caida-de-la-faena-vacuna-en-noviembre-la-baja-de-la-actividad-en-los-frigorificos-fue-de-13-y-crecio-con-fuerza-la-oferta-de-machos/" },
+  abc_faena_nov26:  { t:"Consorcio de Exportadores de Carnes Argentinas (ABC) – faena vacuna de noviembre de 2026, vía Infobae", u:"https://www.infobae.com/revista-chacra/2026/12/12/la-faena-vacuna-ante-una-senal-de-recuperacion-o-una-oferta-que-sigue-ajustandose/" },
+  ciara_oct26:      { t:"CIARA-CEC – Monitor Agroindustrial de noviembre de 2026 (molienda de octubre), vía Infobae", u:"https://www.infobae.com/revista-chacra/2026/12/09/la-agroindustria-exportadora-rompe-records-maiz-trigo-y-girasol-impulsaron-un-octubre-historico/" },
   afcp_nov26:       { t:"AFCP – Despachos de cemento de noviembre de 2026 (informe provisorio), vía eduardogerman.com", u:"https://eduardogerman.com/2026/12/03/despacho-cemento-noviembre-2026-afcp/" },
 };
 
@@ -57,16 +59,17 @@ const ADEL = [
   { k: "gasoil",   d: {} },
   { k: "minas",    d: {} },
   { k: "agro",     d: {} },
-  { k: "faena", d: { "2026-10": { v:1064000, ia:-11.6, s:"ciccra_oct26" }, "2026-11": { v:1055000, ia:-1.3, s:"senasa_faena_nov26", f:"2026-12-02" } } },
+  { k: "faena", d: { "2026-10": { v:1064000, ia:-11.6, s:"ciccra_oct26" }, "2026-11": { v:1036000, ia:-1.6, mm:-2.8, s:"abc_faena_nov26", f:"2026-12-12" } } },
+  { k: "crushing", g:"ag", n:"Molienda de soja", u:"miles de t", org:"CIARA-CEC", d: { "2026-10": { v:3923, mm:-2.1, s:"ciara_oct26", f:"2026-12-09" } } },
   { k: "pesca",    d: {} },
   { k: "ipi", d: { "2026-10": { v:123.0, ia:-2.7, mm:0.7, sa:true, s:"indec_ipi_oct26", f:"2026-12-09" } } },
   { k: "acero", d: { "2026-10": { v:329.4, ia:-11.7, mm:-5.7, s:"caa_oct26", f:"2026-11-30" } } },
   { k: "isac", d: { "2026-10": { v:163.1, ia:-3.2, mm:-4.3, sa:true, s:"indec_isac_oct26", f:"2026-12-09" } } },
   { k: "cemento", d: { "2026-11": { v:849.33, ia:2.4, s:"afcp_nov26", f:"2026-12-03" } } },
   { k: "issp", d: { "2026-09": { v:184.7, ia:-0.8, mm:-0.3, sa:true, s:"indec_issp_sep26", f:"2026-12-10" } } },
-  { k: "expo", d: { "2026-10": { v:10061, ia:26.4, mm:2.7, sa:true, s:"indec_ica_oct26", f:"2026-11-19" } } },
-  { k: "impo", d: { "2026-10": { v:6668, ia:-6.7, mm:1.5, sa:true, s:"indec_ica_oct26", f:"2026-11-19" } } },
+  { k: "expo", d: { "2026-10": { v:10118, ia:27.1, mm:4.6, sa:true, s:"indec_ica_nov26", f:"2026-12-18" }, "2026-11": { v:9202, ia:13.1, mm:-4.3, sa:true, s:"indec_ica_nov26", f:"2026-12-18" } } },
+  { k: "impo", d: { "2026-10": { v:6675, ia:-6.6, mm:1.6, sa:true, s:"indec_ica_nov26", f:"2026-12-18" }, "2026-11": { v:5943, ia:6.2, mm:-0.6, sa:true, s:"indec_ica_nov26", f:"2026-12-18" } } },
   { k: "prest", d: { "2026-10": { ia:-0.1, mm:0.5, sa:true, s:"bcra_imm_oct26", f:"2026-11-11" }, "2026-11": { mm:0.3, sa:true, s:"bcra_imm_nov26", f:"2026-12-09" } } },
-  { k: "iva",      d: {} },
-  { k: "cyd",      d: {} },
+  { k: "iva", d: { "2026-11": { ia:-1.0, s:"arca_rec_nov26", f:"2026-12-01" } } },
+  { k: "cyd", d: { "2026-11": { ia:-5.2, s:"arca_rec_nov26", f:"2026-12-01" } } },
 ];
