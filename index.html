@@ -857,16 +857,34 @@ body.gl-full .vtip{z-index:80}
   .drawer,.drawer *,.statsec,.coprof>*,.bar .bf,.tablewrap,.cowrap,.statwrap{animation:none!important}
   .par,.pt path{transition:none}
 }
+/* ===== Encabezado del celular en una sola línea: vista ▾ · buscador · capas ===== */
+.vsm{display:none}
+@media (max-width: 860px){
+  header.top{flex-wrap:nowrap;gap:8px;position:relative}
+  header.top .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  header.top .vsm{display:inline-flex;flex:none;align-items:center;gap:7px;height:42px;padding:0 12px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+  header.top .vsm svg{width:10px;height:7px;transition:transform .2s}
+  header.top .vsm[aria-expanded="true"] svg{transform:rotate(180deg)}
+  header.top .search{order:1;flex:1 1 0;min-width:0}
+  header.top .search input{width:100%;height:42px;font-size:16px}
+  header.top .btn-admin{order:2;flex:none;width:42px;height:42px}
+  header.top .btn-layers{order:3;width:42px;height:42px;padding:0;font-size:0;gap:0;justify-content:center}
+  header.top .btn-layers::before{margin:0}
+  header.top .seg{display:none}
+  header.top.vopen .seg{display:flex;flex-direction:column;position:absolute;left:0;top:48px;width:200px;z-index:30;padding:4px;overflow:visible;box-shadow:var(--shadow)}
+  header.top.vopen .seg button,header.top.vopen .seg .segl{display:block;width:100%;text-align:left;padding:11px 12px;font-size:15px}
+}
 </style>
 
 <div class="app">
   <header class="top">
+    <button class="vsm" id="btnVista" aria-expanded="false" aria-controls="vistas"><span id="vistaN">Mapa</span><svg viewBox="0 0 10 7" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1.2l4 4 4-4"/></svg></button>
     <div class="brand"><h1>Matriz Productiva</h1><span class="sub">Argentina · Oil &amp; Gas · Minería · Agro</span></div>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" placeholder="Buscar activo, empresa o provincia" aria-label="Buscar">
     </div>
-    <div class="seg" role="group" aria-label="Vista">
+    <div class="seg" id="vistas" role="group" aria-label="Vista">
       <button id="vMap" aria-pressed="true">Mapa</button>
       <button id="vTab" aria-pressed="false">Tabla</button>
       <button id="vCo" aria-pressed="false">Empresas</button>
@@ -961,8 +979,8 @@ body.gl-full .vtip{z-index:80}
 <script src="data/auto/produccion.js?v=20261121b"></script>
 <script src="data/auto/meta.js?v=20261121b"></script>
 <script src="data/geo/mundo.js?v=20261121b"></script>
-<script src="data/manual/circuito.js?v=20261223"></script>
-<script src="js/app.js?v=20261223"></script>
+<script src="data/manual/circuito.js?v=20261223b"></script>
+<script src="js/app.js?v=20261223b"></script>
 <script src="js/circuito.js?v=20261217"></script>
 <script src="data/auto/actividad.js?v=20261121b"></script>
 <script src="data/manual/ipimin.js?v=20261121b"></script>

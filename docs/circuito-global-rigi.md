@@ -35,7 +35,7 @@ Análisis al 5-nov-2026. Los números de este documento son los que calcula la v
 5. **McEwen Copper → McEwen Mining.** Los Azules (cátodos SX-EW, 148 kt/año de promedio y 205 kt/año los primeros 5 años) convierte a una productora chica de oro en una empresa de cobre:
    - su parte del proyecto generaría ≈ US$ 680 M por año, ≈ 2 veces los ingresos económicos del grupo hoy (≈ US$ 341 M incluido el 49% de San José);
    - con San José, la Argentina sería ≈ 80% del negocio;
-   - el VAN atribuible (46,3% de US$ 2.940 M ≈ US$ 1.360 M) supera la capitalización bursátil de McEwen (≈ US$ 1.100–1.300 M en 2026);
+   - el VAN atribuible (46,3% de US$ 2.940 M ≈ US$ 1.360 M) es más del doble de la capitalización bursátil de McEwen (≈ US$ 626 M en dic-2026);
    - su parte de la inversión inicial (≈ US$ 1.470 M de US$ 3.168 M) también es mayor que su valor de mercado. Por eso el plan de salida a bolsa de McEwen Copper y el ingreso de socios (Rio Tinto tiene 35,4% desde dic-2026, tras comprar la parte de Stellantis) diluyen su participación. Para el accionista de McEwen Mining, Los Azules es a la vez la mayor fuente de valor y el mayor riesgo de financiamiento.
 6. **Oro y plata: extender, no crecer.** El RIGI de Veladero cubre nuevas pilas de lixiviación (+1,63 Moz) y alarga la vida de la mina; Veladero fue ≈ 7% de las onzas de Barrick en 2025.
 
@@ -97,7 +97,7 @@ Resultado del modelo con el precio de cada estudio, contra lo que publicó la em
 
 El modelo es más simple que los estudios (sin capital de trabajo, deuda ni quebrantos), así que sirve para ver sensibilidades y órdenes de magnitud, no para reemplazarlos. Los supuestos propios de cada proyecto están escritos en la ficha.
 
-**McEwen:** con el precio del estudio, su 46,3% de Los Azules vale ≈ US$ 1.160 M en el modelo, casi toda su capitalización (≈ US$ 1.100–1.300 M). Con 2 puntos más de tasa (de 8% a 10%), el VAN a 100% cae ≈ US$ 750 M, un 30%: casi lo mismo que una baja de 10% en el precio del cobre (≈ US$ 900 M). Por eso las desarrolladoras sufren tanto cuando suben las tasas, aunque el metal no caiga.
+**McEwen:** con el precio del estudio, su 46,3% de Los Azules vale ≈ US$ 1.160 M en el modelo, casi el doble de su capitalización (≈ US$ 626 M en dic-2026). Con 2 puntos más de tasa (de 8% a 10%), el VAN a 100% cae ≈ US$ 750 M, un 30%: casi lo mismo que una baja de 10% en el precio del cobre (≈ US$ 900 M). Por eso las desarrolladoras sufren tanto cuando suben las tasas, aunque el metal no caiga.
 
 ## 6. Movimiento
 

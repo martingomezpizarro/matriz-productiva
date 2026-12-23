@@ -662,8 +662,18 @@ function setView(v){
   document.getElementById("vGl").setAttribute("aria-pressed",v==="gl");
   document.getElementById("glWrap").hidden = v!=="gl";
   if(v==="gl"){ drawer.hidden=true; if(window.renderCircuito) renderCircuito(); }
+  document.getElementById("vistaN").textContent={map:"Mapa",table:"Tabla",co:"Empresas",stats:"Actividad",gl:"Circuito"}[v]||"Vista"; vistaMenu(false);
   try{ localStorage.setItem("mp-view",v); }catch(e){}
 }
+// Menú de vistas del celular (en la computadora las vistas van a la vista, en la misma barra)
+function vistaMenu(abrir){
+  document.querySelector("header.top").classList.toggle("vopen",abrir);
+  document.getElementById("btnVista").setAttribute("aria-expanded",abrir);
+}
+document.getElementById("btnVista").onclick=()=>vistaMenu(document.getElementById("btnVista").getAttribute("aria-expanded")!=="true");
+document.addEventListener("pointerdown",ev=>{ if(!ev.target.closest("#btnVista,#vistas")) vistaMenu(false); },true);
+document.addEventListener("keydown",ev=>{ if(ev.key==="Escape") vistaMenu(false); });
+{ const mq=matchMedia("(max-width:860px)"), q=document.getElementById("q"), ph=q.placeholder, f=()=>q.placeholder=mq.matches?"Buscar…":ph; mq.addEventListener("change",f); f(); }
 document.getElementById("vMap").onclick=()=>setView("map");
 document.getElementById("vTab").onclick=()=>setView("table");
 document.getElementById("vCo").onclick=()=>setView("co");

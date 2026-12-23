@@ -163,7 +163,7 @@ const CIR_EMP = {
     claves:[
       "Los Azules convierte a una productora de oro chica en una empresa de cobre: su parte del proyecto generaría ≈ 2 veces los ingresos de todo el grupo hoy.",
       "Con San José, la Argentina pasaría a ser ≈ 80% del negocio económico de McEwen.",
-      "El VAN atribuible de Los Azules (46,3% de US$ 2.940 M ≈ US$ 1.360 M) supera la capitalización bursátil de McEwen (≈ US$ 1.100–1.300 M en 2026): el mercado descuenta riesgo de ejecución y de financiamiento.",
+      "El VAN atribuible de Los Azules (46,3% de US$ 2.940 M ≈ US$ 1.360 M) es más del doble de la capitalización bursátil de McEwen (≈ US$ 626 M en dic-2026): el mercado descuenta riesgo de ejecución y de financiamiento.",
       "Su parte de la inversión inicial (≈ US$ 1.470 M de US$ 3.168 M) es mayor que su valor de mercado: por eso el plan de salida a bolsa de McEwen Copper y el ingreso de socios diluyen su participación.",
       "Rio Tinto es el segundo accionista de McEwen Copper, con 35,4%, tras comprar la parte de Stellantis (dic-2026). El precio implica ≈ US$ 1.250 M por toda McEwen Copper y US$ 579 M por el 46,3% de McEwen, que no vendió ni recibió fondos. También caducó el derecho de Stellantis a comprar cátodos: esa producción queda libre para otros compradores o financistas."
     ] },
