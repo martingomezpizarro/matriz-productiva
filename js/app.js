@@ -411,8 +411,25 @@ function stepAsset(d){
   const i=xs.findIndex(a=>a.id===st.sel);
   select(xs[(i<0?0:(i+d+xs.length)%xs.length)].id, d>0?"fwd":"back");
 }
+// Descripción en detalle (data/manual/descripciones.js): qué es, cómo funciona, historia y tiempos.
+const fuenteS = k => SRC[k] ? `<a class="fu" href="${SRC[k].u}" target="_blank" rel="noopener" title="${SRC[k].t.replace(/"/g,"&quot;")}">fuente</a>` : "";
+const descDe = a => (typeof DESC!=="undefined" && DESC[a.id]) || null;
+function descBlock(a,T){
+  const d=descDe(a), et=a.estOf&&ETAPA_EXP[a.estOf];
+  const etapa = et ? `<p class="etapa"><b>${a.estOf}.</b> ${et}</p>` : "";
+  if(!d) return `<p>${a.d}</p>${etapa}`;
+  const ss=(d.s||(T&&T.src)||[]).filter(k=>SRC[k]).slice(0,4);
+  return `<div class="desc">
+    <section><p class="eyebrow">Qué es</p><p>${d.q}</p></section>
+    <section><p class="eyebrow">Cómo funciona</p><p>${d.f||COMO[d.c]}</p></section>
+    <section><p class="eyebrow">Historia</p>${d.h?`<ul class="hist">${d.h.map(([f,x,k])=>`<li><b>${f}</b><span>${x} ${fuenteS(k)}</span></li>`).join("")}</ul>`:`<p class="note" style="margin:0">Todavía sin una fuente confirmada sobre sus orígenes.</p>`}</section>
+    <section><p class="eyebrow">Tiempos</p><p>${d.t}</p>${etapa}</section>
+    ${ss.length?`<p class="note dsrc">Fuentes: ${ss.map(k=>`<a href="${SRC[k].u}" target="_blank" rel="noopener">${SRC[k].t}</a>`).join(" · ")}</p>`:""}
+  </div>`;
+}
 function srcList(a){
-  const list = a.src.map(k=>SRC[k]);
+  const dd=descDe(a);
+  const list = [...new Set([...a.src, ...(dd?[...(dd.s||[]),...(dd.h||[]).map(x=>x[2])]:[])])].map(k=>SRC[k]).filter(Boolean);
   a.emp.forEach(([k])=>{ if(EMP[k].w) list.push({t:`${EMP[k].n} – sitio institucional`,u:EMP[k].w}); });
   return `<ul class="src">${list.map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`).join("")}</ul>`;
 }
@@ -445,7 +462,8 @@ function openAsset(a, tab, dir){
   const tabs = T ? {res:"Resumen", tec:"Cómo funciona", emp:`Empresas (${a.emp.length})`, src:"Fuentes"} : {res:"Resumen", emp:`Empresas (${a.emp.length})`, src:"Fuentes"};
   let body="";
   if(tab==="res") body = `
-    <p>${a.d}</p>
+    ${descBlock(a,T)}
+    <p class="eyebrow">Ficha</p>
     <dl class="facts">
       <dt>Sector</dt><dd>${SECT[a.s].n}</dd>
       <dt>Eslabón</dt><dd>${e.n}</dd>

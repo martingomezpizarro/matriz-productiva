@@ -908,6 +908,15 @@ body.gl-full .vtip{z-index:80}
   .drawer.drawer :is(.pq dd,.proy li)>a[target="_blank"]{text-decoration:none}
 }
 .drawer .dbody :is(p:not(.eyebrow),.proy li,.flow li){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.desc{display:flex;flex-direction:column;gap:12px}
+.desc section{display:flex;flex-direction:column;gap:4px}
+.desc .eyebrow,.dbody>.eyebrow{margin:0}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.hist li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px}
+.hist b{font-weight:600;color:var(--c);font-variant-numeric:tabular-nums}
+.fu{color:var(--muted);font-size:11px;text-decoration:none;border-bottom:1px dotted var(--muted)}
+.etapa{font-size:12px;color:var(--muted);border-left:2px solid var(--c);padding-left:8px;margin-top:4px!important}
+.dsrc{font-size:11px;margin:0;text-align:left!important}
 </style>
 
 <div class="app">
@@ -1003,7 +1012,7 @@ body.gl-full .vtip{z-index:80}
 <script src="data/manual/fuentes.js?v=20261223"></script>
 <script src="data/auto/fuentes-auto.js?v=20261121b"></script>
 <script src="data/manual/empresas.js?v=20261121b"></script>
-<script src="data/manual/activos.js?v=20261223"></script>
+<script src="data/manual/activos.js?v=20261223b"></script>
 <script src="data/auto/mercado.js?v=20261121b"></script>
 <script src="data/manual/estadisticas.js?v=20261121b"></script>
 <script src="data/manual/fichas.js?v=20261223"></script>
@@ -1014,7 +1023,8 @@ body.gl-full .vtip{z-index:80}
 <script src="data/auto/meta.js?v=20261121b"></script>
 <script src="data/geo/mundo.js?v=20261121b"></script>
 <script src="data/manual/circuito.js?v=20261223b"></script>
-<script src="js/app.js?v=20261223c"></script>
+<script src="data/manual/descripciones.js?v=20261223"></script>
+<script src="js/app.js?v=20261223d"></script>
 <script src="js/circuito.js?v=20261217"></script>
 <script src="data/auto/actividad.js?v=20261121b"></script>
 <script src="data/manual/ipimin.js?v=20261121b"></script>

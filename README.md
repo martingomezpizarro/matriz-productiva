@@ -32,6 +32,7 @@ data/
     empresas.js         directorio de empresas
     fichas.js           fichas técnicas («Cómo funciona»), MCOST (costo unitario por mina: C1, AISC, VAN 0) y METAL_REF (precio del litio)
     estadisticas.js     indicadores y rankings publicados
+    descripciones.js    qué es, cómo funciona, historia (con fuente) y tiempos de cada activo
     circuito.js         empresas del RIGI en el mundo: bases, participaciones, proyectos y cadenas
     fuentes.js          todas las fuentes citadas (SRC)
   geo/                límites provinciales y departamentales; mundo.js = países (Natural Earth 1:110m)
