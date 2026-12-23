@@ -874,6 +874,40 @@ body.gl-full .vtip{z-index:80}
   header.top.vopen .seg{display:flex;flex-direction:column;position:absolute;left:0;top:48px;width:200px;z-index:30;padding:4px;overflow:visible;box-shadow:var(--shadow)}
   header.top.vopen .seg button,header.top.vopen .seg .segl{display:block;width:100%;text-align:left;padding:11px 12px;font-size:15px}
 }
+/* ===== Ficha de proyecto en el celular: hoja deslizable, compacta y de bordes rectos ===== */
+.dgrip{display:none}
+@media (max-width: 860px){
+  .drawer.drawer{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;height:60vh;height:60dvh;max-height:none;z-index:40;border-width:1px 0 0;border-radius:0;transition:height .28s cubic-bezier(.16,1,.3,1)}
+  .drawer.drawer.full{height:calc(100vh - 10px);height:calc(100dvh - 10px)}
+  .drawer.drawer.drag{transition:none}
+  .drawer .dgrip{display:block;position:absolute;left:0;right:0;top:0;width:100%;height:18px;border:0;background:none;padding:0;cursor:grab;z-index:2}
+  .drawer .dgrip::before{content:"";position:absolute;top:7px;left:50%;width:44px;height:3px;margin-left:-22px;background:var(--faint)}
+  .drawer.drawer header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1px 8px;padding:16px 12px 7px;touch-action:none;user-select:none}
+  .drawer header:has(.pill) .crumb{display:none}
+  .drawer.drawer header .crumb{grid-row:1;padding:0;min-height:32px}
+  .drawer.drawer header .pill{grid-row:1;grid-column:1;border:0;padding:0;font-size:12.5px;min-height:32px}
+  .drawer.drawer header h2{grid-row:2;grid-column:1/-1;font-size:21px;line-height:1.1;padding:0}
+  .drawer.drawer .navbtns{top:16px;right:44px}
+  .drawer.drawer .close{top:16px;right:6px}
+  .drawer.drawer .navbtns button,.drawer.drawer .close{width:36px;height:32px;font-size:20px}
+  .drawer.drawer .tabs{padding:0 6px;gap:0;flex:none}
+  .drawer.drawer .tabs button{flex:1 1 auto;white-space:nowrap;padding:8px 3px;font-size:13px}
+  .drawer.drawer .dbody{flex:1;min-height:0;padding:10px 12px calc(18px + env(safe-area-inset-bottom,0px));gap:12px;font-size:13.5px;line-height:1.42;overscroll-behavior:contain}
+  .drawer.drawer dl{margin:0}
+  .drawer.drawer dl.facts,.drawer.drawer dl.pq,.drawer.drawer .nums .r{grid-template-columns:88px minmax(0,1fr);gap:4px 10px;font-size:13px;line-height:1.38}
+  .drawer.drawer dl.facts dt,.drawer.drawer dl.pq dt,.drawer.drawer .nums .r span{font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .drawer.drawer dl.pq .prog{grid-column:1/-1}
+  .drawer.drawer .nums{border:0;border-top:1px solid var(--line)}
+  .drawer.drawer .nums .r{padding:6px 0}
+  .drawer.drawer .quality{font-size:11.5px;padding:7px 10px}
+  .drawer.drawer :is(.nums,.co,.quality,.links a,.links button,.tag,.tick,.track,.fill,.gofull){border-radius:0}
+  .drawer.drawer .proyblock .eyebrow+.rigi .tag{display:none}
+  /* la fuente queda como enlace corto; el nombre completo está en la pestaña Fuentes */
+  .drawer.drawer :is(.pq dd,.proy li)>a[target="_blank"]{font-size:0}
+  .drawer.drawer :is(.pq dd,.proy li)>a[target="_blank"]::after{content:"fuente";font-size:11px;border-bottom:1px dotted var(--muted)}
+  .drawer.drawer :is(.pq dd,.proy li)>a[target="_blank"]{text-decoration:none}
+}
+.drawer .dbody :is(p:not(.eyebrow),.proy li,.flow li){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 </style>
 
 <div class="app">
@@ -980,7 +1014,7 @@ body.gl-full .vtip{z-index:80}
 <script src="data/auto/meta.js?v=20261121b"></script>
 <script src="data/geo/mundo.js?v=20261121b"></script>
 <script src="data/manual/circuito.js?v=20261223b"></script>
-<script src="js/app.js?v=20261223b"></script>
+<script src="js/app.js?v=20261223c"></script>
 <script src="js/circuito.js?v=20261217"></script>
 <script src="data/auto/actividad.js?v=20261121b"></script>
 <script src="data/manual/ipimin.js?v=20261121b"></script>

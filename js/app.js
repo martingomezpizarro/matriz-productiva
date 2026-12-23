@@ -372,6 +372,32 @@ function showDrawer(dir){
   const reopen = !drawer.hidden;
   drawer.dataset.dir = reopen ? (dir||"fwd") : "";
   drawer.hidden=false;
+  if(!reopen) drawer.classList.remove("full");
+  hojaWire();
+}
+// En el celular la ficha es una hoja fija abajo: se sube a pantalla completa o se cierra arrastrando el encabezado.
+// Sale de #stage porque su perspectiva y su overflow recortarían un elemento fijo.
+const hojaMQ=matchMedia("(max-width:860px)"), hojaCasa=drawer.parentNode;
+const hojaUbicar=()=>{ (hojaMQ.matches?document.body:hojaCasa).append(drawer); drawer.style.height=""; };
+hojaMQ.addEventListener("change",hojaUbicar); hojaUbicar();
+function hojaWire(){
+  const h=drawer.querySelector("header"); if(!h) return;
+  const g=document.createElement("button"); g.className="dgrip";
+  const rot=()=>g.setAttribute("aria-label",drawer.classList.contains("full")?"Achicar la ficha":"Ampliar la ficha"); rot();
+  h.append(g);
+  let y0=null, h0=0, mov=0, ult=0;
+  g.onclick=()=>{ if(Date.now()-ult<350) return; drawer.classList.toggle("full"); rot(); };
+  h.onpointerdown=ev=>{ if(!hojaMQ.matches || ev.target.closest("button:not(.dgrip),a")) return; y0=ev.clientY; h0=drawer.offsetHeight; mov=0; h.setPointerCapture(ev.pointerId); };
+  h.onpointermove=ev=>{ if(y0==null) return; mov=y0-ev.clientY; if(Math.abs(mov)<6) return;
+    drawer.classList.add("drag"); drawer.style.height=Math.max(90,Math.min(innerHeight-10,h0+mov))+"px"; };
+  const fin=ev=>{ if(y0==null) return; y0=null; const full=drawer.classList.contains("full");
+    drawer.classList.remove("drag"); drawer.style.height="";
+    if(Math.abs(mov)<6){ if(ev.type==="pointerup"){ ult=Date.now(); drawer.classList.toggle("full"); rot(); } return; }
+    ult=Date.now();
+    if(mov>50) drawer.classList.add("full");
+    else if(mov<-50){ if(full && h0+mov>innerHeight*.4) drawer.classList.remove("full"); else closeDrawer(); }
+    rot(); };
+  h.onpointerup=fin; h.onpointercancel=fin;
 }
 function select(id, dir){
   st.sel=id; const a=byId[id]; provSel.classed("sel",false);
