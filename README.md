@@ -16,6 +16,7 @@ js/sitio.config.js    datos del autor, links de colaboración y licencia (pie y 
 js/pie.js             pie de página institucional (barra + ventana «Acerca de»)
 js/mundo.js           página mundo.html (beta): activos de petróleo y gas y minería de todo el mundo, dueños, rankings
 js/circuito.js        vista «Circuito global»: mapa mundial y peso de la Argentina en cada empresa del RIGI
+js/empresa.js        ficha de empresa: tabla de proyectos, ficha por proyecto, proyección y evaluación total
 js/actividad.js       vista «Actividad»: tablero mensual, PIB por sector, aportes al crecimiento y proyección 2030
 css/pie.css           estilos del pie
 data/
@@ -34,6 +35,7 @@ data/
     estadisticas.js     indicadores y rankings publicados
     descripciones.js    qué es, cómo funciona, historia (con fuente) y tiempos de cada activo
     circuito.js         empresas del RIGI en el mundo: bases, participaciones, proyectos y cadenas
+    generacion.js       cuánto genera hoy cada proyecto y cuánto se proyecta (GEN), al 100% y con su fuente
     fuentes.js          todas las fuentes citadas (SRC)
   geo/                límites provinciales y departamentales; mundo.js = países (Natural Earth 1:110m)
 docs/

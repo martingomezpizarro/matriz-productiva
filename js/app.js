@@ -528,13 +528,13 @@ function costRows(list){            // list: [{a, c, part}]
 function costPrices(ms){
   return ms.map(m=>{ const p=metalPx(m); return p?`<span><b>${MN[m][0].toUpperCase()+MN[m].slice(1)}</b> ${cnum(p.v,m)} ${MU[m]} <small>(${p.t}${SRC[p.s]?` · <a href="${SRC[p.s].u}" target="_blank" rel="noopener">fuente</a>`:""})</small></span>`:""; }).join("");
 }
-const COST_NOTE = `<p class="note cnote"><b>Cómo leerlo.</b> Cada costo está por unidad del metal principal: onza de oro o plata, libra de cobre, tonelada de carbonato de litio. La barra es el costo; la raya vertical, el precio de hoy. <b>C1 / costo en efectivo</b>: sólo la operación. <b>AISC</b>: suma sostenimiento, regalías y gastos generales; es el precio mínimo para que la mina no pierda caja (antes de impuestos e inversión de crecimiento). <b>VAN 0</b>: precio con el que un proyecto recupera también su inversión inicial. «Equivalente»: la plata u otros metales se pasan a oro (o al revés) con la relación de precios de la empresa. «Neto de subproductos»: se descuentan las ventas de otros metales, por eso puede ser muy bajo o negativo y depende también de esos precios.</p>`;
+const COST_NOTE = `<b>Cómo leerlo.</b> Cada costo está por unidad del metal principal: onza de oro o plata, libra de cobre, tonelada de carbonato de litio. La barra es el costo; la raya vertical, el precio de hoy. <b>C1 / costo en efectivo</b>: sólo la operación. <b>AISC</b>: suma sostenimiento, regalías y gastos generales; es el precio mínimo para que la mina no pierda caja (antes de impuestos e inversión de crecimiento). <b>VAN 0</b>: precio con el que un proyecto recupera también su inversión inicial. «Equivalente»: la plata u otros metales se pasan a oro (o al revés) con la relación de precios de la empresa. «Neto de subproductos»: se descuentan las ventas de otros metales, por eso puede ser muy bajo o negativo y depende también de esos precios.`;
 function costBlockAsset(a){
   const cs=(typeof MCOST!=="undefined"&&MCOST[a.id])||null; if(!cs) return "";
   const ms=[...new Set(cs.map(c=>c.m))];
-  return `<div class="proyblock"><p class="eyebrow">Costo frente al precio del metal</p>
+  return `<div class="proyblock"><div class="fic-h"><p class="eyebrow">Costo frente al precio del metal</p>${infoB(COST_NOTE)}</div>
     <div class="cost">${costRows(cs.map(c=>({c})))}</div>
-    <div class="cpx">${costPrices(ms)}</div>${COST_NOTE}</div>`;
+    <div class="cpx">${costPrices(ms)}</div></div>`;
 }
 function costBlockCompany(k, xs){
   const pct=a=>roleOf(a,k)||"";
@@ -542,7 +542,7 @@ function costBlockCompany(k, xs){
   if(!rows.length) return "";
   const ms=[...new Set(rows.map(r=>r.c.m))];
   const byM=ms.map(m=>`<p class="csub">${MN[m][0].toUpperCase()+MN[m].slice(1)} · ${MU[m]}</p><div class="cost withname">${costRows(rows.filter(r=>r.c.m===m))}</div>`).join("");
-  return `<div class="proyblock"><p class="eyebrow">Costos por mina frente al precio del metal</p>${byM}<div class="cpx">${costPrices(ms)}</div>${COST_NOTE}</div>`;
+  return `<div class="proyblock"><div class="fic-h"><p class="eyebrow">Costos por mina frente al precio del metal</p>${infoB(COST_NOTE)}</div>${byM}<div class="cpx">${costPrices(ms)}</div></div>`;
 }
 function tecBlock(a,T){
   const srcs=[...new Set(T.src||[])].filter(k=>SRC[k]);
@@ -766,7 +766,7 @@ function mkBlock(k){
   const up=(m.tgt/m.px-1)*100;
   const capTxt = m.cap>=1000?`US$ ${fmt(m.cap/1000)} mil M`:`US$ ${fmt(m.cap)} M`;
   const f=(l,v,sm="")=>`<div class="f"><span>${l}</span><b>${v}</b>${sm?`<small>${sm}</small>`:""}</div>`;
-  return `<div class="proyblock"><p class="eyebrow">Mercado · ${m.tk} en dólares</p><div class="mk">
+  return `<div class="proyblock"><div class="fic-h"><p class="eyebrow">Mercado · ${m.tk} en dólares</p>${infoB(`Foto del ${(()=>{const f=(META.pasos&&META.pasos.mercado&&META.pasos.mercado.ok&&META.pasos.mercado.fecha)||"2026-10-13";const [y,m,d]=f.split("-");return `${+d}-${MESL[+m-1]}-${y}`;})()} tomada de Yahoo Finance (fuente no oficial). No es una recomendación de inversión.${m.ev==null?" Esta empresa reporta en pesos, por eso no se muestran ratios sobre EBITDA.":""}`)}</div><div class="mk">
     <div class="f"><span>Precio</span><b>US$ ${fmt(m.px)}</b><div class="range" title="Rango de 52 semanas"><i style="left:calc(${pos}% - 1px)"></i></div><small>52 semanas: ${fmt(m.lo)} – ${fmt(m.hi)}</small></div>
     ${f("Capitalización",capTxt)}
     ${m.pb?f("Valor libro",(()=>{ const bv=m.cap/m.pb; return bv>=1000?`US$ ${fmt(bv/1000)} mil M`:`US$ ${fmt(Math.round(bv))} M`; })(),`el mercado paga ${fmt(m.pb)} veces su patrimonio`):""}
@@ -776,16 +776,17 @@ function mkBlock(k){
     ${m.ev!=null?f("EV/EBITDA",`${fmt(m.ev)}x`):""}
     ${m.nd!=null?f("Deuda neta / EBITDA",`${fmt(m.nd)}x`,m.nd<0?"caja neta":""):""}
     ${m.mg!=null?f("Margen EBITDA",`${m.mg}%`):""}
-  </div><p class="note">Foto del ${(()=>{const f=(META.pasos&&META.pasos.mercado&&META.pasos.mercado.ok&&META.pasos.mercado.fecha)||"2026-10-13";const [y,m,d]=f.split("-");return `${+d}-${MESL[+m-1]}-${y}`;})()} tomada de Yahoo Finance (fuente no oficial). No es una recomendación de inversión.${m.ev==null?" Esta empresa reporta en pesos, por eso no se muestran ratios sobre EBITDA.":""}</p></div>`;
+  </div></div>`;
 }
-const coSec=(n,t,sub)=>`<div class="cosec"><span class="cosec-n">${n}</span><div><h3>${t}</h3><p>${sub}</p></div></div>`;
+const coSec=(n,t,sub)=>`<div class="cosec"><span class="cosec-n">${n}</span><h3>${t}</h3>${infoB(sub)}</div>`;
 function openProfile(k, opt){
   st.coSel=k; if(st.view!=="co") setView("co");
+  if(typeof feMontar!=="function") return;   // js/empresa.js todavía no cargó: la abre él al terminar
   const c=EMP[k], xs=assetsOf(k).sort((a,b)=>secOrder.indexOf(a.s)-secOrder.indexOf(b.s)||["op","con","pro"].indexOf(a.st)-["op","con","pro"].indexOf(b.st));
   const ok=xs.filter(a=>a.rigi&&a.rigi.ok).length, pr=xs.filter(a=>a.rigi&&!a.rigi.ok).length;
   const provs=[...new Set(xs.map(a=>a.prov).filter(p=>p!=="Interprovincial"))];
   const srcs=[...new Set(xs.flatMap(a=>[...a.src,...(a.proy||[]).map(p=>p.s),...(a.rigi?[a.rigi.s]:[]),...(a.pq?[a.pq.of,a.pq.act,a.pq.meta].filter(Boolean).map(x=>x.s):[])]).concat(c.pqo?["cap4"]:[],(c.proy||[]).map(p=>p.s),c.pq?[c.pq.act,c.pq.meta].filter(Boolean).map(x=>x.s):[],MK[k]?["yahoo"]:[]))];
-  const G = typeof coGlobalHTML==="function" ? coGlobalHTML(k) : {hoy:"",part:"",proy:"",srcs:[]};
+  const G = typeof coGlobalHTML==="function" ? coGlobalHTML(k) : {hoy:"",srcs:[]};
   (G.srcs||[]).forEach(x=>{ if(!srcs.includes(x)) srcs.push(x); });
   const el=document.getElementById("coProf");
   const keepScroll = opt&&opt.keep ? el.scrollTop : 0;
@@ -814,36 +815,20 @@ function openProfile(k, opt){
     ${(c.pq||c.pqo)?pqBlock({pq:{...(c.pq||{}),...(c.pqo?{of:c.pqo}:{})}},"Producción de la compañía"):""}
     ${G.hoy}
     ${costBlockCompany(k, xs)}
-    ${coSec(3,"Qué viene","Los proyectos argentinos, su participación y cuánto le suman a lo que genera hoy. El precio cambia los ingresos proyectados; la producción no.")}
-    ${G.part}${G.proy}${G.anual||""}
+    ${coSec(3,"Qué viene",FE_INFO3+"<br><br>Los montos RIGI son los de cada resolución del Boletín Oficial para el proyecto completo, no la parte de esta empresa.")}
+    <div id="fe3" class="fe"></div>
+    ${coSec(4,"La empresa en su total","Junta todos sus proyectos con el resto de su negocio, los proyecta año por año y los evalúa con distintas tasas y precios.")}
+    <div id="fe4" class="fe"></div>
     ${c.proy?`<div class="proyblock"><p class="eyebrow">Plan y metas de la compañía</p><ul class="proy">${c.proy.map(p=>`<li>${p.t} ${srcLink(p.s)}</li>`).join("")}</ul></div>`:""}
-    ${G.valor?coSec(4,"Cuánto valen los proyectos","Valor actual neto de los proyectos que se pueden valuar, en la parte que le toca a la empresa, contra lo que vale en bolsa. Acá sí pesa la tasa de descuento.")+G.valor:""}
-    <div class="projs">
-      <p class="eyebrow">Proyectos y activos · ${provs.join(", ")}</p>
-      ${xs.map(a=>`<div class="proj" style="--c:${cvar(a.s)}">
-        <div class="proj-h">${symSvg(etapaOf(a.s,a.e).sym,a.s)}<b>${a.n}</b><span class="sub">${etapaOf(a.s,a.e).n} · ${a.prov} · ${roleOf(a,k)}</span>
-          <span class="pill"><span class="dot ${a.st}" style="width:8px;height:8px;border-radius:50%"></span>${ESTADO[a.st]}</span></div>
-        <div style="font-size:13px;color:var(--muted)">${a.prod}${a.cap?` · ${a.cap}`:""}</div>
-        ${a.pq?`<dl class="pq">${a.pq.of?`<dt class="oficial">Oficial</dt><dd>${a.pq.of.t}</dd>`:""}${a.pq.act?`<dt>${a.pq.of?"Prensa":"Hoy"}</dt><dd>${a.pq.act.t}</dd>`:""}${a.pq.meta?`<dt>Objetivo</dt><dd>${a.pq.meta.t}</dd>`:""}</dl>`:""}
-        ${rigiLine(a)}
-        ${(()=>{ const T=tecOf(a); return T&&T.nums&&!T.auto?`<details class="tecd"><summary>Datos técnicos (${T.nums.length})</summary>${numsBlock(T.nums)}</details>`:""; })()}
-        ${a.proy?`<ul class="proy">${a.proy.map(p=>`<li>${p.t} ${srcLink(p.s)}</li>`).join("")}</ul>`:""}
-        <div class="links"><button data-onmap="${a.id}">Ver en el mapa</button>${a.emp.filter(([x])=>x!==k).slice(0,4).map(([x,r])=>`<button data-cop2="${x}">${EMP[x].n}</button>`).join("")}</div>
-      </div>`).join("")}
-    </div>
-    <div class="proyblock"><p class="eyebrow">Fuentes</p><ul class="src">${srcs.map(x=>`<li><a href="${SRC[x].u}" target="_blank" rel="noopener">${SRC[x].t}</a></li>`).join("")}${c.w?`<li><a href="${c.w}" target="_blank" rel="noopener">${c.n} – sitio institucional</a></li>`:""}</ul></div>
-    <p class="note">Los montos RIGI son los de cada resolución del Boletín Oficial para el proyecto completo, no la participación de esta empresa.</p>`;
+    <div class="proyblock"><p class="eyebrow">Fuentes</p><ul class="src">${srcs.map(x=>`<li><a href="${SRC[x].u}" target="_blank" rel="noopener">${SRC[x].t}</a></li>`).join("")}${c.w?`<li><a href="${c.w}" target="_blank" rel="noopener">${c.n} – sitio institucional</a></li>`:""}</ul></div>`;
   document.getElementById("coWrap").classList.add("has-sel");
+  feMontar(k);
   el.scrollTop=keepScroll; renderCoList();
   countUp(el, ".stat b");
   document.getElementById("coBack").onclick=()=>{ st.coSel=null; document.getElementById("coWrap").classList.remove("has-sel"); renderCoList(); };
   el.querySelectorAll("[data-onmap]").forEach(b=>b.onclick=()=>{ setView("map"); select(b.dataset.onmap); });
   el.querySelectorAll("[data-cmap]").forEach(b=>b.onclick=ev=>{ ev.preventDefault(); setView("map"); select(b.dataset.cmap); });
   el.querySelectorAll("[data-cop2]").forEach(b=>b.onclick=()=>openProfile(b.dataset.cop2));
-  el.querySelectorAll("[data-ppr]").forEach(b=>b.onclick=()=>{ GL.pr=b.dataset.ppr; glSave(); document.querySelectorAll("[data-gp]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.gp===GL.pr)); openProfile(k,{keep:true}); });
-  el.querySelectorAll("[data-val2]").forEach(b=>b.onclick=()=>{ setView("gl"); valOpen(b.dataset.val2); });
-  el.querySelectorAll("[data-vr]").forEach(b=>b.onclick=()=>{ COV.r=+b.dataset.vr; openProfile(k,{keep:true}); });
-  el.querySelectorAll("[data-anm]").forEach(b=>b.onclick=()=>{ COV.modo=b.dataset.anm; openProfile(k,{keep:true}); });
   el.querySelectorAll("[data-tip]").forEach(e=>{ e.onmousemove=ev=>tipOn(ev,`<b>${e.dataset.tip}</b>`); e.onmouseleave=tipOff; });
 }
 

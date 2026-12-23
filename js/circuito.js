@@ -39,8 +39,10 @@ function ingreso100(p, pr){
   const q=p.prod; if(!q) return null;
   const P=CIR_META.precios[pr]; let v=0;
   if(q.cu) v+=q.cu*P.cu; if(q.au) v+=q.au*P.au; if(q.ag) v+=q.ag*P.ag; if(q.lce) v+=q.lce*P.lce; if(q.mo) v+=q.mo*P.mo;
-  if(q.bbld) v+=q.bbld*365*P.brent; if(q.urea) v+=q.urea*P.urea;
+  if(q.bbld) v+=q.bbld*365*P.brent; if(q.gas) v+=q.gas*36900*365*P.gas;   // 1 MMm³ ≈ 36.900 MMBtu (9.300 kcal/m³)
+  if(q.urea) v+=q.urea*P.urea;
   v/=1e6;
+  if(q.usd) v+=q.usd;                   // ventas informadas por la empresa, US$ M
   if(q.gnl) v+=q.gnl*52*P.gnl;          // Mtpa × 52 MMBtu/t × US$/MMBtu
   return v;
 }
@@ -432,39 +434,6 @@ function hoyRows(k){
   if(r.base-listed>r.base*.005) rows.push({n:"Resto de la empresa",v:r.base-listed,sh:(r.base-listed)/r.base,t:"Operaciones no listadas por separado",rest:true});
   const out=rows.sort((x,y)=>(x.rest?1:0)-(y.rest?1:0)||y.v-x.v); out.cero=cero; return out;
 }
-// Columnas del gráfico de evolución: hoy, cada año en que arranca un proyecto nuevo, y todo a régimen.
-function evolCols(k){
-  const c=CIR_EMP[k], r=calc(k); if(!r||r.total<=0) return null;
-  const Y0=2025, rest=Math.max(0,r.base-r.hoy);
-  const nuevos=r.items.filter(x=>x.p.ini>Y0&&x.v>0).sort((a,b)=>a.p.ini-b.p.ini);
-  const viejos=r.items.filter(x=>!(x.p.ini>Y0)&&x.v>0);
-  const share=ar=>c.local ? null : ar/(rest+ar);
-  const cols=[{l:"Hoy",sub:c.base.per,segs:[{n:c.local?"Negocio actual":"Resto de la empresa",v:rest,cls:"rest"},{n:"Argentina hoy",v:r.hoy,cls:"arhoy"}]}];
-  [...new Set(nuevos.map(x=>x.p.ini))].filter(y=>y<=2040).forEach(y=>{
-    const xs=nuevos.filter(x=>x.p.ini<=y);
-    cols.push({l:String(y),segs:[{n:c.local?"Negocio actual":"Resto de la empresa",v:rest,cls:"rest"},{n:"Argentina hoy",v:r.hoy,cls:"arhoy"},...xs.map(x=>({n:x.p.n,v:x.v,kind:x.kind}))]});
-  });
-  cols.push({l:"A régimen",sub:"todo",segs:[{n:c.local?"Negocio actual":"Resto de la empresa",v:rest,cls:"rest"},...viejos.map(x=>({n:x.p.n+" (en operación)",v:x.v,cls:"arhoy"})),...nuevos.map(x=>({n:x.p.n,v:x.v,kind:x.kind}))]});
-  cols.forEach(col=>{ col.tot=col.segs.reduce((s,x)=>s+(x.v||0),0); const ar=col.tot-rest; col.sh=share(ar); col.crec=r.base>0?col.tot/r.base-1:null; });
-  return {cols, r, c};
-}
-function evolSVG(k){
-  const E=evolCols(k); if(!E) return "";
-  const {c}=E;
-  // empresas globales: se dibuja sólo el aporte argentino (el resto haría invisibles las barras); arriba, su peso en el total
-  const cols = c.local ? E.cols : E.cols.map(col=>({...col, segs:col.segs.filter(x=>x.cls!=="rest"), tot:col.segs.filter(x=>x.cls!=="rest").reduce((s,x)=>s+(x.v||0),0)}));
-  const W=640, H=230, m={t:26,r:8,b:34,l:8}, n=cols.length;
-  const bw=Math.min(72,(W-m.l-m.r)/n*.62), step=(W-m.l-m.r)/n, mx=Math.max(...cols.map(x=>x.tot))||1;
-  const y=v=>(H-m.t-m.b)*v/mx;
-  const bars=cols.map((col,i)=>{ let acc=0; const x=m.l+step*i+(step-bw)/2;
-    const rects=col.segs.filter(s=>s.v>0).map(s=>{ const h=y(s.v), yy=H-m.b-y(acc)-h; acc+=s.v;
-      const fill=s.cls==="rest"?"color-mix(in srgb,var(--ink) 12%,var(--panel))":s.cls==="arhoy"?"color-mix(in srgb,var(--c) 55%,var(--panel))":PCOL[s.kind];
-      return `<rect x="${x}" y="${yy}" width="${bw}" height="${Math.max(.5,h)}" fill="${fill}" data-tip="${esc(s.n)}: ${esc(fmtMet(s.v,c.met))}"/>`; }).join("");
-    const lab = col.sh!=null ? pct(col.sh,1) : col.crec!=null ? (i===0?"base":(col.crec>=0?"+":"")+pct(col.crec)) : "";
-    return `${rects}<text x="${x+bw/2}" y="${H-m.b-y(col.tot)-8}" text-anchor="middle" class="ev-v">${lab}</text>
-      <text x="${x+bw/2}" y="${H-m.b+15}" text-anchor="middle" class="ev-l">${esc(col.l)}</text>${col.sub?`<text x="${x+bw/2}" y="${H-m.b+28}" text-anchor="middle" class="ev-s">${esc(col.sub)}</text>`:""}`; }).join("");
-  return `<svg class="evol" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución proyectada">${bars}<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--line)"/></svg>`;
-}
 // Resumen corto para el mapa (tooltip, panel del globo y cajón del mapa argentino).
 function coResumenHTML(k, opt={}){
   const ck=cirKeyOf(k), e=EMP[k];
@@ -482,148 +451,26 @@ function coResumenHTML(k, opt={}){
   return h;
 }
 window.coResumenHTML=coResumenHTML;
-// Secciones de la ficha completa en «Empresas».
+// Sección 2 de la ficha en «Empresas»: dónde genera hoy su negocio, y las fuentes. Las secciones 3 y 4 están en js/empresa.js.
 function coGlobalHTML(k){
-  const ck=cirKeyOf(k);
-  const xsAr=ALL.filter(a=>a.emp.some(([x])=>x===k));
-  // participaciones: todos los proyectos argentinos de la empresa, con socios y %
-  const ids=[...new Set([...(ck?CIR_EMP[ck].ar.map(p=>p.id):[]), ...xsAr.filter(a=>a.s==="mi"||a.rigi).map(a=>a.id)])].filter(id=>byId[id]);
-  const partRows=ids.map(id=>{ const a=byId[id], ps=partnersOf(id), mine=ps.find(x=>x.e===k);
-    const known=ps.filter(x=>x.part!=null).reduce((s,x)=>s+x.part,0);
-    const segs=ps.filter(x=>x.part!=null).map((x,i)=>`<i style="width:${x.part}%;background:${x.e===k?"var(--c)":`color-mix(in srgb,var(--ink) ${30-i*6}%,var(--panel))`}" data-tip="${esc(x.n)}: ${nfx(x.part,x.part%1?1:0)}%"></i>`).join("")+(known<99.5?`<i class="rest" style="width:${100-known}%" data-tip="${known?"Resto / sin dato":"Participaciones sin dato"}"></i>`:"");
-    const hoy=a.pq&&(a.pq.of||a.pq.act), meta=a.pq&&a.pq.meta;
-    return `<div class="pt-row"><div class="pt-h"><button data-onmap="${id}">${esc(a.n)}</button><span class="pill"><span class="dot ${a.st}" style="width:8px;height:8px;border-radius:50%"></span>${ESTADO[a.st]}</span>
-        <b class="pt-p">${mine&&mine.part!=null?nfx(mine.part,mine.part%1?1:0)+"%":"s/d"}</b></div>
-      ${known>0?`<div class="glstack pt-bar">${segs}</div>`:""}
-      <div class="pt-s">${ps.map(x=>`<span ${x.e===k?'class="me"':""}>${x.e!==k&&EMP[x.e]?`<button data-cop2="${x.e}">${esc(x.n)}</button>`:esc(x.n)}${x.part!=null?" "+nfx(x.part,x.part%1?1:0)+"%":""}</span>`).join("")}</div>
-      ${hoy||meta?`<dl class="pq">${hoy?`<dt>Hoy</dt><dd>${esc(hoy.t)}</dd>`:""}${meta?`<dt>Objetivo</dt><dd>${esc(meta.t)}</dd>`:""}</dl>`:""}</div>`; }).join("");
-  if(!ck) return {hoy:"", part: partRows?`<div class="proyblock"><p class="eyebrow">Participaciones en proyectos argentinos</p>${partRows}</div>`:"", proy:""};
-  const c=CIR_EMP[ck], r=calc(ck), hr=hoyRows(ck), metN=r?(c.metN||MET[c.met].l):"";
-  const E1=x=>x?EST:"";
-  // 1. situación actual
+  const ck=cirKeyOf(k); if(!ck) return {hoy:"",srcs:[]};
+  const c=CIR_EMP[ck], r=calc(ck), hr=hoyRows(ck), metN=r?(c.metN||MET[c.met].l):"", E1=x=>x?EST:"";
   let hoy="";
   if(hr){ const mx=Math.max(...hr.map(x=>x.v))||1;
-    hoy=`<div class="proyblock"><p class="eyebrow">Situación actual · dónde genera su negocio (${esc(metN)}, ${esc(c.base.per)})</p>
+    hoy=`<div class="proyblock"><p class="eyebrow">Dónde genera su negocio (${esc(metN)}, ${esc(c.base.per)})</p>
       <p class="note" style="margin:0">Base: ${fmtMet(r.base,c.met)}${E1(c.base.est)}. ${c.local?"Toda su actividad está en la Argentina.":`La Argentina aporta hoy el <b>${pct(r.hoySh,1)}</b>${E1(c.hoy&&c.hoy.est)}.`}</p>
       <div class="hoybars">${hr.map(x=>`<div class="hb${x.ar?" ar":""}${x.rest?" rest":""}" title="${esc(x.t||"")}"><span class="n">${esc(x.n)}${x.est?" ≈":""}</span><span class="tr"><i style="width:${Math.max(.5,x.v/mx*100)}%"></i></span><span class="v">${pct(x.sh,x.sh<.1?1:0)}<small>${fmtMet(x.v,c.met)}</small></span></div>`).join("")}</div>
       ${hr.cero&&hr.cero.length?`<p class="note" style="margin:0">Sin ${c.met==="ing"?"ingresos":"producción"} todavía (en desarrollo o arranque): ${hr.cero.map(esc).join(", ")}.</p>`:""}</div>`;
   } else if(c.mundo&&c.mundo.length){
-    hoy=`<div class="proyblock"><p class="eyebrow">Situación actual · otros activos en el mundo</p><div class="glmundo">${c.mundo.map(([n,,pr,nt])=>`<span><b>${esc(n)}</b> · ${esc(pr)}${nt?" · "+esc(nt):""}</span>`).join("")}</div></div>`;
+    hoy=`<div class="proyblock"><p class="eyebrow">Otros activos en el mundo</p><div class="glmundo">${c.mundo.map(([n,,pr,nt])=>`<span><b>${esc(n)}</b> · ${esc(pr)}${nt?" · "+esc(nt):""}</span>`).join("")}</div></div>`;
   }
-  // 3. proyección
-  let proy="";
-  if(r){ const P=CIR_META.precios;
-    const kp = c.local
-      ? `<div class="glkpis"><div><b>${pct(r.rigiSh)}</b><span>pesarían sus proyectos RIGI en el total a régimen</span></div><div><b>${r.crec!=null?(r.crec>=0?"+":"")+pct(r.crec):"–"}</b><span>crecimiento sobre la base</span></div><div><b>${fmtMet(r.sum,c.met)}</b><span>aporte de los proyectos a régimen</span></div></div>`
-      : `<div class="glkpis"><div><b>${pct(r.hoySh,1)}</b><span>Argentina hoy</span></div><div><b style="color:var(--c)">${pct(r.proySh,1)}</b><span>Argentina con todo a régimen</span></div><div><b>${fmtMet(r.sum,c.met)}</b><span>aporte argentino a régimen${c.met==="ing"?" por año":""}</span></div></div>`;
-    proy=`<div class="proyblock"><div class="evhead"><p class="eyebrow">Proyección · ${c.local?"peso de los proyectos":"peso de la Argentina"} año por año</p>
-        ${c.met!=="ing"?"":`<div class="seg" role="group" aria-label="Precios de referencia">${Object.entries(P).map(([pk,p])=>`<button data-ppr="${pk}" aria-pressed="${GL.pr===pk}" title="${esc(p.t)}">${esc(p.n)}</button>`).join("")}</div>`}</div>
-      ${kp}${evolSVG(ck)}
-      <div class="glsl">${c.local?`<span><i style="background:color-mix(in srgb,var(--ink) 12%,var(--panel))"></i>Negocio actual</span>`:""}<span><i style="background:color-mix(in srgb,var(--c) 55%,var(--panel))"></i>Argentina hoy / en operación</span>${[...new Set(r.items.map(x=>x.kind))].map(kd=>`<span><i style="background:${PCOL[kd]}"></i>${esc(PNOM(kd))} (proyectos nuevos)</span>`).join("")}</div>
-      <p class="note" style="margin:0">Cada barra suma los proyectos desde el año de arranque que informa la fuente, como si llegaran a régimen ese año (en la práctica tardan 2 a 4 años). La última barra es el cálculo con todo a régimen. El resto de la empresa queda fijo en su último año: mide escala, no es un pronóstico. ${c.local?"Arriba de cada barra: crecimiento sobre la base.":`Las barras muestran sólo el aporte argentino (${esc(metN)}); arriba, el peso de la Argentina en el total de la empresa.`}</p>
-      ${c.meta?`<p class="note" style="margin:0">${esc(c.meta.t)}: los proyectos argentinos serían el <b>${pct(r.sum/c.meta.v)}</b> de esa meta.</p>`:""}
-      ${CIR_COSTO[ck]?(()=>{ const co=CIR_COSTO[ck]; return `<p class="note" style="margin:0">Costo de producción oficial: <b>US$ ${nfx(co.v,co.v<100?2:0)} ${esc(co.u.replace("US$",""))}</b> — ${esc(co.t)}. <a href="${SRC[co.s].u}" target="_blank" rel="noopener">Fuente ↗</a></p>`; })():""}
-      ${c.claves&&c.claves.length?`<ul class="glclaves">${c.claves.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
-      ${c.ar.some(p=>CIR_VAL[p.id])?`<div class="links">${[...new Set(c.ar.filter(p=>CIR_VAL[p.id]).map(p=>p.id))].map(id=>`<button data-val2="${id}">Valuar ${esc((c.ar.find(p=>p.id===id)||{}).n)} →</button>`).join("")}</div>`:""}
-    </div>`;
-  } else if(c.ar.length){
-    proy=`<div class="proyblock"><p class="eyebrow">Proyección · cronograma de sus proyectos</p><ul class="proy">${c.ar.map(p=>`<li><b>${esc(p.n)}</b>${p.ini?` · arranque ${p.ini}`:""}${p.rigi?` · ${p.rigi==="no"?"fuera del RIGI":"RIGI "+(RIGI_EST[p.rigi]||"").toLowerCase()}`:""}${p.t?` — ${esc(p.t)}`:""}</li>`).join("")}</ul><p class="note" style="margin:0">Sin cifras públicas suficientes para calcular el peso de la Argentina en la empresa.</p></div>`;
-  }
-  const part=partRows?`<div class="proyblock"><p class="eyebrow">Participaciones en la Argentina · su % y el de los socios</p>${partRows}</div>`:"";
+  const co=CIR_COSTO[ck];
+  if(co) hoy+=`<p class="note" style="margin:0">Costo de producción oficial: <b>US$ ${nfx(co.v,co.v<100?2:0)} ${esc(co.u.replace("US$",""))}</b>. ${esc(co.t)}. <a href="${SRC[co.s].u}" target="_blank" rel="noopener">Fuente ↗</a></p>`;
   const srcs=[...new Set([c.base&&c.base.s, c.hoy&&c.hoy.s, c.meta&&c.meta.s, ...c.ar.map(p=>p.s), ...(c.fuentes||[]), ...Object.values((typeof CIR_MSH!=="undefined"&&CIR_MSH[ck])||{}).map(d=>d.s)].filter(x=>x&&SRC[x]))];
-  return {hoy, part, proy, srcs, anual:anualHTML(ck), valor:valorHTML(ck,k)};
+  return {hoy, srcs};
 }
 window.coGlobalHTML=coGlobalHTML;
 
-// ---------- Ficha de empresa: proyección año por año y valor de los proyectos ----------
-// Estado propio de la ficha: tasa de descuento elegida y cómo se abre el gráfico anual.
-const COV = { r:8, modo:"com" };
-window.COV = COV;
-const AN_Y0 = 2025, AN_Y1 = 2035;
-// Factor de producción de cada proyecto en un año (0 a 1 de su régimen).
-function anFactor(p, y){
-  const v=CIR_VAL[p.id];
-  if(v&&v.perfil){ const q={}; v.perfil.forEach(([y0,n,qq])=>{ for(let i=0;i<n;i++) q[y0+i]=qq; }); const mx=Math.max(...v.perfil.map(x=>x[2]))||1; return Math.min(1,(q[y]||0)/mx); }
-  if(!p.ini||y<p.ini) return 0;
-  return Math.min(1,(y-p.ini+1)/3);   // rampa supuesta de 3 años
-}
-function anSeries(ck){
-  const c=CIR_EMP[ck], r=calc(ck); if(!r||r.total<=0) return null;
-  const its=r.items.filter(x=>x.v>0);
-  const viejos=its.filter(x=>!(x.p.ini>AN_Y0)&&!(CIR_VAL[x.p.id]&&CIR_VAL[x.p.id].perfil)), nuevos=its.filter(x=>!viejos.includes(x));
-  const sumOld=viejos.reduce((s,x)=>s+x.v,0), hoy=Math.min(r.hoy,sumOld||r.hoy);
-  const rest=Math.max(0,r.base-r.hoy);
-  const years=d3.range(AN_Y0,AN_Y1+1).map(y=>{
-    const old=sumOld>0 ? hoy+(sumOld-hoy)*Math.min(1,(y-AN_Y0)/3) : 0;
-    const segs=[...viejos.map(x=>({n:x.p.n,kind:x.kind,v:x.v*old/sumOld,old:true})), ...nuevos.map(x=>({n:x.p.n,kind:x.kind,v:x.v*anFactor(x.p,y)}))];
-    if(!sumOld&&r.hoy>0) segs.unshift({n:"Argentina hoy",kind:null,v:r.hoy,old:true});
-    const ar=segs.reduce((s,x)=>s+x.v,0);
-    return {y, segs, ar, sh: c.local?null:ar/(rest+ar)};
-  });
-  return {c, r, rest, years};
-}
-function anualHTML(ck){
-  if(!ck) return "";
-  const S=anSeries(ck); if(!S) return "";
-  const {c,r,rest,years}=S, P=CIR_META.precios;
-  const modo=COV.modo;
-  // claves de apilado: por commodity o por proyecto
-  const keyOf=s=> modo==="com" ? (s.kind||"_hoy") : s.n;
-  const keys=[]; years.forEach(Y=>Y.segs.forEach(s=>{ const k=keyOf(s); if(s.v>0&&!keys.includes(k)) keys.push(k); }));
-  const kinds={}; years.forEach(Y=>Y.segs.forEach(s=>{ kinds[keyOf(s)]=s.kind; }));
-  const sameKind={}; keys.forEach(k=>{ const kd=kinds[k]||"_"; (sameKind[kd]=sameKind[kd]||[]).push(k); });
-  const colOf=k=>{ if(k==="_hoy") return "color-mix(in srgb,var(--c) 55%,var(--panel))"; const kd=kinds[k];
-    if(modo==="com") return PCOL[kd]||"var(--muted)";
-    const arr=sameKind[kd||"_"], i=arr.indexOf(k); return `color-mix(in srgb,${PCOL[kd]||"var(--ink)"} ${100-i*Math.min(25,60/arr.length)}%,var(--panel))`; };
-  const nameOf=k=> k==="_hoy" ? "Argentina hoy" : modo==="com" ? PNOM(k) : k;
-  const showRest=c.local&&rest>0;
-  const tot=Y=>Y.ar+(showRest?rest:0);
-  const W=660,H=240,m={t:24,r:8,b:24,l:8}, n=years.length, step=(W-m.l-m.r)/n, bw=step*.68, mx=Math.max(...years.map(tot))||1;
-  const yS=v=>(H-m.t-m.b)*v/mx;
-  const bars=years.map((Y,i)=>{ let acc=0; const x=m.l+step*i+(step-bw)/2; const agg={};
-    Y.segs.forEach(s=>{ const k=keyOf(s); agg[k]=(agg[k]||0)+s.v; });
-    const stack=(showRest?[["_rest",rest]]:[]).concat(keys.filter(k=>agg[k]>0).map(k=>[k,agg[k]]));
-    const rects=stack.map(([k,v])=>{ const h=yS(v), yy=H-m.b-yS(acc)-h; acc+=v;
-      const fill=k==="_rest"?"color-mix(in srgb,var(--ink) 12%,var(--panel))":colOf(k);
-      return `<rect x="${x}" y="${yy}" width="${bw}" height="${Math.max(.5,h)}" fill="${fill}" data-tip="${Y.y} · ${esc(k==="_rest"?"Negocio actual":nameOf(k))}: ${esc(fmtMet(v,c.met))}"/>`; }).join("");
-    const lab = Y.sh!=null ? pct(Y.sh,Y.sh<.1?1:0) : (i===0||i===n-1||i%2===0) ? fMc(tot(Y)) : "";
-    return `${rects}<text x="${x+bw/2}" y="${H-m.b-yS(tot(Y))-7}" text-anchor="middle" class="ev-v" style="font-size:10.5px">${lab}</text><text x="${x+bw/2}" y="${H-m.b+15}" text-anchor="middle" class="ev-l" style="font-size:11px">${Y.y}</text>`; }).join("");
-  const metN = c.met==="ing" ? "Ingresos anuales (US$ M)" : (c.metN||MET[c.met].l);
-  const last=years[years.length-1], first=years[0];
-  return `<div class="proyblock"><div class="evhead"><p class="eyebrow">Año por año · ${esc(metN)}, ${AN_Y0}–${AN_Y1}</p>
-      <div class="evctl"><div class="seg" role="group" aria-label="Abrir por"><button data-anm="com" aria-pressed="${modo==="com"}">Por commodity</button><button data-anm="proy" aria-pressed="${modo==="proy"}">Por proyecto</button></div>
-      ${c.met!=="ing"?"":`<div class="seg" role="group" aria-label="Precios de referencia">${Object.entries(P).map(([pk,p])=>`<button data-ppr="${pk}" aria-pressed="${GL.pr===pk}" title="${esc(p.t)}">${esc(p.n)}</button>`).join("")}</div>`}</div></div>
-    <svg class="evol" viewBox="0 0 ${W} ${H}" role="img" aria-label="Proyección anual">${bars}<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--line)"/></svg>
-    <div class="glsl">${showRest?`<span><i style="background:color-mix(in srgb,var(--ink) 12%,var(--panel))"></i>Negocio actual</span>`:""}${keys.map(k=>`<span><i style="background:${colOf(k)}"></i>${esc(nameOf(k))}</span>`).join("")}</div>
-    <p class="note" style="margin:0">${c.local?`De ${fmtMet(tot(first),c.met)} en ${AN_Y0} a <b>${fmtMet(tot(last),c.met)}</b> en ${AN_Y1}. Arriba de las barras: el total del año.`:`Sólo el aporte argentino; arriba de cada barra, su peso en el total de la empresa (el resto queda fijo en su último año).`} Los proyectos con estudio publicado siguen su perfil de producción; el resto sube en 3 años desde su arranque (supuesto). ${c.met==="ing"?"Cambiar el precio mueve los ingresos, no la producción.":""}</p></div>`;
-}
-// Valor actual neto atribuible de los proyectos valuables, contra la capitalización.
-function valorHTML(ck, k){
-  if(!ck) return "";
-  const ids=valIdsOf(ck); if(!ids.length) return "";
-  const P=CIR_META.precios, TASAS=[5,8,10,12];
-  const partOf=id=>{ const v=CIR_VAL[id], e=v.emp.find(([x])=>x===ck); if(e) return e[1]; const p=CIR_EMP[ck].ar.find(p=>p.id===id); return p&&p.part!=null?p.part:null; };
-  const run=(id,r,pr)=>{ const v=CIR_VAL[id], save=GL.pr; GL.pr=pr; const m=valModel(v,{p:valPrecioEsc(v,pr),r,capexF:100,costF:100,tax:VL.tax}); GL.pr=save; return m; };
-  const rows=ids.map(id=>{ const v=CIR_VAL[id], part=partOf(id), m=run(id,COV.r,GL.pr); return {id, v, part, m, atr:part!=null?m.van*part/100:null}; });
-  const tot=rows.reduce((s,x)=>s+(x.atr||0),0);
-  const mk=typeof MK!=="undefined"&&MK[k]; const capEst=!(mk&&mk.cap)&&ck==="mcewen", cap=(mk&&mk.cap)||(capEst?1200:null);
-  const grid=Object.keys(P).map(pr=>({pr, vals:TASAS.map(t=>ids.reduce((s,id)=>{ const pa=partOf(id); return s+(pa!=null?run(id,t,pr).van*pa/100:0); },0))}));
-  const cell=x=>`<td class="${x>=0?"pos":"neg"}">${fMc(x)}${cap?`<small>${pct(x/cap)}</small>`:""}</td>`;
-  return `<div class="proyblock"><div class="evhead"><p class="eyebrow">Valor de los proyectos · parte de la empresa</p>
-      <div class="evctl"><div class="seg" role="group" aria-label="Tasa de descuento">${TASAS.map(t=>`<button data-vr="${t}" aria-pressed="${COV.r===t}">${t}%</button>`).join("")}</div>
-      <div class="seg" role="group" aria-label="Precios de referencia">${Object.entries(P).map(([pk,p])=>`<button data-ppr="${pk}" aria-pressed="${GL.pr===pk}" title="${esc(p.t)}">${esc(p.n)}</button>`).join("")}</div></div></div>
-    <div class="glkpis"><div><b>${fM(tot)}</b><span>VAN atribuible a ${COV.r}% con ${esc(P[GL.pr].n.toLowerCase())}</span></div>
-      <div><b style="color:var(--c)">${cap?pct(tot/cap):"–"}</b><span>${cap?`de su capitalización (${capEst?"≈ ":""}US$ ${fMc(cap)} M${capEst?", punto medio 2026":""})`:"sin capitalización de mercado"}</span></div>
-      <div><b>${fM(rows.reduce((s,x)=>s+(x.part!=null?x.m.capTot*x.part/100:0),0))}</b><span>su parte de la inversión inicial de esos proyectos</span></div></div>
-    <div class="vtabw"><table class="vtab"><thead><tr><th>Proyecto</th><th>Parte</th><th>VAN 100%</th><th>VAN de la empresa</th><th>TIR</th><th></th></tr></thead><tbody>
-      ${rows.map(x=>`<tr><td>${esc(x.v.n)}${x.v.sinEst?' <span class="est" title="Sin estudio público: estimación propia">≈</span>':""}</td><td>${x.part!=null?nfx(x.part,x.part%1?1:0)+"%":"s/d"}</td><td>${fM(x.m.van)}</td><td><b>${x.atr!=null?fM(x.atr):"–"}</b></td><td>${x.m.tir!=null?nfx(x.m.tir,1)+"%":"–"}</td><td><button class="lnk" data-val2="${x.id}">Abrir →</button></td></tr>`).join("")}
-    </tbody></table></div>
-    <p class="eyebrow" style="margin-top:6px">¿Qué pasa si cambian el precio o la tasa? VAN atribuible total${cap?" y % de la capitalización":""}</p>
-    <div class="vtabw"><table class="vtab vsens"><thead><tr><th></th>${TASAS.map(t=>`<th${t===COV.r?' class="on"':""}>${t}%</th>`).join("")}</tr></thead><tbody>
-      ${grid.map(g=>`<tr${g.pr===GL.pr?' class="on"':""}><th>${esc(P[g.pr].n)}</th>${g.vals.map(cell).join("")}</tr>`).join("")}
-    </tbody></table></div>
-    <p class="note" style="margin:0">Flujo de fondos simplificado de cada proyecto (el del laboratorio de valuación), descontado a ${VAL_T0}; la inversión ya hecha no se cuenta. Sólo entran los proyectos con datos para valuarlos, así que es un piso del valor de su cartera argentina. ${cap?"Si el porcentaje es alto, buena parte del precio de la acción depende de estos proyectos; si es bajo, el mercado los paga poco o la empresa es mucho más grande que ellos.":""} No es una recomendación de inversión.</p></div>`;
-}
 function paisSec(){
   return `<div class="glsec"><h2>La Argentina en el mundo</h2>
     <p class="note">Participación del país en la producción mundial de cada producto, hoy y con la cartera de proyectos (contra el tamaño del mercado actual).</p>
@@ -941,6 +788,3 @@ function valOpen(id){ if(!CIR_VAL[id]) return; VL.id=id; VL.p=null; VL.capexF=10
 { let rz; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(st.view!=="gl") return; glFit(); if(document.getElementById("glVal")?.querySelector(".vchart")) valUpdate(); },150); }); }
 // Si la última visita quedó en el Circuito, se dibuja recién ahora que todo está definido.
 if(st.view==="gl") renderCircuito();
-// La ficha de empresa usa funciones de este archivo: si se abrió antes de que cargara, se vuelve a dibujar.
-if(st.view==="co" && st.coSel) openProfile(st.coSel);
-if(typeof openEmpresaHash==="function") openEmpresaHash();

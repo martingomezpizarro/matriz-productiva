@@ -27,10 +27,10 @@ const CIR_META = {
   nota: "Pesos calculados con los precios de referencia elegidos y la producción a régimen de cada proyecto. Son órdenes de magnitud para entender la escala, no proyecciones de resultados de las empresas.",
   // Precios de referencia. «estudio»: los que usan los estudios técnicos; «2026»: los de este año.
   precios: {
-    estudio: { n:"Precios de los estudios", cu:9900, au:3300, ag:40, lce:15000, mo:44000, brent:65, gnl:8, urea:400,
-      t:"Cobre US$ 4,50/lb · oro US$ 3.300/oz · plata US$ 40/oz · carbonato de litio US$ 15.000/t · Brent US$ 65 · GNL US$ 8/MMBtu · urea US$ 400/t" },
-    alto:    { n:"Precios 2026", cu:13200, au:5000, ag:80, lce:20141, mo:44000, brent:82, gnl:10, urea:400,
-      t:"Cobre US$ 6,00/lb · oro US$ 5.000/oz · plata US$ 80/oz (spot usados en el estudio de Vicuña, feb-2026) · litio US$ 20.141/t (promedio ene–sep 2026) · Brent US$ 82 (guía de YPF) · GNL US$ 10/MMBtu" }
+    estudio: { n:"Precios de los estudios", cu:9900, au:3300, ag:40, lce:15000, mo:44000, brent:65, gnl:8, urea:400, gas:2.9,
+      t:"Cobre US$ 4,50/lb · oro US$ 3.300/oz · plata US$ 40/oz · carbonato de litio US$ 15.000/t · Brent US$ 65 · GNL US$ 8/MMBtu · urea US$ 400/t · gas en el país US$ 2,9/MMBtu" },
+    alto:    { n:"Precios 2026", cu:13200, au:5000, ag:80, lce:20141, mo:44000, brent:82, gnl:10, urea:400, gas:2.9,
+      t:"Cobre US$ 6,00/lb · oro US$ 5.000/oz · plata US$ 80/oz (spot usados en el estudio de Vicuña, feb-2026) · litio US$ 20.141/t (promedio ene–sep 2026) · Brent US$ 82 (guía de YPF) · GNL US$ 10/MMBtu · gas en el país US$ 2,9/MMBtu" }
   },
   fx: "Monedas: RMB 7,19 y KRW 1.420 por dólar (promedios 2025)."
 };
