@@ -14,7 +14,8 @@
 Object.assign(SRC, {
   paOct:{ t:"Secretaría de Energía – Capítulo IV, octubre 2026, petróleo por área (vía GAPP, 1-dic-2026)", u:"https://gapp-oil.com.ar/2026/12/01/tres-bloques-de-ypf-concentran-el-35-del-petroleo-de-vaca-muerta-asi-quedo-el-ranking-de-octubre/" },
   paOctGas:{ t:"Secretaría de Energía – Capítulo IV, octubre 2026, gas por área de la cuenca Neuquina (vía Vacamuerta.ar)", u:"https://vacamuerta.ar/quien-produce-el-petroleo-y-el-gas-de-neuquen/" },
-  paOctOp:{ t:"Secretaría de Energía – Capítulo IV, octubre 2026, total del país y por operadora (vía Shale24, 7-dic-2026)", u:"https://www.shale24.com/oil-gas/la-argentina-produjo-record-981000-barriles-diarios-petroleo-octubre-vaca-muerta-supero-708000-n2238" }
+  paOctOp:{ t:"Secretaría de Energía – Capítulo IV, octubre 2026, total del país y por operadora (vía Shale24, 7-dic-2026)", u:"https://www.shale24.com/oil-gas/la-argentina-produjo-record-981000-barriles-diarios-petroleo-octubre-vaca-muerta-supero-708000-n2238" },
+  paOctCD:{ t:"Secretaría de Energía – Capítulo IV, octubre 2026, Cerro Dragón: 55.573 bbl/d en Chubut y 9.000 en Santa Cruz (vía Shale24, 18-dic-2026)", u:"https://www.shale24.com/oil-gas/las-areas-dejo-ypf-golfo-san-jorge-sostuvieron-su-produccion-cayeron-25-ano-mitad-cuenca-n2339" }
 });
 const PAREA = {
   mes:"2026-10",
@@ -27,6 +28,8 @@ const PAREA = {
     "og-rda":   { pet:21670, mes:"2026-10", s:"paOct" },
     "og-fp":    { pet:9513, gas:14.86, mes:"2026-10", s:"paOct" },
     "og-ape":   { pet:2549, gas:11.42, mes:"2026-10", pmes:"2026-08", s:"paOctGas" },
+    "og-lll":  { pet:3914, gas:3.81, mes:"2026-10", pmes:"2026-08", s:"paOctGas", n:"Loma La Lata – Sierra Barrosa" },
+    "og-cd":   { pet:64573, gas:4.76, mes:"2026-10", gmes:"2026-08", s:"paOctCD", n:"suma la parte de Chubut y la de Santa Cruz" },
     "og-lllo":  { pet:72635, mes:"2026-10", s:"paOct", n:"La Angostura Sur I (62.003) y II (10.632), los bloques del proyecto con producción informada" },
     "og-bdt":   { pet:7477, mes:"2026-10", s:"paOct", n:"sólo Bajo del Toro Norte" },
     "og-naramb":{ pet:2727, mes:"2026-10", s:"paOct", n:"etapa piloto" },

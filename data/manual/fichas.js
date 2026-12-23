@@ -60,7 +60,7 @@ const TEC = {
     met:"Convencional, cuenca del Golfo San Jorge: miles de pozos verticales con recuperación secundaria (inyección de agua para empujar el crudo) y pilotos de recuperación terciaria con polímeros.",
     proc:["Pozos verticales con bombeo mecánico","Inyección de agua en capas productoras","Baterías y planta de tratamiento","Oleoducto a terminal Caleta Córdova","Exportación o refinerías locales"],
     prod:"Crudo Escalante: mediano-pesado (~24° API), muy demandado por refinerías de Asia y EE.UU.",
-    nums:[["Producción (ago-2026)","64.737 bbl/d de petróleo y 4,76 MMm³/d de gas, sumando la parte de Chubut y la de Santa Cruz","cap4"],["Ranking","4ª área petrolera del país y primera convencional (ago-2026)","cap4"],["Operador","Pan American Energy","seConc"],["Proyecto RIGI (solicitud)","US$ 1.200 M en recuperación terciaria: 22 plantas de polímeros, 100 pozos nuevos y 600 a intervenir","chuPAE"],["Producción adicional prevista","46 millones de barriles de petróleo y 30 BCF de gas; pico de más de 16.600 bbl/d","chuPAE"]],
+    nums:[["Petróleo (oct-2026)","64.573 bbl/d: 55.573 en Chubut y 9.000 en Santa Cruz, 7,9% menos que un año antes","paOctCD"],["Gas (ago-2026)","4,76 MMm³/d, sumando la parte de Chubut y la de Santa Cruz","cap4"],["Ranking","4ª área petrolera del país y primera convencional (ago-2026)","cap4"],["Operador","Pan American Energy","seConc"],["Proyecto RIGI (solicitud)","US$ 1.200 M en recuperación terciaria: 22 plantas de polímeros, 100 pozos nuevos y 600 a intervenir","chuPAE"],["Producción adicional prevista","46 millones de barriles de petróleo y 30 BCF de gas; pico de más de 16.600 bbl/d","chuPAE"]],
     hitos:[["1-oct-2026","PAE informa la solicitud de adhesión al RIGI para la recuperación terciaria"]],
     nota:"Es el mayor yacimiento convencional del país; produce más del 90% de su crudo sin fractura.", src:["cap4","seConc","chuPAE"]
   },
@@ -134,8 +134,8 @@ const TEC = {
     met:"Licuefacción flotante (FLNG): el gas se enfría a –162 °C dentro de un buque y se carga en metaneros.",
     proc:["Gas de Vaca Muerta","Gasoducto dedicado al Golfo San Matías","Pretratamiento en el buque","Licuefacción a –162 °C","Carga en metaneros para exportar"],
     prod:"Gas natural licuado (GNL)",
-    nums:[["Hilli Episeyo","2,45 Mtpa (≈2,5)","sesa"],["MK II","3,5 Mtpa","sesa"],["Inicio","Hilli 2S 2027 (el World LNG Report lo ubica a comienzos de 2028) · MK II 2S 2028","sesa"],["Socios","PAE 30% · YPF 25% · Pampa 20% · Harbour 15% · Golar 10%","sesa"]],
-    src:["sesa","lngNqn"]
+    nums:[["Hilli Episeyo","2,45 Mtpa (≈2,5)","sesa"],["MK II","3,5 Mtpa","sesa"],["Inicio","Hilli 2S 2027 (el World LNG Report lo ubica a comienzos de 2028) · MK II 2S 2028","sesa"],["Gasoducto submarino","5 km y 20 pulgadas: el tendido empezó el 3-dic-2026. La empresa prevé operar el Hilli desde el último cuatrimestre de 2027","sesaDic"],["Socios","PAE 30% · YPF 25% · Pampa 20% · Harbour 15% · Golar 10%","sesa"]],
+    src:["sesa","lngNqn","sesaDic"]
   },
 
   // ---------------- MINERÍA · LITIO ----------------
@@ -179,8 +179,8 @@ const TEC = {
     met:"Salmuera con extracción directa (DLE) con adsorbente propio de Eramet: el primer DLE a escala industrial de una empresa europea.",
     proc:["Pozos de salmuera (Salar de Centenario)","Planta DLE","Concentración y purificación","Carbonato de litio"],
     prod:"Carbonato de litio grado batería",
-    nums:[["Ritmo","90% de la capacidad nominal en junio de 2026","eramet"],["Guía 2026","17.000–20.000 t LCE","eramet"],["Expansión","+11.000 t/año (prefactibilidad terminada; decisión posible a fines de 2027; apta para RIGI)","eramet"],["Costo unitario","Eramet no publica el costo por tonelada de Centenario; 90% de la capacidad nominal en jun-2026","eramH1"]],
-    src:["eramet","eramH1"]
+    nums:[["Ritmo","A capacidad nominal desde principios de octubre de 2026, tras una parada de mantenimiento de 14 días en el 3T","eramQ3"],["Producción 3T 2026","4.260 t LCE (3T 2025: 2.080 t); 12.700 t en nueve meses","eramQ3"],["Guía 2026","17.000–20.000 t LCE, confirmada en octubre","eramQ3"],["Expansión","+11.000 t/año (prefactibilidad terminada; decisión posible a fines de 2027; apta para RIGI)","eramet"],["Costo unitario","Meta de US$ 5.400–5.800/t LCE en efectivo, a la salida de la planta y a capacidad nominal","eramQ3"]],
+    src:["eramQ3","eramet"]
   },
   "mi-mariana": {
     met:"Salmuera con pozas de evaporación en el Salar de Llullaillaco y planta de cloruro de litio.",
@@ -207,9 +207,9 @@ const TEC = {
     met:"Salmuera con nanofiltración y pozas de evaporación (unos 3 meses) para obtener un concentrado de cloruro de litio.",
     proc:["Pozos de salmuera (0,5% Li)","Nanofiltración: separa impurezas","Pozas de evaporación finales","Concentrado de cloruro de litio al 6% Li"],
     prod:"Concentrado de cloruro de litio (6% Li)",
-    nums:[["Fase 1","4.000 t/año LCE estabilizado","galan"],["Ampliación","+5.200 t/año (1S 2027)","galan"],["Fase 2","21.000 t/año (permisos aprobados); plan de 4 fases hasta 60.000 t/año","galan"],["Offtake","Authium (EE.UU.): 45.000 t de concentrado en 6–12 años","galan"],["Costo operativo (factibilidad fase 1, 2023)","US$ 3.963/t LCE; inversión US$ 104 M; VAN8 US$ 460 M y TIR 37,5%","galanDFS"],["Puesta en marcha","Primeras ventas de concentrado de cloruro de litio en el 4T 2026; ritmo de 4.000 t/año LCE en el 1S 2027 y 5.200 t/año en el 2S 2027","galSep26"],["Inversión RIGI","US$ 217 M en activos computables; 12.000 t/año LCE (Res. ME 1271/2025)","bo1271_25"]],
+    nums:[["Fase 1","4.000 t/año LCE estabilizado","galan"],["Ampliación","A 5.200 t/año LCE, demorada: la empresa la espera más avanzado el 2S 2027 para cuidar la caja","galDic26"],["Fase 2","21.000 t/año (permisos aprobados); plan de 4 fases hasta 60.000 t/año","galan"],["Offtake","Authium (EE.UU.): 45.000 t de concentrado en 6–12 años","galan"],["Costo operativo (factibilidad fase 1, 2023)","US$ 3.963/t LCE; inversión US$ 104 M; VAN8 US$ 460 M y TIR 37,5%","galanDFS"],["Puesta en marcha","Mina inaugurada el 15-dic-2026. El primer embarque de concentrado pasó del 2S 2026 a enero de 2027, por reparaciones en el bombeo de las pozas; el segundo se espera para febrero","galDic26"],["Inversión RIGI","US$ 217 M en activos computables; 12.000 t/año LCE (Res. ME 1271/2025)","bo1271_25"]],
     hitos:[["17-jul-2025","Adhesión al RIGI"],["28-ago-2025","Res. ME 1271/2025 en el Boletín Oficial"],["31-dic-2029","Plazo para la inversión mínima RIGI"]],
-    src:["galan","galanDFS","galSep26","bo1271_25"]
+    src:["galan","galanDFS","galDic26","bo1271_25"]
   },
 
 
@@ -242,8 +242,8 @@ const TEC = {
     proc:["Cabecera en Allen (Río Negro)","Oleoducto troncal de 437 km hasta Punta Colorada","4 estaciones de bombeo y 28 válvulas de bloqueo","Playa de tanques en Punta Colorada","Monoboyas mar adentro y carga de buques"],
     prod:"Crudo Medanito de Vaca Muerta para exportación",
     nums:[["Longitud","437 km (Allen – Punta Colorada)","rnVmos"],["Capacidad","390.000 bbl/d iniciales, ampliable a 550.000 bbl/d en 2027","rnVmos"],["Capacidad base en la resolución RIGI","377.400 bbl/d","bo302_25"],["Bombeo","4 estaciones de bombeo y 28 válvulas de bloqueo","rnVmos"],["Accionistas (30-jun-2026)","YPF 29,82% · Pluspetrol 14,55% · Chevron y CDC 12% · PAE 10% · Vista 9,09% · Pampa 9,09% · Shell 7,27% · Tecpetrol 7,27% · GyP 0,91%","genVmos"],["Almacenaje en destino","6 tanques de 120.000 m³","rnVmos"],["Inversión computable RIGI","US$ 2.486 M (total declarado: US$ 2.900–3.200 M)","bo302_25"]],
-    hitos:[["6-mar-2025","Adhesión al RIGI"],["21-mar-2025","Res. ME 302/2025 en el Boletín Oficial"],["31-dic-2028","Plazo para la inversión mínima RIGI"]],
-    src:["rnVmos","bo302_25"] },
+    hitos:[["6-mar-2025","Adhesión al RIGI"],["21-mar-2025","Res. ME 302/2025 en el Boletín Oficial"],["ene-2027","Llenado previsto del ducto"],["mar-2027","Primera exportación prevista"],["31-dic-2028","Plazo para la inversión mínima RIGI"]],
+    src:["rnVmos","bo302_25","vmosDic"] },
   "ln-gpm": { met:"Gasoducto troncal de alta presión: el gas acondicionado en Tratayén se impulsa con plantas compresoras hasta el nodo Saturno (Salliqueló), donde empalma con el sistema troncal de TGS.",
     proc:["Acondicionamiento del gas en Tratayén (Neuquén)","Planta compresora cabecera Tratayén","Ducto de 36\" por Río Negro y La Pampa","Planta compresora Saturno (Salliqueló, Buenos Aires)","Entrega al sistema troncal"],
     prod:"Gas natural de Vaca Muerta",
@@ -330,9 +330,9 @@ const TEC = {
   "mi-calcatreu": { met:"Oro y plata epitermal en Ingeniero Jacobacci (Río Negro), con lixiviación y recuperación a doré.",
     proc:["Mina a cielo abierto","Chancado","Lixiviación","Recuperación y fundición a doré"],
     prod:"Doré de oro y plata",
-    nums:[["Inicio de la lixiviación","15-abr-2026","pgCalc"],["Despachos de doré","518 oz AuEq (jun-2026) · tercer despacho de ≈ 996 oz AuEq (ago-2026)","pgCalc"]],
+    nums:[["Inicio de la lixiviación","15-abr-2026","pgCalc"],["Despachos de doré","518 oz AuEq (jun-2026) · tercer despacho de ≈ 996 oz AuEq (ago-2026)","pgCalc"],["Producción 3T 2026","3.810 oz de oro equivalente (3.752 oz de oro y 3.823 oz de plata); se vendieron 2.620","pgdQ3"]],
     hitos:[["15-abr-2026","Comienza la lixiviación"],["jun-2026","Primer despacho de doré"],["27-ago-2026","Se levanta la suspensión parcial y sale el tercer despacho"]],
-    src:["pgCalc"] },
+    src:["pgCalc","pgdQ3"] },
 
   // ---------------- MINERÍA · COBRE ----------------
   "mi-vicuna": {
@@ -385,8 +385,8 @@ const TEC = {
     met:"Oro-plata a cielo abierto, a más de 4.000 m de altura, con lixiviación en pilas (valley fill) con solución cianurada.",
     proc:["Mina a cielo abierto","Chancado","Pila de lixiviación (fase 8 al 60%)","Recuperación del oro de la solución","Fundición: barras doré"],
     prod:"Doré de oro y plata",
-    nums:[["Producción 2025","412.000 oz de oro (100%)","pmVel"],["Producción 2024","504.000 oz","pmVel"],["Vida útil remanente","8 años","pmVel"],["Ampliación","Nuevas fases de lixiviación: +89 Mt de capacidad","pmVel"],["Costos 1S 2026 (Barrick, 50%)","AISC US$ 1.360/oz · costo en efectivo US$ 1.101/oz · costo de ventas US$ 1.945/oz","brkQ2ms"],["Producción 1S 2026","183.000 oz de oro (100%); 91.000 oz atribuibles a Barrick","brkQ2ms"],["Inversión 1S 2026 (50%)","US$ 45 M: US$ 22 M de sostenimiento y US$ 23 M de proyectos","brkQ2ms"],["3T 2026","Producción afectada por clima extremo en la mina (Barrick no publica el costo trimestral por mina en el comunicado)","brkQ3"]],
-    src:["pmVel","minasLM","brkQ2ms","brkQ3"]
+    nums:[["Producción 2025","412.000 oz de oro (100%)","pmVel"],["Producción 2024","504.000 oz","pmVel"],["Vida útil remanente","8 años","pmVel"],["Ampliación","Nuevas fases de lixiviación: +89 Mt de capacidad","pmVel"],["Costos 1S 2026 (Barrick, 50%)","AISC US$ 1.360/oz · costo en efectivo US$ 1.101/oz · costo de ventas US$ 1.945/oz","brkQ2ms"],["Producción 1S 2026","183.000 oz de oro (100%); 91.000 oz atribuibles a Barrick","brkQ2ms"],["Inversión 1S 2026 (50%)","US$ 45 M: US$ 22 M de sostenimiento y US$ 23 M de proyectos","brkQ2ms"],["Producción 3T 2026 (Barrick, 50%)","27.000 oz de oro, 25% menos que en el 2T: los temporales de invierno suspendieron la operación varias veces","brkQ3md"],["Costos 3T 2026 (Barrick, 50%)","AISC US$ 1.788/oz · costo en efectivo US$ 1.486/oz · costo de ventas US$ 2.606/oz","brkQ3md"],["Costos en nueve meses de 2026 (Barrick, 50%)","AISC US$ 1.461/oz · costo en efectivo US$ 1.192/oz · costo de ventas US$ 2.102/oz","brkQ3md"],["Guía 2026 (Barrick, 50%)","180.000–200.000 oz con AISC de US$ 1.460–1.620/oz","brkQ3md"]],
+    src:["pmVel","minasLM","brkQ2ms","brkQ3md"]
   },
   "mi-cn": {
     met:"Oro-plata en vetas epitermales, principalmente subterráneo, con planta de lixiviación por agitación.",
@@ -398,33 +398,33 @@ const TEC = {
   "mi-cv": {
     met:"Oro-plata epitermal a cielo abierto y subterráneo.",
     proc:TEC_GEN["mi-au"].proc, prod:"Doré de oro y plata",
-    nums:[["Producción 1S 2026","95.000 oz de oro (+1% interanual)","agaH1"],["Costo total sostenido (AISC)","US$ 1.288/oz","agaH1"],["Accionistas","AngloGold Ashanti 92,5% · Fomicruz 7,5%","agaH1"]],
-    src:["agaH1"]
+    nums:[["Producción 3T 2026","44.000 oz de oro; 139.000 oz en nueve meses (137.000 en 2025)","agaQ3"],["Costo total sostenido (AISC)","US$ 1.562/oz en el 3T 2026; US$ 1.372/oz en nueve meses","agaQ3"],["Accionistas","AngloGold Ashanti 92,5% · Fomicruz 7,5%","agaH1"]],
+    src:["agaQ3","agaH1"]
   },
   "mi-sj": {
     met:"Oro-plata en vetas epitermales, mina subterránea.",
     proc:TEC_GEN["mi-au"].proc, prod:"Oro y plata (doré y concentrado)",
-    nums:[["Producción 1S 2026","38.570 oz de oro y 1,56 Moz de plata (58.800 oz equivalentes)","hocH1"],["Mineral tratado 1S 2026","366.912 t","hocH1"],["Accionistas","Hochschild 51% · McEwen 49%","hocH1"],["Costos 1S 2026 (100%)","AISC US$ 2.944/oz de oro equivalente (1S 2025: US$ 2.584) · costo en efectivo US$ 2.234/oz de oro","hocH1r"],["Guía 2026 revisada","59.000–63.000 oz equivalentes atribuibles a Hochschild, con AISC de US$ 2.705–2.955/oz","hocH1r"],["Inversión 1S 2026","US$ 15,1 M (1S 2025: US$ 22,8 M)","hocH1r"]],
-    src:["hocH1","hocH1r"]
+    nums:[["Producción 3T 2026","15.980 oz de oro y 549.000 oz de plata (3T 2025: 19.680 y 959.000), por menores leyes; la empresa espera que se recuperen en el 4T","hocQ3"],["Producción en nueve meses de 2026","54.550 oz de oro y 2,11 Moz de plata (81.910 oz equivalentes)","hocQ3"],["Mineral tratado en nueve meses de 2026","535.776 t","hocQ3"],["Costos 3T 2026 según McEwen","AISC US$ 3.414/oz equivalente vendida · costo en efectivo US$ 2.916/oz; US$ 2.946 y US$ 2.525 en nueve meses","muxQ3"],["Accionistas","Hochschild 51% · McEwen 49%","hocH1"],["Costos 1S 2026 (100%)","AISC US$ 2.944/oz de oro equivalente (1S 2025: US$ 2.584) · costo en efectivo US$ 2.234/oz de oro","hocH1r"],["Guía 2026 revisada","59.000–63.000 oz equivalentes atribuibles a Hochschild, con AISC de US$ 2.705–2.955/oz","hocH1r"],["Inversión 1S 2026","US$ 15,1 M (1S 2025: US$ 22,8 M)","hocH1r"]],
+    src:["hocQ3","muxQ3","hocH1","hocH1r"]
   },
   "mi-cm": {
     met:"Plata-oro epitermal: mina subterránea y rajo a cielo abierto (Naty Condor desde 2026).",
     proc:TEC_GEN["mi-au"].proc, prod:"Doré de plata y oro",
-    nums:[["Producción 1S 2026","1,26 Moz de plata y 47.500 oz de oro","paasQ2"],["2T 2026 vs 2T 2025","Plata +22% y oro +61% por mayores leyes (zona Martina)","paasQ2"],["AISC 1S 2026","US$ -64,87/oz de plata: negativo porque el oro se descuenta como subproducto","paasQ2"]],
-    src:["paasQ2"]
+    nums:[["Producción 3T 2026","478.000 oz de plata y 22.800 oz de oro (3T 2025: 559.000 y 18.800)","paasQ3"],["Producción en nueve meses de 2026","1,74 Moz de plata y 70.300 oz de oro","paasQ3"],["2T 2026 vs 2T 2025","Plata +22% y oro +61% por mayores leyes (zona Martina)","paasQ2"],["AISC 3T 2026","US$ -43,18/oz de plata; US$ -58,02/oz en nueve meses: negativo porque el oro se descuenta como subproducto","paasQ3"]],
+    src:["paasQ3","paasQ2"]
   },
   "mi-dn": {
     met:"Oro-plata epitermal en el Macizo del Deseado, con desarrollo subterráneo en rampa.",
     proc:TEC_GEN["mi-au"].proc, prod:"Doré de oro y plata",
-    nums:[["Producción 1T 2026","12.842 oz de oro equivalente","cerrado"],["Guía 2026","50.000–60.000 oz equivalentes","cerrado"],["Costos 3T 2026 (Minera Don Nicolás)","AISC US$ 1.546/oz (3T 2025: US$ 1.915) · US$ 1.630/oz en nueve meses","cerrQ3f"],["Costo en efectivo","US$ 1.569/oz vendida en el 3T 2026; US$ 1.564/oz en nueve meses","cerrQ3f"],["Inversión","US$ 17,6 M en el 3T 2026 y US$ 57,7 M en nueve meses","cerrQ3f"],["Manantial Espejo","Cerrado compró Minera Tritón Argentina (dueña de la ex mina Manantial Espejo) a Pan American por US$ 20 M (cierre: 12-nov-2026)","cerrQ3f"]],
-    src:["cerrado","cerrQ3f"]
+    nums:[["Producción 3T 2026","16.685 oz de oro equivalente; 44.942 oz en nueve meses","cerrQ3"],["Guía 2026","50.000–60.000 oz equivalentes, hacia el extremo superior","cerrQ3"],["Costos 3T 2026 (Minera Don Nicolás)","AISC US$ 1.546/oz (3T 2025: US$ 1.915) · US$ 1.630/oz en nueve meses","cerrQ3f"],["Costo en efectivo","US$ 1.569/oz vendida en el 3T 2026; US$ 1.564/oz en nueve meses","cerrQ3f"],["Inversión","US$ 17,6 M en el 3T 2026 y US$ 57,7 M en nueve meses","cerrQ3f"],["Manantial Espejo","Cerrado compró Minera Tritón Argentina (dueña de la ex mina Manantial Espejo) a Pan American por US$ 20 M (cierre: 12-nov-2026)","cerrQ3f"]],
+    src:["cerrQ3","cerrQ3f"]
   },
   "mi-lin": {
     met:"Oro a cielo abierto en la Puna salteña con lixiviación en pilas.",
     proc:["Mina a cielo abierto","Chancado en tres etapas","Apilado en la pila de lixiviación","Planta de recuperación","Barras doré"],
     prod:"Doré de oro",
-    nums:[["Guía 2026","92.000–102.000 oz de oro","fortuna"],["Producción 1S 2026","42.374 oz","fortuna"],["Producción 2025","87.489 oz","fortuna"],["Inversión 2026","US$ 41 M (sostenimiento y exploración)","fortuna"],["Producción 3T 2026","26.024 oz de oro (3T 2025: 24.417 oz)","fsmQ3"],["Costos 3T 2026","AISC US$ 1.845/oz (3T 2025: US$ 1.570) · costo en efectivo US$ 1.449/oz, por la apreciación del peso, el gasoil y los explosivos","fsmQ3"]],
-    src:["fortuna","fsmQ3"]
+    nums:[["Guía 2026","92.000–102.000 oz de oro","fortuna"],["Producción en nueve meses de 2026","68.398 oz","fsmQ3p"],["Producción 2025","87.489 oz","fortuna"],["Inversión 2026","US$ 41 M (sostenimiento y exploración)","fortuna"],["Producción 3T 2026","26.024 oz de oro (3T 2025: 24.417 oz)","fsmQ3"],["Costos 3T 2026","AISC US$ 1.845/oz (3T 2025: US$ 1.570) · costo en efectivo US$ 1.449/oz, por la apreciación del peso, el gasoil y los explosivos","fsmQ3"]],
+    src:["fortuna","fsmQ3","fsmQ3p"]
   },
   "mi-gualca": {
     met:"Oro refractario en carbonatos profundos, mina subterránea. Requiere oxidación a presión (POX), la primera planta de ese tipo en Sudamérica.",
@@ -446,8 +446,8 @@ const TEC = {
     met:"Oro y plata epitermal en Calingasta (San Juan), con planta de procesamiento propia. Reanudó operaciones en oct-2025 tras un período de parada.",
     proc:["Extracción del mineral","Chancado y molienda","Lixiviación con cianuro","Recuperación del metal","Fundición de barras doré"],
     prod:"Doré de oro y plata",
-    nums:[["Guía 2026","11.000–13.000 oz de oro equivalente (seis meses con mineral propio)","agdG26"],["Reinicio","Operaciones reanudadas en oct-2025","agdG26"],["Plan 2026","1T y 3T: procesamiento a façon de mineral de Hualilán (Challenger); 2T y 4T: mineral propio","agdG26"],["Producción 1S 2026 (Austral Gold)","11.648 oz de oro equivalente sumando Casposo y Guanaco (Chile), casi el doble que el 1S 2025","agdH126"]],
-    src:["agdG26","agdH126"]
+    nums:[["Guía 2026","11.000–13.000 oz de oro equivalente (seis meses con mineral propio)","agdG26"],["Reinicio","Operaciones reanudadas en oct-2025","agdG26"],["Plan 2026","1T y 3T: procesamiento a façon de mineral de Hualilán (Challenger); 2T y 4T: mineral propio","agdG26"],["Producción 1S 2026 (Austral Gold)","11.648 oz de oro equivalente sumando Casposo y Guanaco (Chile), casi el doble que el 1S 2025","agdH126"],["Producción 3T 2026 (Austral Gold)","6.479 oz de oro equivalente entre las dos minas, de las cuales 3.313 son de Guanaco","agdQ3"],["Costos de Casposo 3T 2026","AISC US$ 4.032/oz equivalente · C1 US$ 3.123/oz; US$ 2.674 y US$ 2.159 en lo que va del año","agdQ3"],["Guía de costos 2026, revisada en octubre","AISC US$ 3.000–3.200/oz equivalente · C1 US$ 2.400–2.600/oz; la guía de producción no cambió","agdQ3"]],
+    src:["agdG26","agdH126","agdQ3"]
   },
   "mi-hualilan": {
     met:"Oro-plata-zinc a cielo abierto en Ullum (San Juan): arranca con lixiviación en pilas y suma después una planta de flotación para el mineral sulfurado.",
@@ -493,8 +493,8 @@ const TEC = {
     met:"Oro y plata epitermal en el Macizo del Deseado (Santa Cruz). Hoy produce con operaciones residuales sobre el material ya apilado mientras Patagonia Gold desarrolla el proyecto subterráneo.",
     proc:["Lixiviación residual del material en pilas","Recuperación del metal de la solución","Fundición de barras doré","Desarrollo subterráneo (proyecto)"],
     prod:"Doré de oro y plata",
-    nums:[["Producción 1T 2026","390 oz de oro equivalente (173 oz de oro y 11.836 oz de plata), de operaciones residuales","pgdQ126"],["Ventas 1T 2026","432 oz de oro equivalente (211 oz de oro y 11.839 oz de plata)","pgdQ126"],["Proyecto","Desarrollo subterráneo de Cap-Oeste","pgdQ126"]],
-    src:["pgdQ126"]
+    nums:[["Producción 3T 2026","308 oz de oro equivalente (179 oz de oro y 8.982 oz de plata), de operaciones residuales","pgdQ3"],["Ventas 3T 2026","122 oz de oro equivalente (66 oz de oro y 3.832 oz de plata)","pgdQ3"],["Proyecto","Desarrollo subterráneo de Cap-Oeste","pgdQ126"]],
+    src:["pgdQ3","pgdQ126"]
   },
   "mi-kachi": {
     met:"Litio en salmuera en Antofagasta de la Sierra (Catamarca) con extracción directa (DLE) por intercambio iónico y reinyección de casi toda la salmuera al acuífero: sin pozas de evaporación.",
@@ -872,14 +872,14 @@ const TEC = {
 // ============================================================
 const MCOST = {
   // ---- Oro y plata en operación
-  "mi-vel":  [{tipo:"AISC", v:1360, m:"au", per:"1S 2026", s:"brkQ2ms"}, {tipo:"Costo en efectivo", v:1101, m:"au", per:"1S 2026", s:"brkQ2ms"}],
+  "mi-vel":  [{tipo:"AISC", v:1461, m:"au", per:"nueve meses de 2026", s:"brkQ3md"}, {tipo:"Costo en efectivo", v:1192, m:"au", per:"nueve meses de 2026", s:"brkQ3md"}],
   "mi-cn":   [{tipo:"AISC", v:2097, m:"au", per:"3T 2026", neto:true, s:"nemQ3r"}, {tipo:"Costo aplicable a ventas", v:1552, m:"au", per:"3T 2026", neto:true, s:"nemQ3r"}],
-  "mi-cv":   [{tipo:"AISC", v:1288, m:"au", per:"1S 2026", s:"agaH1"}],
+  "mi-cv":   [{tipo:"AISC", v:1372, m:"au", per:"nueve meses de 2026", s:"agaQ3"}],
   "mi-sj":   [{tipo:"AISC", v:2944, m:"au", eq:true, per:"1S 2026", s:"hocH1r"}, {tipo:"Costo en efectivo", v:2234, m:"au", per:"1S 2026", s:"hocH1r"}],
   "mi-lin":  [{tipo:"AISC", v:1845, m:"au", per:"3T 2026", s:"fsmQ3"}, {tipo:"Costo en efectivo", v:1449, m:"au", per:"3T 2026", s:"fsmQ3"}],
   "mi-dn":   [{tipo:"AISC", v:1546, m:"au", eq:true, per:"3T 2026", s:"cerrQ3f"}, {tipo:"Costo en efectivo", v:1569, m:"au", per:"3T 2026", s:"cerrQ3f"}],
   "mi-las-calandrias": [{tipo:"AISC", v:1546, m:"au", eq:true, per:"3T 2026 (Minera Don Nicolás)", s:"cerrQ3f"}],
-  "mi-cm":   [{tipo:"AISC", v:-64.87, m:"ag", neto:true, per:"1S 2026", s:"paasQ2"}],
+  "mi-cm":   [{tipo:"AISC", v:-58.02, m:"ag", neto:true, per:"nueve meses de 2026", s:"paasQ3"}],
   "mi-puna-operation-chinchillas-pirquitas": [{tipo:"AISC", v:25.64, m:"ag", neto:true, per:"3T 2026", s:"ssrQ3"}],
   // ---- Litio en operación
   "mi-co":   [{tipo:"Costo operativo en efectivo", v:5801, m:"lce", per:"3T 2026", s:"larQ3"}],
