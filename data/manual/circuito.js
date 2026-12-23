@@ -16,7 +16,7 @@
 //   base {v, per, s, est} · hoy {v, t, s, est} · local true = la empresa ya es 100% argentina
 //   ar   proyectos: { id (activo del mapa), n, part %, prod {cu t, au oz, ag oz, lce t, mo t, bbld, gnl Mtpa, urea t},
 //                     m (valor directo en la métrica), fijo (US$ M), rigi aprobado|presentado|en_evaluacion|no,
-//                     ini año de arranque, t nota, s fuente, est true si es estimación propia }
+//                     ini año de arranque, rampa años hasta régimen (3 si falta), t nota, s fuente, est true si es estimación propia }
 //   mundo  otros activos de la empresa: [nombre, [lat, lon], producto, nota]
 //   claves  lectura en frases cortas
 //   est  true marca cifras con estimación propia (se muestran con «≈»)
@@ -254,20 +254,22 @@ const CIR_EMP = {
     perfil:"Petrolera integrada con control estatal. Todo su negocio está en la Argentina: el RIGI ordena su salto exportador.",
     met:"ing", base:{v:18400, per:"2025", s:"ypf25"}, hoy:{v:0, t:"Los proyectos se suman a la base: todo YPF es argentino", s:"ypf25"},
     ar:[
-      { id:"og-bdt", n:"Bajo del Toro (65%)", part:65, prod:{bbld:80000}, rigi:"presentado", ini:2027, t:"Meseta de ≈ 80 mil bbl/d entre 2033 y 2040", s:"ypfBdT" },
+      { id:"og-bdt", n:"Bajo del Toro (65%)", part:65, prod:{bbld:80000}, rigi:"presentado", ini:2027, rampa:7, t:"Meseta de ≈ 80 mil bbl/d entre 2033 y 2040", s:"ypfBdT" },
       { id:"og-lng", n:"Southern Energy – FLNG (25%)", part:25, prod:{gnl:5.95}, rigi:"aprobado", ini:2027, t:"Hilli (2,45 Mtpa) + MK II (3,5 Mtpa)", s:"sesaSoc" },
-      { id:"og-arglng", n:"Argentina LNG (con Eni y XRG)", part:null, prod:{gnl:12}, rigi:"aprobado", ini:2030, t:"Participación de YPF no informada: se muestra el proyecto completo, fuera de la suma", s:"ypfArgLNG" },
-      { id:"ln-vmos", n:"VMOS – oleoducto de exportación", part:null, rigi:"aprobado", ini:2027, t:"YPF es el accionista líder; el valor está en evacuar crudo, no en la tarifa", s:"bo302_25" }
+      { id:"og-lllo", n:"LLL Oil (100%)", part:100, prod:{bbld:194000}, rigi:"presentado", ini:2027, rampa:6, t:"Lo que suma sobre los ≈ 46 mil bbl/d que ya produce, hasta la meseta de ≈ 240 mil bbl/d desde 2032", s:"ypfLLL", est:true },
+      { id:"og-naramb", n:"Narambuena (50%)", part:50, prod:{bbld:80000}, rigi:"presentado", ini:2027, rampa:9, t:"Meseta de ≈ 80 mil bbl/d entre 2035 y 2045, con Chevron", s:"ypfNaramb" },
+      { id:"og-arglng", n:"Argentina LNG (36%)", part:36, prod:{gnl:12}, rigi:"aprobado", ini:2030, t:"Con Eni (32%) y XRG (32%); decisión final de inversión del 27-nov-2026. Sólo se cuenta el GNL", s:"genArg" },
+      { id:"ln-vmos", n:"VMOS – oleoducto de exportación (29,82%)", part:29.82, rigi:"aprobado", ini:2027, t:"YPF es el accionista líder; el valor está en evacuar crudo, no en la tarifa", s:"bo302_25" }
     ],
     mundo:[], claves:[
-      "Para YPF el RIGI no cambia el país sino el destino: Bajo del Toro y su parte de Southern Energy sumarían ≈ 9% a sus ingresos de 2025.",
-      "Argentina LNG (US$ 51.000 M, ≈ US$ 10.000 M de exportaciones por año) es el proyecto más grande pedido al régimen; con él YPF pasaría a ser exportadora de gas a escala."
+      "Para YPF el RIGI no cambia el país sino el destino: LLL Oil, Argentina LNG, Bajo del Toro, Narambuena y su parte de Southern Energy sumarían ≈ 50% a sus ingresos de 2025 con todo a régimen (≈ 63% con precios 2026).",
+      "Argentina LNG (US$ 51.000 M, ≈ US$ 10.000 M de exportaciones por año; YPF tiene 36%) es el proyecto más grande pedido al régimen; con él YPF pasaría a ser exportadora de gas a escala."
     ] },
 
   vista: { n:"Vista Energy", sec:"og", emp:"vista", hq:{c:"Ciudad de México (opera en Neuquén)", ll:[19.43,-99.13]}, local:true,
     perfil:"Petrolera de shale fundada por Miguel Galuccio; cotiza en Nueva York y México, y opera sólo en Vaca Muerta.",
     met:"ing", base:{v:2480, per:"2025 (estimado: EBITDA de US$ 1.600 M con margen de 64–65%)", s:"vis25", est:true}, hoy:{v:0, t:"Los proyectos se suman a la base", s:"vis25"},
-    ar:[ { id:"og-bdt", n:"Bajo del Toro (35%, con YPF)", part:35, prod:{bbld:80000}, rigi:"presentado", ini:2027, t:"Su parte de la meseta: ≈ 28 mil bbl/d", s:"ypfBdT" } ],
+    ar:[ { id:"og-bdt", n:"Bajo del Toro (35%, con YPF)", part:35, prod:{bbld:80000}, rigi:"presentado", ini:2027, rampa:7, t:"Su parte de la meseta: ≈ 28 mil bbl/d", s:"ypfBdT" } ],
     mundo:[], claves:[ "Su 35% de Bajo del Toro equivale a ≈ 20% de sus ingresos proyectados; además es accionista de VMOS, que le da salida exportadora." ] },
 
   pampa: { n:"Pampa Energía", sec:"og", emp:"pampa", hq:{c:"Buenos Aires", ll:[-34.61,-58.36]}, local:true,
@@ -327,13 +329,13 @@ const CIR_EMP = {
 
   eni: { n:"Eni", sec:"og", emp:"eni", hq:{c:"Roma / San Donato Milanese", ll:[45.42,9.27]}, met:null,
     perfil:"Petrolera italiana con experiencia en FLNG (Coral Sul en Mozambique, Congo LNG).",
-    ar:[ { id:"og-arglng", n:"Argentina LNG (con YPF y XRG)", part:null, rigi:"aprobado", ini:2030, t:"12 Mtpa en dos FLNG", s:"ypfArgLNG" } ],
+    ar:[ { id:"og-arglng", n:"Argentina LNG (32%, con YPF y XRG)", part:32, rigi:"aprobado", ini:2030, t:"12 Mtpa en dos FLNG", s:"ypfArgLNG" } ],
     mundo:[["Coral Sul FLNG",[-10.9,40.9],"GNL","Mozambique"],["Congo LNG",[-4.8,11.8],"GNL","Congo"],["Zohr",[31.9,31.5],"Gas","Egipto"]],
     claves:[ "Aporta la tecnología y la experiencia en licuefacción flotante que el proyecto necesita." ] },
 
   xrg: { n:"XRG (ADNOC)", sec:"og", emp:"xrg", hq:{c:"Abu Dabi", ll:[24.45,54.38]}, met:null,
     perfil:"Brazo inversor internacional de la petrolera estatal de Abu Dabi, enfocado en gas y química.",
-    ar:[ { id:"og-arglng", n:"Argentina LNG (con YPF y Eni)", part:null, rigi:"aprobado", ini:2030, t:"", s:"ypfArgLNG" } ],
+    ar:[ { id:"og-arglng", n:"Argentina LNG (32%, con YPF y Eni)", part:32, rigi:"aprobado", ini:2030, t:"", s:"ypfArgLNG" } ],
     mundo:[["Rio Grande LNG",[25.95,-97.3],"GNL","EE.UU."],["Área 4 de Mozambique",[-10.8,40.6],"GNL","Mozambique"]],
     claves:[ "Capital del Golfo Pérsico entrando al GNL de Vaca Muerta: diversificación del portafolio de gas de ADNOC." ] },
 
@@ -477,7 +479,17 @@ const CIR_VAL = {
     emp:[["ypf",65],["vista",35]], perfil:[[2027,1,10000],[2028,1,20000],[2029,1,32000],[2030,1,45000],[2031,1,58000],[2032,1,70000],[2033,8,80000],[2041,5,62000],[2046,5,42000],[2051,5,28000]],
     capex:[[2027,600],[2028,700],[2029,750],[2030,800],[2031,800],[2032,800],[2033,550],[2034,550],[2035,550],[2036,550],[2037,550],[2038,529],[2039,500],[2040,500]],
     costo:{v:10.4, t:"Supuesto: costo de extracción de US$ 4,4/bbl (el de Vista en 2025) + US$ 6/bbl de tratamiento y transporte a puerto", s:"visLC"}, real:0.93, regal:12,
-    est:null, sinEst:true, sup:["Perfil propio: meseta de 80 mil bbl/d entre 2033 y 2040 (dato de YPF), rampa desde 2027 y declinación posterior.","Inversión de US$ 8.729 M (solicitud RIGI) repartida entre 2027 y 2040.","Crudo Medanito ≈ 93% del Brent (supuesto); regalías provinciales de 12%."], s2:"ypfBdT" }
+    est:null, sinEst:true, sup:["Perfil propio: meseta de 80 mil bbl/d entre 2033 y 2040 (dato de YPF), rampa desde 2027 y declinación posterior.","Inversión de US$ 8.729 M (solicitud RIGI) repartida entre 2027 y 2040.","Crudo Medanito ≈ 93% del Brent (supuesto); regalías provinciales de 12%."], s2:"ypfBdT" },
+  "og-lllo": { n:"LLL Oil", sec:"og", u:"US$/bbl Brent", pk:"brent", pEst:65, conv:365, q:"barriles por día de petróleo",
+    emp:[["ypf",100]], perfil:[[2027,1,78000],[2028,1,111000],[2029,1,143000],[2030,1,175000],[2031,1,208000],[2032,10,240000],[2042,5,110000],[2047,5,55000],[2052,8,28000]],
+    capex:[[2027,2100],[2028,2100],[2029,2100],[2030,2100],[2031,2100],[2032,1450],[2033,1450],[2034,1450],[2035,1450],[2036,1450],[2037,1450],[2038,1450],[2039,1450],[2040,1450],[2041,1450]],
+    costo:{v:10, t:"Supuesto: US$ 4,0/bbl de extracción (el núcleo de shale oil de YPF en el 1T 2026) + US$ 6/bbl de tratamiento y transporte a puerto", s:"genLift"}, real:0.93, regal:12,
+    est:null, sinEst:true, sup:["Se evalúa el proyecto entero, con La Angostura Sur I, que ya produce ≈ 46.000 bbl/d y ayuda a pagar la inversión.","Meseta de 240 mil bbl/d desde 2032 (dato de YPF), sostenida hasta 2041; la subida y la caída posterior son supuesto propio.","Inversión de US$ 25.000 M en 15 años (dato de YPF), más cargada en los primeros cinco (supuesto).","No suma los ingresos del gas asociado. Crudo Medanito ≈ 93% del Brent (supuesto); regalías provinciales de 12%."], s2:"ypfLLL" },
+  "og-naramb": { n:"Narambuena", sec:"og", u:"US$/bbl Brent", pk:"brent", pEst:65, conv:365, q:"barriles por día de petróleo",
+    emp:[["ypf",50],["chevron",50]], perfil:[[2027,1,8900],[2028,1,17800],[2029,1,26700],[2030,1,35600],[2031,1,44400],[2032,1,53300],[2033,1,62200],[2034,1,71100],[2035,11,80000],[2046,1,45000],[2047,1,32000],[2048,1,25000],[2049,1,18000],[2050,5,10000],[2055,5,5000]],
+    capex:[[2027,250],[2028,400],[2029,900],[2030,900],[2031,900],[2032,900],[2033,900],[2034,900],[2035,900],[2036,440],[2037,440],[2038,440],[2039,440],[2040,440],[2041,440],[2042,440],[2043,440],[2044,440],[2045,440],[2046,169],[2047,169]],
+    costo:{v:10.4, t:"Supuesto: costo de extracción de US$ 4,4/bbl (el de Vista en 2025) + US$ 6/bbl de tratamiento y transporte a puerto, igual que en Bajo del Toro", s:"visLC"}, real:0.93, regal:12,
+    est:null, sinEst:true, sup:["Meseta de 80 mil bbl/d entre 2035 y 2045 (dato de YPF); la subida desde 2027 y la caída posterior son supuesto propio, ajustado a los US$ 33.000 M de exportaciones informados.","Inversión de US$ 11.688 M en 21 años (solicitud RIGI); el reparto por año es supuesto.","No suma los ingresos del gas asociado. Crudo Medanito ≈ 93% del Brent (supuesto); regalías provinciales de 12%."], s2:"ypfNaramb" }
 };
 
 // Costo de producción oficial de cada empresa (para comparar con el precio del escenario).

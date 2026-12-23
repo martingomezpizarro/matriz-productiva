@@ -686,7 +686,7 @@ function valSec(){
           <div><b data-vo="ci"></b><span>Intensidad de capital (US$ por ${esc(capUnit(v))} de capacidad anual)</span></div></div>
         ${v.est?`<p class="note vcmp">Estudio publicado: <b>VAN${v.est.tasa} ${fM(v.est.van)}</b>, TIR ${nfx(v.est.tir,1)}%${v.est.pay?`, repago ${nfx(v.est.pay,1)} años`:""}${v.est.precio?`, con precio ${fP(v,v.est.precio)}`:""}. ${esc(v.est.t)}. <a href="${SRC[v.est.s].u}" target="_blank" rel="noopener">Fuente ↗</a> El modelo de esta página es más simple y descuenta a 2026: sirve para ver sensibilidades, no reemplaza al estudio.</p>`
           :`<p class="note vcmp"><b>Sin estudio económico publicado:</b> el valor es una estimación propia con los supuestos de abajo.</p>`}
-        <div class="vatr">${v.emp.map(([k,pa])=>`<div><b>${esc(CIR_EMP[k]?CIR_EMP[k].n:k)}</b> · ${nfx(pa,pa%1?1:0)}% → <b data-vo="at-${k}"></b> <small data-vo="pn-${k}"></small></div>`).join("")}</div>
+        <div class="vatr">${v.emp.map(([k,pa])=>`<div><b>${esc(CIR_EMP[k]?CIR_EMP[k].n:EMP[k]?EMP[k].n:k)}</b> · ${nfx(pa,pa%1?1:0)}% → <b data-vo="at-${k}"></b> <small data-vo="pn-${k}"></small></div>`).join("")}</div>
       </div>
     </div>
     <div class="vcards">

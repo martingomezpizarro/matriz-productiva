@@ -240,7 +240,7 @@ function prjList(){
   Object.values(CIR_EMP).forEach(c=>c.ar.forEach(p=>{ if(seen.has(p.id)||!p.prod||!p.ini||p.ini<2026) return; const k=prodKind(p); if(!PRJ_N[k]) return; seen.add(p.id); out.push({...p,k}); }));
   return out;
 }
-const ramp = (t,ini)=> t<ini ? 0 : Math.min(1,(t-ini+1)/3);   // tres años de rampa hasta régimen
+const ramp = (t,ini,n=3)=> t<ini ? 0 : Math.min(1,(t-ini+1)/n);   // años de rampa hasta régimen: 3, salvo que el proyecto traiga «rampa»
 function proyectar(){
   const def=prjDefaults(), g={...def,...AC.g}, {rows}=pibAnual(), base=rows.filter(r=>!r.parcial).at(-1), B=+base.y;
   const fx=ACT.fx[String(B)], P=prjList();
@@ -249,7 +249,7 @@ function proyectar(){
   for(let t=B;t<=AN_FIN;t++){
     const n=t-B, A=base.A*Math.pow(1+g.A/100,n), Cb=base.C*Math.pow(1+g.C/100,n), R=(base.pib-base.A-base.C)*Math.pow(1+g.R/100,n);
     let add=0; const byK={};
-    P.forEach(p=>{ if(!AC.prj[p.k]) return; const ing=ingreso100(p,AC.esc)||0; const v=ing*ramp(t,p.ini)*g.va/100; // US$ M de valor agregado
+    P.forEach(p=>{ if(!AC.prj[p.k]) return; const ing=ingreso100(p,AC.esc)||0; const v=ing*ramp(t,p.ini,p.rampa)*g.va/100; // US$ M de valor agregado
       byK[p.k]=(byK[p.k]||0)+v; add+=v; });
     const C=Cb+add*fx; const tot=A+C+R;
     out.push({y:t,A:A/tot*100,C:C/tot*100,add,byK}); prjVal[t]=byK;
@@ -264,7 +264,7 @@ function prjCtl(box){
     ${sl("C","Minas y canteras, producción existente",-3,10,0.1,"%",`Tendencia ${d.yC}–${d.yl}: ${sg(d.C)}% por año (incluye el shale)`)}
     ${sl("R","Resto de la economía",-3,6,0.1,"%",`Tendencia ${d.yR}–${d.yl}: ${sg(d.R)}% por año`)}
     ${sl("va","Valor agregado de los proyectos nuevos",30,90,5,"% de las ventas","Parte de la facturación que queda como VAB (salarios, rentas, impuestos y ganancias)")}
-    <div class="psl"><span>Proyectos nuevos que suman producción (arranque desde 2026, 3 años de rampa)</span><div class="vchips">${Object.entries(PRJ_N).map(([k,n])=>`<button class="chip" data-prj="${k}" aria-pressed="${!!AC.prj[k]}"><i style="background:${PRJ_C[k]};width:8px;height:8px;border-radius:2px;display:inline-block"></i>${n} · ${r.P.filter(p=>p.k===k).length}</button>`).join("")}</div></div>
+    <div class="psl"><span>Proyectos nuevos que suman producción (arranque desde 2026; 3 años de rampa, o los que informó la empresa)</span><div class="vchips">${Object.entries(PRJ_N).map(([k,n])=>`<button class="chip" data-prj="${k}" aria-pressed="${!!AC.prj[k]}"><i style="background:${PRJ_C[k]};width:8px;height:8px;border-radius:2px;display:inline-block"></i>${n} · ${r.P.filter(p=>p.k===k).length}</button>`).join("")}</div></div>
     <div class="psl"><span>Precios</span><div class="vchips">${Object.entries(CIR_META.precios).map(([k,p])=>`<button class="chip" data-esc="${k}" aria-pressed="${AC.esc===k}" title="${p.t}">${p.n}</button>`).join("")}</div></div>
     <button class="chip" data-reset>Volver a la tendencia</button></div>`;
   const redraw=()=>{ prjCtl(box); prjDraw(document.getElementById("actPrj")); };

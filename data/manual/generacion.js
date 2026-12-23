@@ -18,6 +18,9 @@
 // ============================================================
 Object.assign(SRC, {
   genGas:{ t:"YPF – Resultados 1T 2026: precio del gas natural de US$ 2,9 por MMBtu", u:"https://surtidores.com.ar/wp-content/uploads/2026/05/YPF-ER-1Q26-ESP.pdf" },
+  genVmos:{ t:"FIX SCR – Informe de calificación de VMOS S.A. (15-sep-2026): accionistas al 30-jun-2026 y capacidad contratada", u:"https://www.bancoprovincia.com.ar/CDN/Get/Vmos_Informe_de_Calificacion_calse_I" },
+  genArg:{ t:"YPF – Decisión final de inversión de Argentina LNG: YPF 36%, Eni 32%, XRG 32% (SEC 6-K, 30-nov-2026)", u:"https://www.sec.gov/Archives/edgar/data/0000904851/000155485526002449/MainDocument.htm" },
+  genLift:{ t:"YPF – Resultados 1T 2026: costo de extracción de US$ 4,0/boe en su núcleo de shale oil (SEC 6-K)", u:"https://www.sec.gov/Archives/edgar/data/0000904851/000155485526000937/MainDocument.htm" },
   genLC:{ t:"YPF – Formulario 20-F: participaciones por área (Loma Campana, 50%)", u:"https://www.sec.gov/Archives/edgar/data/904851/000119312521125294/d117762d20f.htm" },
   genAPE:{ t:"Wintershall Dea (hoy Harbour) – Aguada Pichana Este, Vaca Muerta: TotalEnergies 41%, YPF 22,5%, Wintershall 22,5%, PAE 14%", u:"https://wintershalldea.com/sites/default/files/media/files/220223_publ_fs_argentinien_es.pdf" }
 });
@@ -36,12 +39,12 @@ const GEN = {
   "og-rda":  { h:{q:{bbld:20117}, per:"ago-2026", s:"bo1025_26"}, p:[[2027,{bbld:45000}]], s:"bo1025_26", n:"Meta de 45.000 bbl/d en 2027." },
   "og-bdc":  { h:{q:{bbld:46594,gas:2.55}, per:"ago-2026", s:"cap4"}, p:[[2030,{bbld:50000,gas:6}]], s:"bo1808_26", est:true, n:"La resolución fija el techo de la etapa 1 (50.000 bbl/d y 6 MMm³/d) sin año: se supone 2030. La etapa 2 no tiene volumen publicado." },
   "og-bdt":  { p:[[2026,{bbld:0,gas:0}],[2027,{bbld:10000,gas:.4}],[2028,{bbld:20000,gas:.75}],[2029,{bbld:32000,gas:1.2}],[2030,{bbld:45000,gas:1.7}],[2031,{bbld:58000,gas:2.2}],[2032,{bbld:70000,gas:2.6}],[2033,{bbld:80000,gas:3}],[2040,{bbld:80000,gas:3}],[2041,{bbld:62000,gas:2.3}],[2046,{bbld:42000,gas:1.6}],[2051,{bbld:28000,gas:1}]], fin:2055, s:"ypfBdT", est:true, n:"La meseta de 80.000 bbl/d entre 2033 y 2040 es de YPF; la subida y la declinación son supuesto propio." },
-  "og-naramb":{ p:[[2026,{bbld:0,gas:0}],[2035,{bbld:80000,gas:3}],[2045,{bbld:80000,gas:3}],[2059,{bbld:20000,gas:.75}]], fin:2059, s:"ypfNaramb", est:true, n:"La meseta entre 2035 y 2045 es de YPF; la subida pareja desde 2027 es supuesto propio." },
-  "og-lllo": { p:[[2026,{bbld:0,gas:0}],[2032,{bbld:240000,gas:10}]], s:"ypfLLL", est:true, n:"La meseta desde 2032 es de YPF; la subida pareja desde 2027 es supuesto propio." },
+  "og-naramb":{ p:[[2026,{bbld:0,gas:0}],[2035,{bbld:80000,gas:3}],[2045,{bbld:80000,gas:3}],[2046,{bbld:45000,gas:1.7}],[2047,{bbld:32000,gas:1.2}],[2049,{bbld:18000,gas:.7}],[2050,{bbld:10000,gas:.4}],[2054,{bbld:10000,gas:.4}],[2055,{bbld:5000,gas:.2}]], fin:2059, s:"ypfNaramb", est:true, n:"La meseta entre 2035 y 2045 es de YPF. La subida pareja desde 2027 y la caída posterior son supuesto propio, ajustado a los US$ 33.000 M de exportaciones que informó la empresa." },
+  "og-lllo": { h:{q:{bbld:46038}, per:"La Angostura Sur I, ago-2026", s:"cap4"}, p:[[2032,{bbld:240000,gas:10}],[2041,{bbld:240000,gas:10}],[2042,{bbld:110000,gas:4.6}],[2046,{bbld:110000,gas:4.6}],[2047,{bbld:55000,gas:2.3}],[2051,{bbld:55000,gas:2.3}],[2052,{bbld:28000,gas:1.2}]], fin:2059, s:"ypfLLL", est:true, n:"Hoy sólo se cuenta La Angostura Sur I, el bloque que ya produce; su gas no está cargado. La meseta desde 2032 es de YPF; la subida pareja y la caída desde 2042, cuando termina la inversión, son supuesto propio." },
   "og-gprk": { h:{q:{bbld:1500}, per:"2026", s:"gprkRIGI"}, p:[[2029,{bbld:20000}]], s:"gprkRIGI", est:true, n:"GeoPark apunta a 20.000 bbl/d en tres años; se cuentan desde la aprobación (dic-2026)." },
   // ---------- PETRÓLEO Y GAS · GNL, plantas, refinerías, ductos ----------
   "og-lng":  { h:{q:{gnl:0}, per:"todavía no opera", s:"sesa"}, p:[[2027,{gnl:0}],[2028,{gnl:2.45}],[2029,{gnl:5.95}]], s:"sesa", pt:{pae:30,ypf:25,pampa:20,harbour:15,golar:10}, ps:"sesa", n:"Hilli arranca a fines de 2027 y MK II en el segundo semestre de 2028: se cuentan desde su primer año completo." },
-  "og-arglng":{ h:{q:{gnl:0}, per:"todavía no opera", s:"bo2027_26"}, p:[[2029,{gnl:0}],[2030,{gnl:3}],[2031,{gnl:9}],[2032,{gnl:12}]], s:"bo2027_26", n:"Primera unidad el 30-jun-2030 y segunda el 30-jun-2031: cada una cuenta medio año en su primer año." },
+  "og-arglng":{ h:{q:{gnl:0}, per:"todavía no opera", s:"bo2027_26"}, p:[[2029,{gnl:0}],[2030,{gnl:3}],[2031,{gnl:9}],[2032,{gnl:12}]], s:"bo2027_26", ps:"genArg", n:"Sólo cuenta el GNL. Con los líquidos y el condensado, YPF estima exportaciones de ≈ US$ 10.000 M por año para el proyecto completo. Primera unidad el 30-jun-2030 y segunda el 30-jun-2031: cada una cuenta medio año en su primer año." },
   "og-tgsngl":{ h:{q:{usd:0}, per:"en obra", s:"bo1976_26"}, p:[[2029,{usd:0}],[2030,{usd:1100}],[2031,{usd:1200}]], s:"tgs2Q26", n:"Ventas externas esperadas por TGS: ≈ US$ 1.200 M por año, con 90.000 bbl/d de líquidos. No cambian con el precio elegido." },
   "og-tra":  { u:"MMm³/d", p:[[2026,0],[2027,43]], ho:true, s:"tgsTra", n:"Capacidad con la ampliación; la de hoy no está cargada." },
   "og-mega1":{ u:"t/día", p:[[2028,0],[2029,1500]], ho:true, s:"mega", pt:{ypf:38,dow:28}, ps:"mega", n:"Sólo el volumen que suma la ampliación; el de hoy no está cargado." },
@@ -54,8 +57,8 @@ const GEN = {
   "og-rbb":  { u:"bbl/d", h:{v:27000, per:"crudo procesado, may–jul 2026", s:"seRefP"} },
   "og-rcamp":{ u:"bbl/d", h:{v:94000, per:"crudo procesado, may–jul 2026", s:"seRefP"} },
   "og-rcd":  { u:"bbl/d", h:{v:0, per:"sin crudo procesado, may–jul 2026", s:"seRefP"} },
-  "og-pc":   { u:"bbl/d", h:{v:0, per:"en obra", s:"rnVmos"}, p:[[2027,550000]], s:"rnVmos", n:"Capacidad de despacho. Es la misma que la del oleoducto VMOS: no se suman." },
-  "ln-vmos": { u:"bbl/d", h:{v:0, per:"en obra", s:"rnVmos"}, p:[[2027,550000]], s:"rnVmos", n:"Capacidad de transporte, ampliable a 700.000 bbl/d. Es infraestructura: el valor para las socias está en poder exportar su crudo." },
+  "og-pc":   { u:"bbl/d", h:{v:0, per:"en obra", s:"rnVmos"}, p:[[2027,550000]], s:"rnVmos", ps:"genVmos", n:"Capacidad de despacho. Es la misma que la del oleoducto VMOS: no se suman." },
+  "ln-vmos": { u:"bbl/d", h:{v:0, per:"en obra", s:"rnVmos"}, p:[[2027,550000]], s:"rnVmos", ps:"genVmos", n:"Capacidad de transporte, que cada socia tiene contratada en proporción a sus acciones, ampliable a 700.000 bbl/d. Es infraestructura: el valor para las socias está en poder exportar su crudo." },
   "ln-gpm":  { u:"MMm³/d", h:{v:21, per:"capacidad", s:"crGpnk", cap:true}, p:[[2027,35]], s:"bo676_26" },
   "ln-tgnn": { u:"MMm³/d", h:{v:28, per:"capacidad", s:"tgnSis", cap:true} },
   "ln-tgnco":{ u:"MMm³/d", h:{v:32, per:"capacidad", s:"tgnSis", cap:true} },
