@@ -124,3 +124,11 @@ const LNS = [
   { id:"ln-hidro", s:"ag", e:"log", n:"Hidrovía Paraná – Río de la Plata", st:"op", emp:[], prod:"Granos, harinas y aceites", d:"Vía navegable por la que sale cerca de tres cuartos de las exportaciones agroindustriales, a través de los puertos del Gran Rosario.", src:["bcrPto","ign"], path:[[-31.65,-60.70],[-32.67,-60.75],[-32.95,-60.63],[-33.33,-60.21],[-33.70,-59.60],[-34.10,-59.00],[-34.35,-58.55],[-34.55,-58.00],[-34.90,-57.20],[-35.20,-56.30]] },
   { id:"ln-belg", s:"ag", e:"log", n:"Corredor ferroviario Belgrano Cargas", st:"op", emp:[], prod:"Granos del NOA y NEA", d:"Corredor de carga del norte del país hacia los puertos del Gran Rosario.", src:["ign"], path:[[-24.80,-65.40],[-25.50,-64.50],[-26.80,-65.20],[-27.80,-64.30],[-29.50,-63.00],[-31.00,-61.50],[-32.67,-60.75]] }
 ];
+
+// ---- Correcciones a los controlantes de SIACAM ----
+// La cartera oficial tarda en reflejar compraventas. data/auto/siacam.js se regenera solo, así que la corrección va acá.
+// Se aplica sólo mientras SIACAM siga listando a `si` (el accionista que ya salió); cuando la cartera se actualiza, deja de actuar.
+// ctrl: [nombre, %, origen, clave de EMP] · s: fuente del dato.
+const SIACAM_AJ = {
+  "mi-azules": { si:"Stellantis", s:"muxRT", ctrl:[["McEwen Inc.",46.3,"Canadá","mcewen"],["Rio Tinto (vía Nuton)",35.4,"Reino Unido - Australia","riotinto"],["Otros",18.3,"",null]] }
+};

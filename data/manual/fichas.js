@@ -347,9 +347,9 @@ const TEC = {
     met:"Pórfido de cobre a cielo abierto con lixiviación en pilas y SX-EW: produce cátodos en la mina, sin fundición ni concentrado.",
     proc:["Mina a cielo abierto","Chancado","Pilas de lixiviación con ácido","Extracción por solventes (SX)","Electro-obtención (EW): cátodos"],
     prod:"Cátodos de cobre 99,99% (grado A de la LME)",
-    nums:[["Producción años 1–5","≈ 204.800 t/año de cobre","azulFS"],["Promedio vida útil","≈ 148.200 t/año","azulFS"],["Ley media","0,45% Cu total","azulFS"],["Inversión inicial","US$ 3.168 M","azulFS"],["VAN / TIR (después de impuestos)","US$ 2.940 M al 8% · 19,8%","azulFS"],["Vida útil","21 años","azulFS"],["Costos (factibilidad 2025)","C1 US$ 1,71/lb · AISC US$ 2,11/lb; el VAN se hace cero con cobre a US$ 3,10/lb","azulCost"]],
+    nums:[["Producción años 1–5","≈ 204.800 t/año de cobre","azulFS"],["Promedio vida útil","≈ 148.200 t/año","azulFS"],["Ley media","0,45% Cu total","azulFS"],["Inversión inicial","US$ 3.168 M","azulFS"],["VAN / TIR (después de impuestos)","US$ 2.940 M al 8% · 19,8%","azulFS"],["Vida útil","21 años","azulFS"],["Accionistas de McEwen Copper","McEwen Inc. 46,3% · Rio Tinto 35,4% (compró el 18,2% de Stellantis por US$ 228 M en dic-2026) · otros ≈ 18,3%","muxRT"],["Valor implícito de McEwen Copper","≈ US$ 1.250 M (US$ 38 por acción, 27% más que en la ronda de oct-2024)","muxRT"],["Costos (factibilidad 2025)","C1 US$ 1,71/lb · AISC US$ 2,11/lb; el VAN se hace cero con cobre a US$ 3,10/lb","azulCost"]],
     hitos:[["2029","Arranque de la planta SX-EW"],["2030","Primer cobre"]],
-    src:["azulFS","azulCost"]
+    src:["azulFS","azulCost","muxRT","rtDic26"]
   },
   "mi-pachon": {
     met:"Pórfido de cobre-molibdeno a cielo abierto (Glencore).",

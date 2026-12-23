@@ -438,7 +438,7 @@ Incluye los 66 proyectos de la cartera oficial (SIACAM) en producción, construc
 
 ### Los Azules — Cobre, San Juan
 
-- **Controlantes (SIACAM):** McEwen Inc. 46,3% (Canadá) · Stellantis 18,2% (Países Bajos) · Otros 35,5%
+- **Controlantes (comunicado de McEwen, 21-dic-2026; SIACAM todavía lista a Stellantis):** McEwen Inc. 46,3% (Canadá) · Rio Tinto 35,4% (vía Nuton) · Otros 18,3%
 - **Método:** Pórfido de cobre a cielo abierto con lixiviación en pilas y SX-EW: produce cátodos en la mina, sin fundición ni concentrado.
 - **Producto:** Cátodos de cobre 99,99% (grado A de la LME)
 - **RIGI:** aprobado · Res. ME 1553/2025 (B.O. 2025-10-14) · total US$ 2.672 M · computable US$ 2.354 M [bo1553_25]

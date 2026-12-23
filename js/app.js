@@ -54,7 +54,7 @@ function numsOficiales(a){
     if(r.op) n.push(["Inicio de operación previsto", fechaC(r.op), k]); }
   if(a.siac){ const o=a.siac;
     n.push(["Etapa en la cartera oficial", o.est, "siacam"], ["Mineral principal", o.min, "siacam"]);
-    if(o.ctrl.length) n.push(["Controlantes", o.ctrl.map(([nom,pct,orig])=>`${nom}${pct!=null?` ${String(pct).replace(".",",")}%`:""}${orig?` (${orig})`:""}`).join(" · "), "siacam"]); }
+    if(o.ctrl.length) n.push(["Controlantes", o.ctrl.map(([nom,pct,orig])=>`${nom}${pct!=null?` ${String(pct).replace(".",",")}%`:""}${orig?` (${orig})`:""}`).join(" · "), o.ctrlS||"siacam"]); }
   return n;
 }
 function hitosRigi(r){
@@ -74,6 +74,7 @@ function hitosRigi(r){
   const ETA = m => m==="Litio"?"li":m==="Cobre"?"cu":(m==="Oro"||m==="Plata")?"au":"ot";
   const manual = Object.fromEntries(PTS.filter(p=>p.s==="mi").map(p=>[p.id,p]));
   const resto = PTS.filter(p=>p.s!=="mi");
+  SIACAM.forEach(o=>{ const j=SIACAM_AJ[o.id]; if(j && o.ctrl.some(([nom])=>nom.includes(j.si))){ o.ctrl=j.ctrl; o.ctrlS=j.s; } });
   const nuevos = SIACAM.map(o=>{
     const m = manual[o.id] || {};
     const emp = o.ctrl.map(([nom,pct,orig,key])=>{
@@ -88,7 +89,7 @@ function hitosRigi(r){
       st:EST[o.est]||"exp", estOf:o.est, emp:emp.length?emp:(m.emp||[]),
       prod:m.prod||`${o.min} (mineral principal)`,
       d:m.d||`Proyecto de ${o.min.toLowerCase()} en etapa de ${o.est.toLowerCase()}, según la cartera oficial.`,
-      src:["siacam",...((m.src||[]).filter(x=>x!=="miCart"))],
+      src:["siacam",...(o.ctrlS?[o.ctrlS]:[]),...((m.src||[]).filter(x=>x!=="miCart"))],
       prec:"Coordenadas oficiales de la Secretaría de Minería", of:true, siac:o };
   });
   PTS.length = 0; PTS.push(...resto, ...nuevos);

@@ -100,14 +100,15 @@ const CIR_EMP = {
       { id:"mi-rincon-2", n:"Rincón", part:100, prod:{lce:60000}, rigi:"aprobado", ini:2028, t:"US$ 2.500 M; planta de 50 kt desde 2028 y 3 años de rampa", s:"rtRinc" },
       { id:"mi-fenix", n:"Fénix (con la ampliación 1B)", part:100, prod:{lce:38000}, rigi:"aprobado", ini:2026, t:"De 28.500 a 38.000 t/año (Res. ME 431/2026)", s:"bo431_26" },
       { id:"mi-olaroz", n:"Olaroz", part:66.5, prod:{lce:42500}, rigi:"no", ini:2015, t:"Rio Tinto 66,5%, Toyota Tsusho 25%, JEMSE 8,5%", s:"rtQ2" },
-      { id:"mi-sdv", n:"Sal de Vida", part:100, prod:{lce:15000}, rigi:"presentado", ini:2026, t:"Primera producción en el 2T 2026", s:"rtH126" }
+      { id:"mi-sdv", n:"Sal de Vida", part:100, prod:{lce:15000}, rigi:"presentado", ini:2026, t:"Primera producción en el 2T 2026", s:"rtH126" },
+      { id:"mi-azules", n:"Los Azules (vía McEwen Copper, 35,4%)", part:35.4, prod:{cu:148200}, rigi:"aprobado", ini:2030, t:"Segundo accionista desde dic-2026, cuando compró el 18,2% de Stellantis por US$ 228 M; ≈ 52 kt/año de cobre atribuibles", s:"muxRT" }
     ],
     mundo:[["Pilbara",[-22.6,117.8],"Mineral de hierro","Principal fuente de caja del grupo"],["Simandou",[8.6,-8.9],"Mineral de hierro","Guinea, arrancó en 2025"],["Oyu Tolgoi",[43.0,106.85],"Cobre","Mongolia, subterránea"],["Escondida (30%)",[-24.27,-69.07],"Cobre","Chile, operada por BHP"],["Kennecott",[40.52,-112.15],"Cobre","EE.UU."],["Saguenay",[48.42,-71.07],"Aluminio","Canadá"],["Nemaska / Bécancour",[51.68,-76.0],"Litio","Canadá; obra desacelerada en 2026"],["Jadar",[44.5,19.2],"Litio","Serbia, frenado"]],
     claves:[
       "La Argentina ya es casi todo el litio de Rio Tinto: con Mt Cattlin (Australia) parado, las 46 kt atribuibles de 2025 salieron de Fénix y Olaroz.",
       "Con Rincón, Fénix, Olaroz y Sal de Vida a régimen suma ≈ 141 kt LCE atribuibles: alrededor del 70% de su meta de 200 kt de capacidad hacia 2028.",
       "Aun así, el litio argentino pesa poco en el total: entre 3% y 5% de los ingresos del grupo, según el precio. El hierro sigue mandando.",
-      "Además tiene una participación en McEwen Copper (Los Azules) a través de Nuton, su unidad de lixiviación de cobre."
+      "En cobre tiene el 35,4% de McEwen Copper (Los Azules): entró en 2022 con Nuton, su unidad de lixiviación, y en dic-2026 duplicó su parte al comprarle el 18,2% a Stellantis por US$ 228 M. Le corresponden ≈ 52 kt/año del promedio de vida útil del proyecto."
     ] },
 
   glencore: { n:"Glencore", sec:"mi", emp:"glencore", hq:{c:"Baar, Suiza", ll:[47.2,8.53]},
@@ -163,7 +164,8 @@ const CIR_EMP = {
       "Los Azules convierte a una productora de oro chica en una empresa de cobre: su parte del proyecto generaría ≈ 2 veces los ingresos de todo el grupo hoy.",
       "Con San José, la Argentina pasaría a ser ≈ 80% del negocio económico de McEwen.",
       "El VAN atribuible de Los Azules (46,3% de US$ 2.940 M ≈ US$ 1.360 M) supera la capitalización bursátil de McEwen (≈ US$ 1.100–1.300 M en 2026): el mercado descuenta riesgo de ejecución y de financiamiento.",
-      "Su parte de la inversión inicial (≈ US$ 1.470 M de US$ 3.168 M) es mayor que su valor de mercado: por eso el plan de salida a bolsa de McEwen Copper y el ingreso de socios (Stellantis, Nuton/Rio Tinto) diluyen su participación."
+      "Su parte de la inversión inicial (≈ US$ 1.470 M de US$ 3.168 M) es mayor que su valor de mercado: por eso el plan de salida a bolsa de McEwen Copper y el ingreso de socios diluyen su participación.",
+      "Rio Tinto es el segundo accionista de McEwen Copper, con 35,4%, tras comprar la parte de Stellantis (dic-2026). El precio implica ≈ US$ 1.250 M por toda McEwen Copper y US$ 579 M por el 46,3% de McEwen, que no vendió ni recibió fondos. También caducó el derecho de Stellantis a comprar cátodos: esa producción queda libre para otros compradores o financistas."
     ] },
 
   barrick: { n:"Barrick", sec:"mi", emp:"barrick", hq:{c:"Toronto", ll:[43.66,-79.40]},
@@ -435,7 +437,7 @@ Object.assign(CIR_SRC, {
 
 const CIR_VAL = {
   "mi-azules": { n:"Los Azules", sec:"mi", u:"US$/lb Cu", pk:"cu", pEst:4.35, conv:2204.62, q:"t de cobre en cátodos",
-    emp:[["mcewen",46.3]], perfil:[[2030,5,204800],[2035,16,130500]], capex:[[2027,950],[2028,1268],[2029,950]],
+    emp:[["mcewen",46.3],["riotinto",35.4]], perfil:[[2030,5,204800],[2035,16,130500]], capex:[[2027,950],[2028,1268],[2029,950]],
     costo:{v:2.11, t:"AISC: costo C1 de US$ 1,71/lb más capital de sostenimiento, regalías y otros impuestos", s:"azulCost"}, real:1, regal:0,
     est:{van:2940, tasa:8, tir:19.8, pay:3.9, precio:4.35, t:"Factibilidad oct-2025; equilibrio del VAN a US$ 3,10/lb", s:"azulCost"},
     sup:["Inversión inicial de US$ 3.168 M repartida 30/40/30 entre 2027 y 2029; cátodo vendido a precio LME (realización 100%).","Años 6 a 21: ≈ 130,5 kt/año, lo que respeta el promedio de 148,2 kt de la vida útil."] },

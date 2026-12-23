@@ -21,7 +21,7 @@ Análisis al 5-nov-2026. Los números de este documento son los que calcula la v
 | Shandong Gold | oro | ≈ 14% | ≈ 13% (baja confianza) | igual | Veladero (50%) |
 | BHP | cobre | 0% | **9%** | igual | Vicuña (50%) |
 | Barrick | ingresos | ≈ 4,7% | 3,7% | 5,5% | Veladero (50%) |
-| Rio Tinto | ingresos | ≈ 0,7% | **3,6%** | 4,7% | Rincón, Fénix, Olaroz (66,5%), Sal de Vida |
+| Rio Tinto | ingresos | ≈ 0,7% | **4,4%** | 5,8% | Rincón, Fénix, Olaroz (66,5%), Sal de Vida, Los Azules (35,4% vía McEwen Copper) |
 | POSCO Holdings | ingresos | 0% | 1,4% | 1,8% | Sal de Oro I y II |
 | Zijin Mining | ingresos | 0% | 1,2% | 1,6% | Tres Quebradas (3Q) |
 | Lithium Argentina, Galan, AbraSilver, Minas Argentinas, PSJ | — | 100% | 100% | 100% | empresas de un solo país o un solo activo |
@@ -36,7 +36,7 @@ Análisis al 5-nov-2026. Los números de este documento son los que calcula la v
    - su parte del proyecto generaría ≈ US$ 680 M por año, ≈ 2 veces los ingresos económicos del grupo hoy (≈ US$ 341 M incluido el 49% de San José);
    - con San José, la Argentina sería ≈ 80% del negocio;
    - el VAN atribuible (46,3% de US$ 2.940 M ≈ US$ 1.360 M) supera la capitalización bursátil de McEwen (≈ US$ 1.100–1.300 M en 2026);
-   - su parte de la inversión inicial (≈ US$ 1.470 M de US$ 3.168 M) también es mayor que su valor de mercado. Por eso el plan de salida a bolsa de McEwen Copper y el ingreso de socios (Stellantis, Nuton/Rio Tinto) diluyen su participación. Para el accionista de McEwen Mining, Los Azules es a la vez la mayor fuente de valor y el mayor riesgo de financiamiento.
+   - su parte de la inversión inicial (≈ US$ 1.470 M de US$ 3.168 M) también es mayor que su valor de mercado. Por eso el plan de salida a bolsa de McEwen Copper y el ingreso de socios (Rio Tinto tiene 35,4% desde dic-2026, tras comprar la parte de Stellantis) diluyen su participación. Para el accionista de McEwen Mining, Los Azules es a la vez la mayor fuente de valor y el mayor riesgo de financiamiento.
 6. **Oro y plata: extender, no crecer.** El RIGI de Veladero cubre nuevas pilas de lixiviación (+1,63 Moz) y alarga la vida de la mina; Veladero fue ≈ 7% de las onzas de Barrick en 2025.
 
 ## 2. Energía: el RIGI cambia el destino, no el país
