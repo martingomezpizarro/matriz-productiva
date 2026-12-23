@@ -14,6 +14,8 @@ const SRC = {
   bcrCr:  { t: "Bolsa de Comercio de Rosario – Capacidad de industrialización de oleaginosas", u: "https://www.bcr.com.ar/es/print/pdf/node/88945" },
   senasa: { t: "SENASA – Registro de establecimientos habilitados", u: "https://www.argentina.gob.ar/node/104675" },
   ign:    { t: "IGN – Capas SIG", u: "http://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG" },
+  ypf3T:  { t:"YPF – Resultados del 3T 2026 (SEC 6-K)", u:"https://www.sec.gov/Archives/edgar/data/0000904851/000155485526002241/MainDocument.htm" },
+  vist3T: { t:"Vista Energy – Resultados del 3T 2026 (28-oct-2026)", u:"https://www.vistaenergy.com/docs/vista-earningsrelease-q32026-5i7cse.pdf" },
   vmosAmb:{ t: "Ámbito – VMOS superó el 70% de avance (jul-2026)", u: "https://www.ambito.com/energia/vaca-muerta-oil-sur-supero-el-70-avance-ypf-apunta-exportar-principios-2027-n6304443" },
   lngNqn: { t: "Noticias NQN – El primer buque de GNL llegará a Río Negro en 2027 (5-ago-2026)", u: "https://www.noticiasnqn.com.ar/amp/noticias/2026/08/05/346705-el-primer-buque-del-proyecto-de-gnl-inicio-su-preparacion-final-y-llegara-a-rio-negro-en-2027" },
   cap4:   { t: "Secretaría de Energía – Producción por pozo (Capítulo IV), agosto 2026 (descarga del 14-oct-2026)", u: "http://datos.energia.gob.ar/dataset/produccion-de-petroleo-y-gas-por-pozo" },

@@ -4,7 +4,7 @@
 // empresa y CIR_VAL para el flujo de fondos de los proyectos con estudio.
 // Todas las cifras se muestran en la parte de la empresa: proyecto × su %.
 // ============================================================
-const FE = { k:null, sel:[], col:{}, tab:null, y:2035, y4:2035, exp:false, r:8, stack:"proy", alc:"tot", mg:15 };
+const FE = { k:null, sel:[], col:{}, tab:null, y:2035, y4:2035, exp:false, r:8, stack:"proy", alc:"tot", mg:15, ord:null };
 const FE_T = [5,8,10,12], FE_POST = 2040, FE_FIN = 2050, FE_MAX = 6;
 const FE_Y = ["hoy", ...d3.range(2027,2036), "post"];
 const feYL = y => y==="hoy" ? "Hoy" : y==="post" ? ">2035" : String(y);
@@ -135,17 +135,28 @@ function feOrden(k){
   const o={op:0,con:1,pro:2,exp:3}, val=id=>{ const p=fePart(k,id).v; return Math.max(...["hoy",2035,"post"].map(y=>(feVal(feQ(id,y))||0)*(p||0))); };
   return feIds(k).sort((a,b)=>o[byId[a].st]-o[byId[b].st]||val(b)-val(a)||byId[a].n.localeCompare(byId[b].n,"es"));
 }
+// Orden elegido al tocar un título. Lo que no tiene dato va siempre al final; lo que se mide por capacidad, después de los ingresos.
+const FE_COL=[["n","Proyecto"],["tipo","Tipo"],["spec","Especificación"],["est","Estado"],["hoy","Genera hoy"],[2030,"2030"],[2035,"2035"],["post",">2035"]];
+function feOrdenar(k,ids){
+  const o=FE.ord; if(!o) return ids;
+  const EST={op:0,con:1,pro:2,exp:3}, txt={n:a=>a.n,tipo:a=>feTipo(a).join(" "),spec:feSpec}[o.k];
+  if(txt) return [...ids].sort((x,y)=>o.d*txt(byId[x]).localeCompare(txt(byId[y]),"es"));
+  if(o.k==="est") return [...ids].sort((x,y)=>o.d*(EST[byId[x].st]-EST[byId[y].st]));
+  const v=id=>{ const q=feQ(id,o.k), p=fePart(k,id).v; return !q||p==null?[2,0]:q.v!=null?[1,q.v*p]:[0,(feVal(q)||0)*p]; };
+  return [...ids].sort((x,y)=>{ const a=v(x), b=v(y); return a[0]-b[0]||o.d*(a[1]-b[1]); });
+}
+const feTh=(c,at="")=>{ const [key,n]=FE_COL.find(x=>x[0]===c), o=FE.ord&&FE.ord.k===c?FE.ord.d:0; return `<th ${at} aria-sort="${o?o>0?"ascending":"descending":"none"}"><button type="button" class="ths" data-fo="${key}">${esc(n)}<i aria-hidden="true">${o?o>0?"▲":"▼":"↕"}</i></button></th>`; };
 function fe3(){
-  const k=FE.k, ids=feOrden(k), exp=ids.filter(id=>byId[id].st==="exp"), vis=FE.exp||exp.length===ids.length?ids:ids.filter(id=>byId[id].st!=="exp");
+  const k=FE.k, ids=feOrdenar(k,feOrden(k)), exp=ids.filter(id=>byId[id].st==="exp"), vis=FE.exp||exp.length===ids.length?ids:ids.filter(id=>byId[id].st!=="exp");
   const fila=id=>{ const a=byId[id], on=FE.sel.includes(id), [s,t]=feTipo(a), p=fePart(k,id);
     return `<tr data-fe="${id}" class="${on?"on":""}" ${on?`style="--k:${feColor(id)}"`:""}><th scope="row"><button type="button" aria-pressed="${on}"><i class="ck" aria-hidden="true"></i><span>${esc(a.n)}<small>${p.v!=null?"su parte: "+(p.sup?"≈ ":"")+feParte(p.v):"su parte: s/d"}</small></span></button></th>
       <td>${s}<small>${t}</small></td><td class="sp">${esc(feSpec(a))}</td><td class="es">${feEstado(a,id)}</td>${["hoy",2030,2035,"post"].map(y=>feCelda(k,id,y)).join("")}</tr>`; };
   const sum=y=>vis.reduce((s,id)=>{ const p=fePart(k,id).v; return s+(p==null?0:(feVal(feQ(id,y))||0)*p/100); },0), hay=["hoy",2030,2035,"post"].some(y=>sum(y)>0);
   document.getElementById("fe3").innerHTML = `
-    <div class="evhead"><p class="note" style="margin:0">Tocá uno o más proyectos para ver su ficha y sumarlos.</p><div class="evctl">${fePrecios()}</div></div>
+    <div class="evhead"><p class="note" style="margin:0">Tocá uno o más proyectos para ver su ficha y sumarlos. Tocá un título para ordenar.</p><div class="evctl">${fePrecios()}</div></div>
     <div class="ptw" tabindex="0" role="region" aria-label="Tabla de proyectos"><table class="ptab">
-      <thead><tr><th rowspan="2">Proyecto</th><th rowspan="2">Tipo</th><th rowspan="2">Especificación</th><th rowspan="2">Estado</th><th rowspan="2" class="n">Genera hoy</th><th colspan="3" class="gr">Generado proyectado</th></tr>
-        <tr><th class="n">2030</th><th class="n">2035</th><th class="n">&gt;2035</th></tr></thead>
+      <thead><tr>${["n","tipo","spec","est"].map(c=>feTh(c,'rowspan="2"')).join("")}${feTh("hoy",'rowspan="2" class="n"')}<th colspan="3" class="gr">Generado proyectado</th></tr>
+        <tr>${[2030,2035,"post"].map(c=>feTh(c,'class="n"')).join("")}</tr></thead>
       <tbody>${vis.map(fila).join("")}</tbody>
       ${hay?`<tfoot><tr><th scope="row">Suma en dólares</th><td colspan="3">US$ M por año, parte de la empresa</td>${["hoy",2030,2035,"post"].map(y=>`<td class="n"><span>${feM(sum(y))}</span></td>`).join("")}</tr></tfoot>`:""}
     </table></div>
@@ -288,7 +299,7 @@ function feValorHTML(X,vals){
 
 // ---------- armado y eventos ----------
 function feMontar(k){
-  if(FE.k!==k){ Object.assign(FE,{k,sel:[],col:{},tab:null,y:2035,y4:2035,exp:false});
+  if(FE.k!==k){ Object.assign(FE,{k,sel:[],col:{},tab:null,y:2035,y4:2035,exp:false,ord:null});
     const c=CIR_EMP[cirKeyOf(k)]; FE.alc=c&&!c.local?"ar":"tot"; }   // en las globales el resto taparía a los proyectos argentinos
   fe3(); fe4();
   const root=document.getElementById("coProf");
@@ -298,7 +309,10 @@ function feMontar(k){
     // tras redibujar, el foco vuelve al control equivalente para no perder el teclado
     const foco=s=>{ const x=root.querySelector(s); if(x) x.focus({preventScroll:true}); };
     if(q(".ib")) return;
-    if(b=q("tr[data-fe]")){ const id=b.dataset.fe, vacio=!FE.sel.length; if(!feTocar(id)){ tipOn(ev,`Hasta ${FE_MAX} proyectos a la vez`); setTimeout(tipOff,1800); return; }
+    if(b=q("[data-fo]")){ const c=isNaN(b.dataset.fo)?b.dataset.fo:+b.dataset.fo, num=typeof c==="number"||c==="hoy"||c==="post";
+      FE.ord={k:c,d:FE.ord&&FE.ord.k===c?-FE.ord.d:num?-1:1};
+      const w=root.querySelector(".ptw"), sx=w.scrollLeft; fe3(); root.querySelector(".ptw").scrollLeft=sx; foco(`[data-fo="${c}"]`); }
+    else if(b=q("tr[data-fe]")){ const id=b.dataset.fe, vacio=!FE.sel.length; if(!feTocar(id)){ tipOn(ev,`Hasta ${FE_MAX} proyectos a la vez`); setTimeout(tipOff,1800); return; }
       const w=root.querySelector(".ptw"), sx=w.scrollLeft; fe3(); root.querySelector(".ptw").scrollLeft=sx; foco(`tr[data-fe="${id}"] button`);
       if(vacio) document.getElementById("feFicha").scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"}); }
     else if(b=q("[data-fexp]")){ FE.exp=!FE.exp; fe3(); foco("[data-fexp]"); }

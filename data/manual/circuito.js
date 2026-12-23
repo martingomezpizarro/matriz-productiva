@@ -256,13 +256,13 @@ const CIR_EMP = {
     ar:[
       { id:"og-bdt", n:"Bajo del Toro (65%)", part:65, prod:{bbld:80000}, rigi:"presentado", ini:2027, rampa:7, t:"Meseta de ≈ 80 mil bbl/d entre 2033 y 2040", s:"ypfBdT" },
       { id:"og-lng", n:"Southern Energy – FLNG (25%)", part:25, prod:{gnl:5.95}, rigi:"aprobado", ini:2027, t:"Hilli (2,45 Mtpa) + MK II (3,5 Mtpa)", s:"sesaSoc" },
-      { id:"og-lllo", n:"LLL Oil (100%)", part:100, prod:{bbld:194000}, rigi:"presentado", ini:2027, rampa:6, t:"Lo que suma sobre los ≈ 46 mil bbl/d que ya produce, hasta la meseta de ≈ 240 mil bbl/d desde 2032", s:"ypfLLL", est:true },
+      { id:"og-lllo", n:"LLL Oil (100%)", part:100, prod:{bbld:167000}, rigi:"presentado", ini:2027, rampa:6, t:"Lo que suma sobre los ≈ 73 mil bbl/d que ya produce, hasta la meseta de ≈ 240 mil bbl/d desde 2032", s:"ypfLLL", est:true },
       { id:"og-naramb", n:"Narambuena (50%)", part:50, prod:{bbld:80000}, rigi:"presentado", ini:2027, rampa:9, t:"Meseta de ≈ 80 mil bbl/d entre 2035 y 2045, con Chevron", s:"ypfNaramb" },
       { id:"og-arglng", n:"Argentina LNG (36%)", part:36, prod:{gnl:12}, rigi:"aprobado", ini:2030, t:"Con Eni (32%) y XRG (32%); decisión final de inversión del 27-nov-2026. Sólo se cuenta el GNL", s:"genArg" },
       { id:"ln-vmos", n:"VMOS – oleoducto de exportación (29,82%)", part:29.82, rigi:"aprobado", ini:2027, t:"YPF es el accionista líder; el valor está en evacuar crudo, no en la tarifa", s:"bo302_25" }
     ],
     mundo:[], claves:[
-      "Para YPF el RIGI no cambia el país sino el destino: LLL Oil, Argentina LNG, Bajo del Toro, Narambuena y su parte de Southern Energy sumarían ≈ 50% a sus ingresos de 2025 con todo a régimen (≈ 63% con precios 2026).",
+      "Para YPF el RIGI no cambia el país sino el destino: LLL Oil, Argentina LNG, Bajo del Toro, Narambuena y su parte de Southern Energy sumarían ≈ 47% a sus ingresos de 2025 con todo a régimen (≈ 59% con precios 2026).",
       "Argentina LNG (US$ 51.000 M, ≈ US$ 10.000 M de exportaciones por año; YPF tiene 36%) es el proyecto más grande pedido al régimen; con él YPF pasaría a ser exportadora de gas a escala."
     ] },
 
@@ -481,10 +481,10 @@ const CIR_VAL = {
     costo:{v:10.4, t:"Supuesto: costo de extracción de US$ 4,4/bbl (el de Vista en 2025) + US$ 6/bbl de tratamiento y transporte a puerto", s:"visLC"}, real:0.93, regal:12,
     est:null, sinEst:true, sup:["Perfil propio: meseta de 80 mil bbl/d entre 2033 y 2040 (dato de YPF), rampa desde 2027 y declinación posterior.","Inversión de US$ 8.729 M (solicitud RIGI) repartida entre 2027 y 2040.","Crudo Medanito ≈ 93% del Brent (supuesto); regalías provinciales de 12%."], s2:"ypfBdT" },
   "og-lllo": { n:"LLL Oil", sec:"og", u:"US$/bbl Brent", pk:"brent", pEst:65, conv:365, q:"barriles por día de petróleo",
-    emp:[["ypf",100]], perfil:[[2027,1,78000],[2028,1,111000],[2029,1,143000],[2030,1,175000],[2031,1,208000],[2032,10,240000],[2042,5,110000],[2047,5,55000],[2052,8,28000]],
+    emp:[["ypf",100]], perfil:[[2027,1,100500],[2028,1,128400],[2029,1,156300],[2030,1,184200],[2031,1,212100],[2032,10,240000],[2042,5,110000],[2047,5,55000],[2052,8,28000]],
     capex:[[2027,2100],[2028,2100],[2029,2100],[2030,2100],[2031,2100],[2032,1450],[2033,1450],[2034,1450],[2035,1450],[2036,1450],[2037,1450],[2038,1450],[2039,1450],[2040,1450],[2041,1450]],
     costo:{v:10, t:"Supuesto: US$ 4,0/bbl de extracción (el núcleo de shale oil de YPF en el 1T 2026) + US$ 6/bbl de tratamiento y transporte a puerto", s:"genLift"}, real:0.93, regal:12,
-    est:null, sinEst:true, sup:["Se evalúa el proyecto entero, con La Angostura Sur I, que ya produce ≈ 46.000 bbl/d y ayuda a pagar la inversión.","Meseta de 240 mil bbl/d desde 2032 (dato de YPF), sostenida hasta 2041; la subida y la caída posterior son supuesto propio.","Inversión de US$ 25.000 M en 15 años (dato de YPF), más cargada en los primeros cinco (supuesto).","No suma los ingresos del gas asociado. Crudo Medanito ≈ 93% del Brent (supuesto); regalías provinciales de 12%."], s2:"ypfLLL" },
+    est:null, sinEst:true, sup:["Se evalúa el proyecto entero, con La Angostura Sur I y II, que ya producen ≈ 72.600 bbl/d (oct-2026) y ayudan a pagar la inversión.","Meseta de 240 mil bbl/d desde 2032 (dato de YPF), sostenida hasta 2041; la subida y la caída posterior son supuesto propio.","Inversión de US$ 25.000 M en 15 años (dato de YPF), más cargada en los primeros cinco (supuesto).","No suma los ingresos del gas asociado. Crudo Medanito ≈ 93% del Brent (supuesto); regalías provinciales de 12%."], s2:"ypfLLL" },
   "og-naramb": { n:"Narambuena", sec:"og", u:"US$/bbl Brent", pk:"brent", pEst:65, conv:365, q:"barriles por día de petróleo",
     emp:[["ypf",50],["chevron",50]], perfil:[[2027,1,8900],[2028,1,17800],[2029,1,26700],[2030,1,35600],[2031,1,44400],[2032,1,53300],[2033,1,62200],[2034,1,71100],[2035,11,80000],[2046,1,45000],[2047,1,32000],[2048,1,25000],[2049,1,18000],[2050,5,10000],[2055,5,5000]],
     capex:[[2027,250],[2028,400],[2029,900],[2030,900],[2031,900],[2032,900],[2033,900],[2034,900],[2035,900],[2036,440],[2037,440],[2038,440],[2039,440],[2040,440],[2041,440],[2042,440],[2043,440],[2044,440],[2045,440],[2046,169],[2047,169]],

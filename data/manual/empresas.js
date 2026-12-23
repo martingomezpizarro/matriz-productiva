@@ -2,12 +2,12 @@
 // Archivo de datos de Matriz Productiva. Ver README → «Datos».
 const EMP = {
   ypf:       { n: "YPF", tipo: "Cotiza · control estatal", t: [["BYMA","YPFD"],["NYSE","YPF"]], ceo: "Horacio Marín", pqo:{t:"367.713 bbl/d de petróleo y 30,29 MMm³/d de gas en áreas que opera (ago-2026).", s:"cap4"}, w: "https://www.ypf.com",
-    pq: { act:{t:"Shale oil: 213.000 bbl/d en el 2T 2026 (+47% interanual). Refinerías al 104% de utilización (351.000 bbl/d).", s:"ypf2T"}, meta:{t:"250.000 bbl/d de shale oil a fines de 2026.", s:"ypf2T"}, bar:[213,250,"mil bbl/d shale"] },
+    pq: { act:{t:"Shale oil: 224.100 bbl/d en el 3T 2026 (+32% interanual), en su parte. Refinerías al 102% de utilización (344.000 bbl/d).", s:"ypf3T"}, meta:{t:"250.000 bbl/d de shale oil en diciembre de 2026.", s:"ypf3T"}, bar:[224.1,250,"mil bbl/d shale"] },
     proy: [{ t: "Plan de inversión 2025-2030 por más de US$30.000 M (≈ US$5.000–6.800 M por año).", s: "ypfPlan" }, { t: "Objetivo de duplicar la producción de petróleo hacia 2030 (de ≈ 410 a ≈ 820 mil bbl/d) con más del 90% no convencional.", s: "ypfPlan" }, { t: "Meta país asociada: US$30.000 M anuales de exportaciones energéticas hacia 2030.", s: "ypfPlan" }] },
   chevron:   { n: "Chevron", tipo: "Cotiza", t: [["NYSE","CVX"]], pqo:{t:"24.381 bbl/d de petróleo operado en El Trapial Este (ago-2026).", s:"cap4"}, w: "https://www.chevron.com" },
   geopark:   { n: "GeoPark", tipo: "Cotiza", t: [["NYSE","GPRK"]], w: "https://www.geo-park.com" },
   vista:     { n: "Vista Energy", tipo: "Cotiza", t: [["NYSE","VIST"],["BYMA","VIST"]], ceo: "Miguel Galuccio", pqo:{t:"81.531 bbl/d de petróleo operado en Argentina (ago-2026). La cifra de la compañía incluye participaciones no operadas.", s:"cap4"}, w: "https://vistaenergy.com",
-    pq: { act:{t:"156.100 boe/d en el 2T 2026 (+32% interanual), de los cuales 135.400 bbl/d son petróleo.", s:"vist2T"}, meta:{t:"Guía 2026: 158.000 boe/d promedio; 170.000 boe/d previstos para el 4T 2026.", s:"vist2T"}, bar:[156.1,170,"mil boe/d"] } },
+    pq: { act:{t:"169.023 boe/d en el 3T 2026 (+33% interanual), de los cuales 147.126 bbl/d son petróleo.", s:"vist3T"}, meta:{t:"Guía 2026: 158.000 boe/d promedio; 170.000 boe/d previstos para el 4T 2026.", s:"vist2T"}, bar:[169,170,"mil boe/d"] } },
   tecpetrol: { n: "Tecpetrol (Grupo Techint)", tipo: "Privada", t: [], ceo: "Ricardo Markous", pqo:{t:"22,82 MMm³/d de gas y 22.574 bbl/d de petróleo operados (ago-2026).", s:"cap4"}, w: "https://www.tecpetrol.com" },
   total:     { n: "TotalEnergies", tipo: "Cotiza", t: [["EPA","TTE"],["NYSE","TTE"]], pqo:{t:"35,32 MMm³/d de gas operados (ago-2026): el mayor operador de gas del país.", s:"cap4"}, w: "https://totalenergies.com" },
   pae:       { n: "Pan American Energy", tipo: "Privada", t: [], ceo: "Marcos Bulgheroni", pqo:{t:"104.314 bbl/d de petróleo y 17,10 MMm³/d de gas operados (ago-2026).", s:"cap4"}, w: "https://www.pan-energy.com" },

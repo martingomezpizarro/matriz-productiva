@@ -32,6 +32,25 @@ if (typeof PROD !== "undefined" && PROD) {
     pt.pq = { ...(pt.pq||{}), of:{ t:`${fmtN(a.pet)} bbl/d de petróleo y ${fmtG(a.gas)} MMm³/d de gas (${mes}).${extra}`, s:"cap4" } }; });
   PROD.operadores.forEach(o=>{ if(o.k&&EMP[o.k]) EMP[o.k].pqo = { t:`${fmtN(o.pet)} bbl/d de petróleo y ${fmtG(o.gas)} MMm³/d de gas operados (${mes}).`, s:"cap4" }; });
 }
+// ---- Producción por área: el mes más nuevo entre PROD (automático) y PAREA (data/manual/produccion-areas.js) ----
+(function(){
+  const P = typeof PROD !== "undefined" && PROD ? PROD : null, gen = (id,q,per,s)=>{ const g=GEN[id]; if(g&&!g.u) g.h={ q:{...((g.h&&g.h.q)||{}),...q}, per, s }; };
+  if(P){ const per=ymTxt(P.mes), LLL=["la angostura sur i","la angostura sur ii"], l=P.areasPet.filter(a=>LLL.includes(a.n.toLowerCase()));
+    [...P.areasPet,...P.areasGas].forEach(a=>{ if(a.id&&a.id!=="og-fenix") gen(a.id,{bbld:a.pet,gas:a.gas},per,"cap4"); });
+    if(l.length) gen("og-lllo",{bbld:l.reduce((s,a)=>s+a.pet,0),gas:l.reduce((s,a)=>s+a.gas,0)},per+", La Angostura Sur","cap4"); }
+  if(typeof PAREA === "undefined") return;
+  Object.entries(PAREA.areas).forEach(([id,x])=>{ if(P&&P.mes>=x.mes&&P.areasPet.some(a=>a.id===id)) return;
+    const pm=ymTxt(x.pmes||x.mes), gm=ymTxt(x.gmes||x.mes), pt=PTS.find(p=>p.id===id), r=PAREA.rank.findIndex(y=>y[2]===id), per=x.gas!=null&&pm!==gm?`petróleo de ${pm} y gas de ${gm}`:pm;
+    gen(id,{bbld:x.pet,...(x.gas!=null?{gas:x.gas}:{})},per+(x.n?` · ${x.n}`:""),x.s);
+    if(pt) pt.pq={...(pt.pq||{}),of:{t:`${fmtN(x.pet)} bbl/d de petróleo${x.gas!=null?` y ${fmtG(x.gas)} MMm³/d de gas`:""} (${per})${x.n?`: ${x.n}`:""}.${r===0?" Primera área petrolera del país.":""}`,s:x.s}}; });
+  if(P&&P.mes>=PAREA.mes) return;
+  const m=ymTxt(PAREA.mes), og=STATS.og, op=Object.entries(PAREA.ops);
+  op.forEach(([k,v])=>{ if(EMP[k]) EMP[k].pqo={t:`${fmtN(v)} bbl/d de petróleo en áreas que opera (${m}).${EMP[k].pqo&&/gas/.test(EMP[k].pqo.t)?" Gas: "+(/([\d.,]+) MMm³/.exec(EMP[k].pqo.t)||[])[1]+" MMm³/d ("+(/\((\w+-\d+)\)/.exec(EMP[k].pqo.t)||[])[1]+").":""}`,s:PAREA.opsS}; });
+  og.kpis[0]={v:fmtN(PAREA.pais.pet),u:"bbl/d",l:"Producción de petróleo",p:`${m}, récord`,s:PAREA.pais.s};
+  og.kpis[1]={v:fmtN(PAREA.pais.vm),u:"bbl/d",l:"Petróleo de Vaca Muerta",p:`${m} · ${(PAREA.pais.vm/PAREA.pais.pet*100).toLocaleString("es-AR",{maximumFractionDigits:0})}% del petróleo del país`,s:PAREA.pais.s};
+  og.charts[1]={...og.charts[1],t:PAREA.rankT,sub:`Barriles por día, ${ymLargo(PAREA.mes)}`,rows:PAREA.rank,s:PAREA.rankS};
+  og.charts[3]={...og.charts[3],sub:`Barriles por día operados, ${ymLargo(PAREA.mes)}`,rows:op.map(([k,v])=>[EMP[k]?EMP[k].n.replace(/ \(.*\)$/,""):k,v]).sort((a,b)=>b[1]-a[1]),s:PAREA.opsS};
+})();
 // Resuelve la ficha técnica de un activo: propia + proceso típico de su eslabón
 function tecOf(a){
   const g = TEC_GEN[a.s+"-"+a.e] || null;
@@ -563,6 +582,7 @@ function rigiLine(a){
   return `<div class="rigi"><span class="tag ${pres?"pres":""}">RIGI</span><span>${a.rigi.st} · ${a.rigi.inv}</span>${srcLink(a.rigi.s).replace('↗</a>','</a>').replace('<a ','<a style="color:var(--muted)" ')}</div>`;
 }
 const fmt = n => n.toLocaleString("es-AR",{maximumFractionDigits:1});
+const PRENSA = new Set(["ypf2T","vist2T","litLN","lngNqn","minasLM","vmosAmb"]);   // lo demás en «act» viene de la propia empresa
 function pqBlock(o, title="Producción"){
   const q=o.pq; if(!q) return "";
   let bar="";
@@ -570,7 +590,7 @@ function pqBlock(o, title="Producción"){
     bar=`<div class="prog"><div class="track" role="img" aria-label="${fmt(a)} de ${fmt(m)} ${u}"><div class="fill" style="width:${Math.max(pct,a>0?2:0)}%"></div></div><small>Hoy ${fmt(a)} de ${fmt(m)} ${u} objetivo · ${Math.round(pct)}%</small></div>`; }
   return `<div class="proyblock"><p class="eyebrow">${title}</p><dl class="pq">
     ${q.of?`<dt class="oficial">Oficial</dt><dd>${q.of.t} ${srcLink(q.of.s)}</dd>`:""}
-    ${q.act?`<dt>${q.of?"Prensa":"Hoy"}</dt><dd>${q.act.t} ${srcLink(q.act.s)}</dd>`:""}
+    ${q.act?`<dt>${q.of?(PRENSA.has(q.act.s)?"Prensa":"Empresa"):"Hoy"}</dt><dd>${q.act.t} ${srcLink(q.act.s)}</dd>`:""}
     ${q.meta?`<dt>Objetivo</dt><dd>${q.meta.t} ${srcLink(q.meta.s)}</dd>`:""}${bar}</dl></div>`;
 }
 function rigiBlock(a){

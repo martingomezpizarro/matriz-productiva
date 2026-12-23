@@ -36,6 +36,7 @@ data/
     descripciones.js    qué es, cómo funciona, historia (con fuente) y tiempos de cada activo
     circuito.js         empresas del RIGI en el mundo: bases, participaciones, proyectos y cadenas
     generacion.js       cuánto genera hoy cada proyecto y cuánto se proyecta (GEN), al 100% y con su fuente
+    produccion-areas.js último mes de petróleo y gas por área y operadora (PAREA); alimenta fichas, tabla de empresas y rankings
     fuentes.js          todas las fuentes citadas (SRC)
   geo/                límites provinciales y departamentales; mundo.js = países (Natural Earth 1:110m)
 docs/
@@ -80,6 +81,10 @@ scripts\actualizar-energia.bat
 ```
 
 Hace `git pull`, corre `python scripts/actualizar.py --grupo energia` y sube los cambios. Requisitos en esa PC: Git con acceso al repo y Python con `pip install -r scripts/requirements.txt`.
+
+### Producción por área y resultados de las empresas
+
+La producción mensual de petróleo y gas por área se carga en un solo lugar, `data/manual/produccion-areas.js`, y `js/app.js` la reparte a las fichas, a la tabla de proyectos de cada empresa y a los rankings. Una tarea semanal de Claude («Matriz Productiva: producción y resultados») busca el último mes publicado del Capítulo IV y los balances trimestrales nuevos. Si corre `actualizar-energia.bat` y trae un mes igual o más nuevo, manda ese dato.
 
 ### RIGI
 
