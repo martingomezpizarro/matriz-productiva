@@ -2,7 +2,7 @@
 // Archivo de datos de Matriz Productiva. Ver README → «Datos».
 const EMP = {
   ypf:       { n: "YPF", tipo: "Cotiza · control estatal", t: [["BYMA","YPFD"],["NYSE","YPF"]], ceo: "Horacio Marín", pqo:{t:"367.713 bbl/d de petróleo y 30,29 MMm³/d de gas en áreas que opera (ago-2026).", s:"cap4"}, w: "https://www.ypf.com",
-    pq: { act:{t:"Shale oil: 224.100 bbl/d en el 3T 2026 (+32% interanual), en su parte. Refinerías al 102% de utilización (344.000 bbl/d).", s:"ypf3T"}, meta:{t:"250.000 bbl/d de shale oil en diciembre de 2026.", s:"ypf3T"}, bar:[224.1,250,"mil bbl/d shale"] },
+    pq: { act:{t:"Neto, sólo su parte: 224.100 bbl/d de shale oil en el 3T 2026 (+32% interanual). Refinerías al 102% de utilización (344.000 bbl/d).", s:"ypf3T"}, meta:{t:"250.000 bbl/d de shale oil en diciembre de 2026.", s:"ypf3T"}, bar:[224.1,250,"mil bbl/d shale"] },
     proy: [{ t: "Plan de inversión 2025-2030 por más de US$30.000 M (≈ US$5.000–6.800 M por año).", s: "ypfPlan" }, { t: "Objetivo de duplicar la producción de petróleo hacia 2030 (de ≈ 410 a ≈ 820 mil bbl/d) con más del 90% no convencional.", s: "ypfPlan" }, { t: "Meta país asociada: US$30.000 M anuales de exportaciones energéticas hacia 2030.", s: "ypfPlan" }] },
   chevron:   { n: "Chevron", tipo: "Cotiza", t: [["NYSE","CVX"]], pqo:{t:"24.381 bbl/d de petróleo operado en El Trapial Este (ago-2026).", s:"cap4"}, w: "https://www.chevron.com" },
   geopark:   { n: "GeoPark", tipo: "Cotiza", t: [["NYSE","GPRK"]], w: "https://www.geo-park.com" },

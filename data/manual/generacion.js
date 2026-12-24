@@ -32,7 +32,7 @@ const GEN = {
   "og-bs":   { h:{q:{bbld:72205,gas:2.52}, per:"ago-2026", s:"cap4"} },
   "og-bdpo": { h:{q:{bbld:58747,gas:1.10}, per:"ago-2026", s:"cap4"} },
   "og-fp":   { h:{q:{bbld:10975,gas:20.53}, per:"ago-2026", s:"cap4"} },
-  "og-ape":  { h:{q:{bbld:2549,gas:12.73}, per:"ago-2026", s:"cap4"}, pt:{total:41,ypf:22.5,harbour:22.5,pae:14}, ps:"genAPE" },
+  "og-ape":  { h:{q:{bbld:2549,gas:12.73}, per:"ago-2026", s:"cap4"}, pt:{total:41,ypf:16.9,harbour:22.5,pae:14}, ps:"genAPE" },
   "og-lll":  { h:{q:{bbld:3914,gas:4.31}, per:"ago-2026", s:"cap4"} },
   "og-cd":   { h:{q:{bbld:64737,gas:4.76}, per:"ago-2026", s:"cap4"}, n:"La recuperación terciaria pedida al RIGI sumaría un pico de más de 16.600 bbl/d, pero no se publicó en qué año: no está en la proyección." },
   "og-fenix":{ h:{q:{gas:10}, per:"capacidad de diseño", s:"fenixTE", cap:true}, pt:{total:37.5,harbour:37.5,pae:25}, ps:"fenixTE" },

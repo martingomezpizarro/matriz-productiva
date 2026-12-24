@@ -45,7 +45,7 @@ if (typeof PROD !== "undefined" && PROD) {
     if(pt) pt.pq={...(pt.pq||{}),of:{t:`${fmtN(x.pet)} bbl/d de petróleo${x.gas!=null?` y ${fmtG(x.gas)} MMm³/d de gas`:""} (${per})${x.n?`: ${x.n}`:""}.${r===0?" Primera área petrolera del país.":""}`,s:x.s}}; });
   if(P&&P.mes>=PAREA.mes) return;
   const m=ymTxt(PAREA.mes), og=STATS.og, op=Object.entries(PAREA.ops);
-  op.forEach(([k,v])=>{ if(EMP[k]) EMP[k].pqo={t:`${fmtN(v)} bbl/d de petróleo en áreas que opera (${m}).${EMP[k].pqo&&/gas/.test(EMP[k].pqo.t)?" Gas: "+(/([\d.,]+) MMm³/.exec(EMP[k].pqo.t)||[])[1]+" MMm³/d ("+(/\((\w+-\d+)\)/.exec(EMP[k].pqo.t)||[])[1]+").":""}`,s:PAREA.opsS}; });
+  op.forEach(([k,v])=>{ if(EMP[k]) EMP[k].pqo={t:`${fmtN(v)} bbl/d de petróleo en las áreas que opera, contadas al 100%, con la parte de los socios (${m}).${EMP[k].pqo&&/gas/.test(EMP[k].pqo.t)?" Gas: "+(/([\d.,]+) MMm³/.exec(EMP[k].pqo.t)||[])[1]+" MMm³/d ("+(/\((\w+-\d+)\)/.exec(EMP[k].pqo.t)||[])[1]+").":""}`,s:PAREA.opsS}; });
   og.kpis[0]={v:fmtN(PAREA.pais.pet),u:"bbl/d",l:"Producción de petróleo",p:`${m}, récord`,s:PAREA.pais.s};
   og.kpis[1]={v:fmtN(PAREA.pais.vm),u:"bbl/d",l:"Petróleo de Vaca Muerta",p:`${m} · ${(PAREA.pais.vm/PAREA.pais.pet*100).toLocaleString("es-AR",{maximumFractionDigits:0})}% del petróleo del país`,s:PAREA.pais.s};
   og.charts[1]={...og.charts[1],t:PAREA.rankT,sub:`Barriles por día, ${ymLargo(PAREA.mes)}`,rows:PAREA.rank,s:PAREA.rankS};
@@ -798,6 +798,24 @@ function mkBlock(k){
     ${m.mg!=null?f("Margen EBITDA",`${m.mg}%`):""}
   </div></div>`;
 }
+// De lo operado (100% del área) a la parte de la empresa, con las áreas que opera otra (data/manual/participaciones.js)
+function netoBlock(k){
+  const X=typeof PARTIC!=="undefined"&&PARTIC[k]; if(!X) return "";
+  const A=typeof PAREA!=="undefined"?PAREA.areas:{}, pc=v=>v.toLocaleString("es-AR",{maximumFractionDigits:2})+"%";
+  const q=r=>r.id?(A[r.id]?A[r.id].pet:null):r.pet, ord=l=>[...l].filter(r=>q(r)!=null).sort((a,b)=>q(b)*b.part-q(a)*a.part);
+  const op=ord(X.op), no=ord(X.no), g=l=>l.reduce((s,r)=>s+q(r),0), net=l=>l.reduce((s,r)=>s+q(r)*r.part/100,0), n0=v=>fmtN(Math.round(v));
+  const tr=r=>{ const m=r.id&&(A[r.id].pmes||A[r.id].mes)!==X.mes?ymTxt(A[r.id].pmes||A[r.id].mes):"", sm=[r.o?"opera "+r.o:"",r.n2||"",m].filter(Boolean).join(" · ");
+    return `<tr><td>${r.id?`<a href="#" data-cmap="${r.id}">${r.n}</a>`:r.n}${sm?`<small>${sm}</small>`:""}</td><td>${n0(q(r))}</td><td>${pc(r.part)}</td><td><b>${n0(q(r)*r.part/100)}</b></td></tr>`; };
+  const gr=(t,l)=>`<tr class="g"><th scope="rowgroup">${t}</th><th>${n0(g(l))}</th><th></th><th>${n0(net(l))}</th></tr>${l.map(tr).join("")}`;
+  const tot=typeof PAREA!=="undefined"&&PAREA.mes===X.mes&&PAREA.ops[k], falta=tot?tot-g(op):0;
+  return `<div class="proyblock"><div class="evhead"><p class="eyebrow">De lo que opera a lo que es suyo · petróleo, ${ymTxt(X.mes)}</p>${infoB("La Secretaría de Energía anota <b>todo</b> el petróleo de un área a nombre de quien la opera, aunque tenga socios. La empresa informa sólo <b>su parte</b>, e incluye la que tiene en áreas que operan otras. Por eso las dos cifras no coinciden.<br><br>«Su parte» es una cuenta propia: producción del área × participación.")}</div>
+    <div class="vtabw"><table class="vtab neto"><thead><tr><th>Área</th><th>Total<br>bbl/d</th><th>Su %</th><th>Su parte<br>bbl/d</th></tr></thead>
+      <tbody>${gr("Las opera "+EMP[k].n,op)}${gr("Las opera otra empresa",no)}</tbody>
+      <tfoot><tr><th scope="row" colspan="3">Su parte en estas áreas</th><td><b>${n0(net(op)+net(no))}</b></td></tr></tfoot></table></div>
+    ${falta>0?`<p class="note" style="margin:0">Faltan ${n0(falta)} bbl/d que también opera, en áreas menores y convencionales sin detalle publicado.</p>`:""}
+    ${X.sin.length?`<details><summary>Otras ${X.sin.length} áreas donde tiene parte y opera otra empresa</summary><ul class="proy">${X.sin.map(([n,p,o])=>`<li><b>${n}</b>: ${p}. Opera ${o}.</li>`).join("")}</ul><p class="note" style="margin:6px 0 0">Participaciones al 31-12-2025. Las fuentes usadas no traen su petróleo de octubre; varias son sobre todo de gas.</p></details>`:""}
+    ${srcRow(X.s)}</div>`;
+}
 const coSec=(n,t,sub)=>`<div class="cosec"><span class="cosec-n">${n}</span><h3>${t}</h3>${infoB(sub)}</div>`;
 function openProfile(k, opt){
   st.coSel=k; if(st.view!=="co") setView("co");
@@ -833,6 +851,7 @@ function openProfile(k, opt){
     ${mkBlock(k)||`<p class="note" style="margin:0">${c.t.length?"Sin datos de mercado cargados para esta empresa.":"No cotiza en bolsa: no hay precio de mercado ni múltiplos públicos."}</p>`}
     ${coSec(2,"Qué genera hoy","Producción e ingresos de lo que ya está en funcionamiento, y dónde los genera.")}
     ${(c.pq||c.pqo)?pqBlock({pq:{...(c.pq||{}),...(c.pqo?{of:c.pqo}:{})}},"Producción de la compañía"):""}
+    ${netoBlock(k)}
     ${G.hoy}
     ${costBlockCompany(k, xs)}
     ${coSec(3,"Qué viene",FE_INFO3+"<br><br>Los montos RIGI son los de cada resolución del Boletín Oficial para el proyecto completo, no la parte de esta empresa.")}
