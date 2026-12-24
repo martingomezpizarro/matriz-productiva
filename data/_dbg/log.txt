@@ -1,0 +1,9 @@
+## sh_ipi_manufacturero_2026.xls 200 1108480 application/vnd.ms-excel
+## sh_ipi_manufacturero_2026.xlsx 200 38065 text/html; charset=utf-8
+## sh_ipi_manufacturero_2025.xls 200 934400 application/vnd.ms-excel
+## sh_ipi_manufacturero.xls 200 38065 text/html; charset=utf-8
+## sh_ipi_manufacturero_2024.xls 200 674304 application/vnd.ms-excel
+## serie_ipi_manufacturero.xlsx 200 38065 text/html; charset=utf-8
+## sh_isac_2026.xls 200 799232 application/vnd.ms-excel
+## https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-14 200 
+## https://www.indec.gob.ar/Nivel4/Tema/3/6/14 200 /ftp/cuadros/economia/sh_ipi_manufacturero_2026.xls
