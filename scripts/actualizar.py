@@ -887,12 +887,118 @@ def emae_indec():
     return df.dropna(subset=["tot", "A", "C"])
 
 
+# ---------------------------------------------------------------- IPI minero (INDEC)
+# Separa lo que el EMAE junta en «Explotación de minas y canteras»: petróleo y gas por un lado, minería por otro.
+IPIMIN_XLS = "serie_ipi_minero.xlsx"
+IPIMIN_COLS = {  # clave -> (encabezado normalizado del cuadro 2/3/4, ¿coincidencia exacta?)
+    "gral": ("nivel general", True),
+    "pg": ("extraccion de petroleo crudo y gas natural y servicios de apoyo", False),
+    "oil": ("petroleo crudo", True),
+    "gas": ("gas natural", True),
+    "srv": ("servicios de apoyo para la extraccion", False),
+    "met": ("extraccion de minerales metaliferos", True),
+    "au": ("plata y oro y sus concentrados", True),
+    "li": ("carbonato de litio y otros minerales de litio", True),
+    "nm": ("extraccion de minerales no metaliferos y rocas de aplicacion", True),
+}
+IPIMIN_N = {
+    "gral": "IPI minero, nivel general", "pg": "Petróleo, gas y servicios de apoyo", "oil": "Petróleo crudo",
+    "gas": "Gas natural", "srv": "Servicios de apoyo a la extracción", "met": "Minerales metalíferos",
+    "au": "Plata y oro y sus concentrados", "li": "Carbonato de litio y otros de litio",
+    "nm": "No metalíferos y rocas de aplicación",
+}
+IPIMIN_NOTA = {"met": "Incluye oro, plata, cobre, hierro, plomo y cinc",
+               "nm": "Incluye el litio, la sal, arenas y piedra caliza"}
+
+
+def ipimin_cuadro(xl, hoja):
+    """Lee un cuadro del IPI minero: fila «Período» con los encabezados, año en la 2.ª columna (sólo en
+    enero, a veces con «*» de provisorio) y mes en texto en la 3.ª. Devuelve un DataFrame por «AAAA-MM»."""
+    df = pd.read_excel(xl, sheet_name=hoja, header=None)
+    fila_hdr = next((i for i in range(min(len(df), 15)) if any(norm(v) == "periodo" for v in df.iloc[i, :3])), None)
+    if fila_hdr is None:
+        raise ValueError(f"IPI minero {hoja}: no encontré la fila «Período»")
+    hdr = [norm(h) for h in df.iloc[fila_hdr, 3:].tolist()]
+    anio, filas = None, []
+    for _, r in df.iloc[fila_hdr + 1:].iterrows():
+        for v in r.iloc[1:3]:
+            m = re.match(r"^\s*(\d{4})", str(v)) if not pd.isna(v) else None
+            if m and 2000 < int(m.group(1)) < 2100:
+                anio = int(m.group(1))
+        mes = norm(r.iloc[2]).split(" ")[0] if not pd.isna(r.iloc[2]) else ""
+        if anio and mes in MESES_IDX:
+            filas.append((f"{anio}-{MESES_IDX[mes]:02d}", r.iloc[3:].tolist()))
+    if len(filas) < 100:
+        raise ValueError(f"IPI minero {hoja}: formato inesperado ({len(filas)} meses)")
+    out = pd.DataFrame([v for _, v in filas], index=[f for f, _ in filas]).apply(pd.to_numeric, errors="coerce")
+    out.columns = hdr[:out.shape[1]]
+    return out
+
+
+def ipimin_col(df, k):
+    clave, exacta = IPIMIN_COLS[k]
+    for c in df.columns:
+        if (c == clave) if exacta else c.startswith(clave):
+            return c
+    raise ValueError(f"IPI minero: no encontré la columna «{clave}»")
+
+
+def miles(x, dec=0):
+    return f"{x:,.{dec}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def paso_ipimin(E: Estado):
+    raw = get(INDEC_FTP + IPIMIN_XLS).content
+    xl = pd.ExcelFile(io.BytesIO(raw))
+    idx, ia, ac = (ipimin_cuadro(xl, f"Cuadro {n}") for n in (2, 3, 4))
+    vol = {k: ipimin_cuadro(xl, f"Cuadro {n}").iloc[:, 0] for k, n in (("oil", 5), ("gas", 6), ("li", 7))}
+    g = ipimin_col(idx, "gral")
+    mes = idx[g].dropna().index[-1]
+    if mes not in ia.index or mes not in ac.index:
+        raise ValueError(f"IPI minero: los cuadros no llegan al mismo mes ({mes})")
+    if not 50 < idx.at[mes, g] < 500:
+        raise ValueError(f"IPI minero: nivel general fuera de rango ({idx.at[mes, g]})")
+    unid = {"oil": ("mil m³", 0), "gas": ("millones de m³", 0), "li": ("t de carbonato de litio", 0)}
+
+    def fila(k, tot=False):
+        d = {"k": k, "n": IPIMIN_N[k], "i": r1(idx.at[mes, ipimin_col(idx, k)]),
+             "a": r1(ia.at[mes, ipimin_col(ia, k)]), "y": r1(ac.at[mes, ipimin_col(ac, k)])}
+        if d["i"] is None or d["a"] is None:
+            raise ValueError(f"IPI minero: falta el dato de {k} en {mes}")
+        if tot:
+            d["tot"] = True
+        if k in vol and mes in vol[k].index and not pd.isna(vol[k][mes]):
+            u, dec = unid[k]
+            d["q"] = f"{miles(vol[k][mes], dec)} {u} en el mes"
+        if k in IPIMIN_NOTA:
+            d["nota"] = IPIMIN_NOTA[k]
+        return d
+
+    gral = fila("gral")
+    obj = {"mes": mes, "s": "ipiMin",
+           "gral": {"n": gral["n"], "i": gral["i"], "a": gral["a"], "y": gral["y"]},
+           "og": [fila("pg", True), fila("oil"), fila("gas"), fila("srv")],
+           "mi": [fila("met", True), fila("au"), fila("li"), fila("nm")],
+           "serie": {"m": idx.index[-25:].tolist(), "gral": [r1(v) for v in idx[g].iloc[-25:]],
+                     "pg": [r1(v) for v in idx[ipimin_col(idx, "pg")].iloc[-25:]],
+                     "met": [r1(v) for v in idx[ipimin_col(idx, "met")].iloc[-25:]],
+                     "nm": [r1(v) for v in idx[ipimin_col(idx, "nm")].iloc[-25:]]}}
+    escribir_js(AUTO / "ipimin.js", "IPIMIN", obj,
+                "// GENERADO por scripts/actualizar.py (paso «ipimin»): INDEC – Índice de producción industrial minero,\n"
+                "// base 2016 = 100. i: índice, a: variación interanual %, y: acumulado del año %, q: volumen del mes.\n"
+                "// serie: últimos 25 meses del índice (nivel general y grandes rubros). No editar a mano.")
+    E.fuente("ipiMin", f"INDEC – Índice de producción industrial minero, {MESES[int(mes[5:]) - 1]} de {mes[:4]} "
+             f"(cuadros descargados el {fecha_txt(HOY)})", INDEC_FTP + IPIMIN_XLS)
+    E.fuente("ipiMinSerie", "INDEC – IPI minero, serie mensual desde enero de 2017 (Excel)", INDEC_FTP + IPIMIN_XLS)
+    return f"IPI minero a {mes}: nivel general {gral['i']} ({gral['a']:+.1f}% interanual)"
+
+
 # ---------------------------------------------------------------- orquestación
 PASOS = {
     "siacam": ("nube", paso_siacam), "mercado": ("nube", paso_mercado), "precios": ("nube", paso_precios),
     "comercio": ("nube", paso_comercio), "emae": ("nube", paso_emae), "faena": ("nube", paso_faena),
     "provincias": ("nube", paso_provincias), "agricola": ("nube", paso_agricola),
-    "actividad": ("nube", paso_actividad), "metales": ("nube", paso_metales),
+    "actividad": ("nube", paso_actividad), "metales": ("nube", paso_metales), "ipimin": ("nube", paso_ipimin),
     "energia": ("energia", paso_energia), "consorcios": ("energia", paso_consorcios),
 }
 

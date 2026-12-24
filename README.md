@@ -25,6 +25,7 @@ data/
     mercado.js          cotizaciones y múltiplos (Yahoo Finance)
     viz.js              series de los gráficos de Estadísticas
     actividad.js        tablero mensual, EMAE por sector y VAB a precios corrientes
+    ipimin.js           IPI minero del INDEC: petróleo, gas y minería por separado
     produccion.js       producción de petróleo y gas por área y operadora
     fuentes-auto.js     títulos de fuentes con la fecha de descarga
     meta.js             fecha y resultado de cada paso de la actualización
@@ -69,6 +70,7 @@ El workflow `.github/workflows/actualizar-datos.yml` corre el **día 1 de cada m
 | `metales` | Yahoo Finance (futuros GC=F, SI=F, HG=F) | precio de hoy del oro, la plata y el cobre para comparar con el costo de cada mina (también corre los lunes) |
 | `agricola` | MAGyP – estimaciones agrícolas | producción por departamento y totales por campaña |
 | `actividad` | Series de Tiempo (INDEC, BCRA, Secretarías de Energía, Agricultura y Hacienda, cámaras republicadas por el Ministerio de Economía) | tablero mensual de la vista Actividad, peso de cada sector en el PIB, aportes al crecimiento y base de la proyección 2030 |
+| `ipimin` | INDEC – índice de producción industrial minero (`serie_ipi_minero.xlsx`, cuadros 2 a 7) | fichas de Oil & Gas y Minería en Actividad: índice, variación interanual y acumulada por rubro (petróleo, gas, servicios, metalíferos, oro y plata, litio, no metalíferos) y volúmenes del mes; también corre los lunes, porque el INDEC lo publica a mitad de mes |
 
 Si una fuente falla o cambia de formato, ese paso conserva el dato anterior y deja el error anotado en `data/auto/meta.js`; los demás pasos siguen. Para correrlo a mano: pestaña **Actions → Actualizar datos → Run workflow**.
 
