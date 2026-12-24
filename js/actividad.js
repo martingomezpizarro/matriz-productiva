@@ -5,7 +5,7 @@
 // desde la API de Series de Tiempo. Usa utilidades de js/app.js (frame,
 // yAxis, tipOn, trow, nf, mix…) y de js/circuito.js (ingreso100, prodKind).
 // ============================================================
-const AC = { sel:null, apo:"m", esc:"estudio", prj:{li:true,cu:true,au:true,oil:true,gas:true}, g:{} };
+const AC = { sel:null, apo:"m", esc:"estudio", prj:{li:true,cu:true,au:true,oil:true,gas:true}, g:{}, ab:new Set(["ipi"]) }; // ab: filas desplegadas del tablero
 const ACT_OK = typeof ACT!=="undefined" && ACT && ACT.monitor;
 
 const AGRUP = [
@@ -48,7 +48,7 @@ function rowCalc(r){
 function monMeses(n=6){
   // último mes con datos oficiales en al menos la mitad de las filas, o el
   // último mes con algún dato adelantado si es posterior
-  const C=actFilas().map(rowCalc), lasts=C.map(c=>c.last).filter(Boolean).sort();
+  const C=actFilas().filter(r=>!r.p).map(rowCalc), lasts=C.map(c=>c.last).filter(Boolean).sort();
   const ref=[lasts[Math.floor(lasts.length/2)], ...C.map(c=>c.lastAd).filter(Boolean)].sort().at(-1);
   return d3.range(n).map(i=>ymAdd(ref,i-n+1));
 }
@@ -70,10 +70,14 @@ function actMonitorHTML(grupos, titulo="Tablero de actividad"){
   const hayAd=filas.some(r=>{ const c=rowCalc(r); return M.some(m=>c.cell(m).ad); });
   const gs=AGRUP.filter(([g])=>filas.some(r=>r.g===g)).sort((a,b)=>!grupos?0:grupos.indexOf(a[0])-grupos.indexOf(b[0]));
   const propias=filas.some(r=>r.sa==="propia");
+  // filas con apertura (p = fila madre): divisiones y ramas del IPI
+  const hijos=d3.rollup(filas.filter(r=>r.p),v=>v.length,r=>r.p), deK=new Map(filas.map(r=>[r.k,r]));
+  const visible=r=>!r.p||(AC.ab.has(r.p)&&(!deK.has(r.p)||visible(deK.get(r.p))));
   const head=`<tr><th rowspan="2" class="ind">Indicador</th>${M.map(m=>`<th colspan="2" class="mes">${mlab(m)}</th>`).join("")}</tr><tr>${M.map(()=>`<th title="Variación contra el mismo mes del año anterior, serie original">i.a.</th><th title="Variación contra el mes anterior, serie sin estacionalidad">m/m</th>`).join("")}</tr>`;
   const body=gs.map(([g,gn,sc])=>`<tr class="ag-g"><th colspan="${1+M.length*2}">${sc?`<i style="background:${cvar(sc)}"></i>`:""}${gn}</th></tr>`+
-    filas.filter(r=>r.g===g).map(r=>{ const c=rowCalc(r);
-      return `<tr class="ag-r" data-act="${r.k}" tabindex="0"><td class="ind"><span class="nm">${r.n}</span><span class="u">${r.u} · ${r.org}${r.sa==="propia"?" · m/m*":""} ${actSrc(r.k)}</span></td>${M.map(m=>{ const {y,mo,ad}=c.cell(m), cy=ad&&y!=null?" ad":"", cm=ad&&mo!=null?" ad":"";
+    filas.filter(r=>r.g===g && visible(r)).map(r=>{ const c=rowCalc(r), nh=hijos.get(r.k)||0, op=AC.ab.has(r.k), nv=!r.p?0:filas.some(x=>x.k===r.p&&x.p)?2:1;
+      const btn=nh?`<button type="button" class="agx" data-ab="${r.k}" aria-expanded="${op}">${op?"▾ Ocultar":"▸ Ver"} ${nh} ${nv?(nh===1?"rama":"ramas"):"divisiones"}</button>`:"";
+      return `<tr class="ag-r nv${nv}" data-act="${r.k}" tabindex="0"><td class="ind"><span class="nm">${r.n}</span>${nv?"":`<span class="u">${r.u} · ${r.org}${r.sa==="propia"?" · m/m*":""} ${actSrc(r.k)}</span>`}${btn}</td>${M.map(m=>{ const {y,mo,ad}=c.cell(m), cy=ad&&y!=null?" ad":"", cm=ad&&mo!=null?" ad":"";
         return `<td class="v${cy}" style="background:${heat(y)}" data-m="${m}" data-t="y">${sg(y)}</td><td class="v mo${cm}" style="background:${heat(mo,5)}" data-m="${m}" data-t="m">${sg(mo)}</td>`; }).join("")}</tr>
         ${AC.sel===r.k?`<tr class="ag-d"><td colspan="${1+M.length*2}"><div class="vbox" id="actDet"></div></td></tr>`:""}`;
     }).join("")).join("");
@@ -81,7 +85,7 @@ function actMonitorHTML(grupos, titulo="Tablero de actividad"){
   return `<div class="vcard wide actmon" id="mon-${gid||"all"}" data-g="${gid}" data-t="${titulo}"><h3>${titulo}<span class="tag">Mapa de calor</span></h3>
     <p class="sub">Variación interanual (i.a., serie original) y mensual (m/m, serie sin estacionalidad) de los últimos 6 meses. Azul: suba; naranja: baja; cuanto más intenso, mayor la variación. Tocá una fila para ver su serie.</p>
     <div class="acttab"><table>${head}${body}</table></div>
-    <p class="note">${propias?"* m/m con desestacionalización propia (STL sobre la serie oficial), porque el organismo no publica una serie sin estacionalidad. ":""}${hayAd?`<span class="adk">Cifras en cursiva con punto:</span> datos adelantados, ya publicados por el organismo o la cámara pero todavía no incorporados a la serie automática (revisados al ${fechaC(ADEL_META.actualizado)}; pasá el cursor para ver la fuente). `:""}Celdas vacías: el organismo todavía no publicó ese mes. ${ACT.fallas&&ACT.fallas.length?`Sin datos en la última actualización: ${ACT.fallas.map(f=>f.split(":")[0]).join(", ")}.`:""}</p>
+    <p class="note">${propias?"* m/m con desestacionalización propia (STL sobre la serie oficial), porque el organismo no publica una serie sin estacionalidad. ":""}${hayAd?`<span class="adk">Cifras en cursiva con punto:</span> datos adelantados, ya publicados por el organismo o la cámara pero todavía no incorporados a la serie automática (revisados al ${fechaC(ADEL_META.actualizado)}; pasá el cursor para ver la fuente). `:""}Celdas vacías: el organismo todavía no publicó ese mes${hijos.size?" o, en las ramas industriales, no publica la variación mensual sin estacionalidad":""}. ${ACT.fallas&&ACT.fallas.length?`Sin datos en la última actualización: ${ACT.fallas.map(f=>f.split(":")[0]).join(", ")}.`:""}</p>
     <div class="src">Fuente: series oficiales de INDEC, BCRA, Secretarías de Energía, Agricultura y Hacienda y cámaras republicadas por el Ministerio de Economía, vía API de Series de Tiempo (datos.gob.ar), actualizado el ${fechaC(ACT.actualizado)}. El enlace ↗ de cada fila abre la serie.</div></div>`;
 }
 function actMonitorBind(root){
@@ -98,8 +102,14 @@ function actMonitorBind(root){
       card.outerHTML=actMonitorHTML(gr,card.dataset.t);
       const nc=document.getElementById(id); actMonitorBind(nc); if(AC.sel) actDetail(nc.querySelector("#actDet"), AC.sel);
       const fr=nc.querySelector(`tr[data-act="${AC.sel||tr.dataset.act}"]`); if(fr) fr.focus({preventScroll:true}); };
+    const bx=tr.querySelector(".agx");
+    if(bx) bx.onclick=e=>{ e.stopPropagation(); const k=bx.dataset.ab; AC.ab.has(k)?AC.ab.delete(k):AC.ab.add(k); tipOff();
+      const card=tr.closest(".actmon"), id=card.id, gr=card.dataset.g?card.dataset.g.split(","):null;
+      card.outerHTML=actMonitorHTML(gr,card.dataset.t);
+      const nc=document.getElementById(id); actMonitorBind(nc); const det=nc.querySelector("#actDet"); if(det) actDetail(det, AC.sel);
+      const b2=nc.querySelector(`[data-ab="${k}"]`); if(b2) b2.focus({preventScroll:true}); };
     tr.onclick=e=>{ if(e.target.closest("a")) return; go(); };
-    tr.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } };
+    tr.onkeydown=e=>{ if(e.target.closest("button")) return; if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } };
   });
 }
 function actDetail(box,k){

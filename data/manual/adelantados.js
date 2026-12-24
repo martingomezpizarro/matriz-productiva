@@ -32,10 +32,15 @@
 //   { k:"crushing", g:"ag", n:"Molienda de soja", u:"miles de t", org:"CIARA-CEC",
 //     d:{ "2026-11":{ v:3500, ia:5.2, s:"ciara_nov26", f:"2026-12-05" } } }
 // ============================================================
-const ADEL_META = { actualizado: "2026-12-21" };
+const ADEL_META = { actualizado: "2026-12-24" };
 
 const ADEL_SRC = {
-  indec_ipi_oct26:  { t:"INDEC – Índice de producción industrial manufacturero, octubre de 2026 (informe técnico del 9-dic-2026)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_12_265D36F4DD33.pdf" },
+  fiel_ipi_nov26:   { t:"FIEL – Índice de Producción Industrial, noviembre de 2026 (parte de prensa Nº 1095, dato preliminar)", u:"https://fiel.org/publicaciones/PartesDePrensa//PTE_PRENSA_1797441449723.pdf" },
+  adefa_jul26:      { t:"ADEFA – producción de vehículos de julio de 2026, vía La Provincia en Vivo", u:"https://laprovinciaenvivo.com/2026/08/06/produccion-automotriz-cayo-16-julio-exportaciones-sostienen-actividad/" },
+  adefa_ago26:      { t:"ADEFA – producción de vehículos de agosto de 2026, vía Diario El Zonda", u:"https://www.diarioelzondasj.com.ar/economia/la-produccion-automotriz-cayo-116-interanual-en-agosto" },
+  adefa_sep26:      { t:"ADEFA – producción de vehículos de septiembre de 2026, vía Infobae", u:"https://www.infobae.com/economia/2026/10/05/senales-mixtas-en-la-industria-automotriz-la-produccion-cayo-en-septiembre-pero-las-exportaciones-repuntaron/" },
+  adefa_oct26:      { t:"ADEFA – producción de vehículos de octubre de 2026, vía Los Primeros TV", u:"https://www.losprimeros.tv/economia/la-produccion-automotriz-cayo-14-4--anual-en-octubre-y-acumula-una-baja-del-15-5--en-2026-_a6aebcbbcea97836037818f42" },
+  adefa_nov26:      { t:"ADEFA – producción de vehículos de noviembre de 2026, vía Auto Test", u:"https://autotest.com.ar/noticias/adefa-informe-industria-noviembre-de-2026/" },
   indec_isac_oct26: { t:"INDEC – Indicadores de coyuntura de la actividad de la construcción (ISAC), octubre de 2026 (informe técnico del 9-dic-2026)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/isac_12_26844EEEE492.pdf" },
   indec_ica_nov26:  { t:"INDEC – Intercambio comercial argentino, noviembre de 2026 (informe técnico del 18-dic-2026; incluye octubre revisado)", u:"https://www.indec.gob.ar/uploads/informesdeprensa/ica_12_264501AB5F85.pdf" },
   arca_rec_nov26:   { t:"ARCA – Recaudación tributaria de noviembre de 2026 (1-dic-2026); variación real: nominal interanual deflactada por el IPC interanual de INDEC (31,9%)", u:"https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=6018" },
@@ -62,7 +67,14 @@ const ADEL = [
   { k: "faena", d: { "2026-10": { v:1064000, ia:-11.6, s:"ciccra_oct26" }, "2026-11": { v:1036000, ia:-1.6, mm:-2.8, s:"abc_faena_nov26", f:"2026-12-12" } } },
   { k: "crushing", g:"ag", n:"Molienda de soja", u:"miles de t", org:"CIARA-CEC", d: { "2026-10": { v:3923, mm:-2.1, s:"ciara_oct26", f:"2026-12-09" } } },
   { k: "pesca",    d: {} },
-  { k: "ipi", d: { "2026-10": { v:123.0, ia:-2.7, mm:0.7, sa:true, s:"indec_ipi_oct26", f:"2026-12-09" } } },
+  { k: "ipi", d: {} },
+  { k: "fiel", g:"ind", n:"Producción industrial según FIEL (anticipo privado)", u:"variación %", org:"FIEL", d: { "2026-11": { ia:-2.8, mm:-1.5, sa:true, s:"fiel_ipi_nov26", f:"2026-12-16" } } },
+  { k: "autos", g:"ind", n:"Producción de autos y utilitarios", u:"unidades", org:"ADEFA", d: {
+    "2026-07": { v:31189, ia:-16.0, mm:-15.8, s:"adefa_jul26", f:"2026-08-06" },
+    "2026-08": { v:39381, ia:-11.6, mm:26.3, s:"adefa_ago26", f:"2026-09-04" },
+    "2026-09": { v:39747, ia:-15.6, mm:0.9, s:"adefa_sep26", f:"2026-10-05" },
+    "2026-10": { v:40426, ia:-14.4, mm:-0.4, s:"adefa_oct26", f:"2026-11-04" },
+    "2026-11": { v:31210, ia:-17.8, mm:-22.8, s:"adefa_nov26", f:"2026-12-04" } } },
   { k: "acero", d: { "2026-10": { v:329.4, ia:-11.7, mm:-5.7, s:"caa_oct26", f:"2026-11-30" } } },
   { k: "isac", d: { "2026-10": { v:163.1, ia:-3.2, mm:-4.3, sa:true, s:"indec_isac_oct26", f:"2026-12-09" } } },
   { k: "cemento", d: { "2026-11": { v:849.33, ia:2.4, s:"afcp_nov26", f:"2026-12-03" } } },

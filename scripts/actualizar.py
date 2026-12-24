@@ -741,6 +741,73 @@ def desestacionalizar(s: pd.Series):
 EMAE_FILA = {"emae": "tot", "minas": "C", "agro": "A", "pesca": "B"}
 
 
+# Divisiones del IPI manufacturero (código CLaNAE 2004 de INDEC) -> nombre corto para el tablero
+IPI_DIV = {
+    "15": "Alimentos y bebidas", "16": "Tabaco", "17": "Textiles", "18-19": "Prendas de vestir, cuero y calzado",
+    "20-22": "Madera, papel, edición e impresión", "23": "Refinación del petróleo", "24": "Sustancias y productos químicos",
+    "25": "Caucho y plástico", "26": "Minerales no metálicos", "27": "Metálicas básicas (acero, aluminio)",
+    "28": "Productos de metal", "29": "Maquinaria y equipo", "30-33": "Electrónica, aparatos eléctricos e instrumentos",
+    "34": "Automotores y autopartes", "35": "Motos y otro equipo de transporte", "36-38": "Muebles y otras industrias",
+}
+
+
+def ipi_indec():
+    """IPI manufacturero de los cuadros de INDEC (salen con el informe, antes que en la API): nivel general,
+    16 divisiones y sus ramas. Devuelve (fecha->valor general, ídem sin estacionalidad, filas del tablero, url)."""
+    error = None
+    for anio in (HOY.year, HOY.year - 1):  # el nombre del archivo lleva el año; si no existe, INDEC responde una página HTML
+        nombre = f"sh_ipi_manufacturero_{anio}.xls"
+        try:
+            raw = get(INDEC_FTP + nombre).content
+            if raw[:4] != b"\xd0\xcf\x11\xe0" and raw[:2] != b"PK":
+                raise ValueError(f"{nombre} no es un Excel")
+            break
+        except (ValueError, requests.HTTPError) as e:
+            error = e
+    else:
+        raise ValueError(f"IPI de INDEC: {error}")
+
+    def cuadro(n):
+        df = pd.read_excel(io.BytesIO(raw), sheet_name=f"Cuadro {n}", header=None)
+        cod = [str(c).strip() for c in df.iloc[2]]
+        nom = [re.sub(r"\s+", " ", str(c)).strip() for c in df.iloc[3]]
+        y, idx, vals = None, [], []
+        for _, f in df.iterrows():
+            a = re.match(r"^(20\d\d)", str(f.iloc[1]).strip())
+            if a:
+                y = int(a.group(1))
+            m = norm(str(f.iloc[2])).split(" ")[0].rstrip("*")
+            if y and m in MESES_IDX:
+                idx.append(pd.Timestamp(y, MESES_IDX[m], 1))
+                vals.append(f.tolist())
+        if len(idx) < 100:
+            raise ValueError(f"{nombre}, cuadro {n}: formato inesperado ({len(idx)} meses)")
+        return cod, nom, pd.DataFrame(vals, index=idx).apply(pd.to_numeric, errors="coerce")
+
+    cod, nom, X = cuadro(2)
+    cod5, nom5, D = cuadro(5)
+    sa = {c: D[j].dropna() for j, c in enumerate(cod5) if not norm(nom5[j]).startswith("variacion")}
+    if cod.count("D") != 1 or set(IPI_DIV) - set(cod) or set(IPI_DIV) - set(sa):
+        raise ValueError(f"{nombre}: faltan divisiones")
+    gral, filas, div = X[cod.index("D")].dropna(), [], None
+    lista = lambda s, desde="2016-01-01": [[ym(i), r1(v, 2)] for i, v in s[s.index >= desde].items()]
+    base = {"g": "ind", "u": "índice 2004 = 100", "id": nombre, "url": INDEC_FTP + nombre, "org": "INDEC", "real": False}
+    for j in range(cod.index("D") + 1, len(cod)):
+        s, c = X[j].dropna(), cod[j]
+        if c in IPI_DIV:
+            div = f"ipi_{c}"
+            filas.append({"k": div, "p": "ipi", "n": IPI_DIV[c], **base, "sa": "oficial", "s": lista(s), "d": lista(sa[c])})
+            continue
+        # ramas: se saltean las que INDEC no difunde (secreto estadístico), las que no producen y las que
+        # sólo repiten el nivel general porque no tienen dato propio (reciclamiento y reparación)
+        if s.empty or s.index.max() < gral.index.max() or (s.tail(12) <= 0).any() or (s - gral).abs().max() < 1e-6:
+            continue
+        # INDEC no publica las ramas sin estacionalidad y un ajuste propio contradice a la división: van sin m/m
+        filas.append({"k": f"{div}_{cod[j]}" if cod.count(cod[j]) == 1 else f"{div}_{slug(nom[j])}", "p": div, "n": nom[j],
+                      **base, "sa": None, "s": lista(s, "2019-01-01"), "d": None})
+    return gral, sa["D"], filas, INDEC_FTP + nombre
+
+
 def paso_actividad(E: Estado):
     ipc = serie(IPC, "2015-01-01")[IPC].dropna()
     try:
@@ -749,6 +816,12 @@ def paso_actividad(E: Estado):
     except Exception as e:  # si el cuadro cambia de formato, se sigue con la API
         ind = None
         print(f"   EMAE de INDEC no disponible: {e}")
+    try:
+        ipi = ipi_indec()
+        print(f"   IPI de INDEC hasta {ym(ipi[0].index.max())}: {len(ipi[2])} divisiones y ramas")
+    except Exception as e:
+        ipi = None
+        print(f"   IPI de INDEC no disponible: {e}")
     filas, fallas = [], []
     for k, g, n, u, sid, said, real, org in MONITOR:
         sid_cita = None
@@ -758,6 +831,8 @@ def paso_actividad(E: Estado):
                 if k == "emae":
                     said, s_sa = None, ind["sa"].dropna()
                 sid_cita = INDEC_FTP + ("sh_emae_mensual_base2004.xls" if k == "emae" else "sh_emae_actividad_base2004.xls")
+            elif ipi and k == "ipi":
+                s, said, sid_cita = ipi[0], None, ipi[3]
             elif sid.startswith("viz:"):
                 s = pd.Series({pd.Timestamp(m + "-01"): v for m, v in E.viz[sid[4:]]}).sort_index()
             else:
@@ -769,6 +844,8 @@ def paso_actividad(E: Estado):
             sa, tipo = None, None
             if ind is not None and k == "emae":
                 sa, tipo = s_sa, "oficial"
+            elif ipi and k == "ipi":
+                sa, tipo = ipi[1], "oficial"
             elif said:
                 sa = serie(said, "2014-01-01")[said].dropna()
                 tipo = "oficial"
@@ -785,6 +862,13 @@ def paso_actividad(E: Estado):
             print(f"   {k}: {e}")
     if len(filas) < 8:
         raise ValueError(f"Sólo {len(filas)} series del tablero respondieron: {'; '.join(fallas)}")
+
+    # Divisiones y ramas del IPI, después de la fila general. Si hoy no se pudieron leer, quedan las anteriores.
+    abiertas = ipi[2] if ipi else [f for f in E.act.get("monitor", []) if f.get("p")]
+    if not ipi:
+        fallas.append("divisiones del IPI: no disponibles hoy, se conservan las anteriores")
+    pos = next((i + 1 for i, f in enumerate(filas) if f["k"] == "ipi"), len(filas))
+    filas[pos:pos] = abiertas
 
     # EMAE por sector, mensual
     ids = ",".join(s[3] for s in SECTORES)
@@ -833,9 +917,9 @@ def paso_actividad(E: Estado):
              DS + ",".join(pids))
     E.fuente("actFx", "BCRA – Tipo de cambio de valuación (peso por dólar), promedio anual (Series de Tiempo)", DS + FX_A3500)
     for f in filas:
-        if not f["id"].startswith("viz:"):
+        if not f.get("p") and not f["id"].startswith("viz:"):
             E.fuente("act_" + f["k"], f"{f['org']} – {f['n']}, a {ymTxt(f['s'][-1][0])}" + (" (cuadros de INDEC)" if f["url"] else " (Series de Tiempo)"), f["url"] or DS + f["id"])
-    return f"{len(filas)} series del tablero a {max(f['s'][-1][0] for f in filas)}; EMAE a {emae['meses'][-1]}; VAB a {pib['trim'][-1]}" + (f"; sin datos: {len(fallas)}" if fallas else "")
+    return f"{len(filas)} series del tablero ({len(abiertas)} divisiones y ramas del IPI) a {max(f['s'][-1][0] for f in filas)}; EMAE a {emae['meses'][-1]}; VAB a {pib['trim'][-1]}" + (f"; sin datos: {len(fallas)}" if fallas else "")
 
 
 def ymTxt(m):  # "2026-07" -> "jul-2026"
