@@ -85,6 +85,7 @@ const RIGI_SRC = {
   vistQ3tr:  { t: "Vista Energy – Conferencia de resultados del 3T 2026 (transcripción, 29-oct-2026): solicitud RIGI de Bandurria Norte", u: "https://www.fool.com/earnings/call-transcripts/2026/10/29/vista-energy-vist-q3-2026-earnings-call-transcript/" },
   vistFS3Q:  { t: "Vista Energy – Estados financieros al 30-sep-2026 (nota 2.5.1: solicitud RIGI en evaluación)", u: "https://www.vistaenergy.com/docs/vista-interimcondensedconsolidatedfinancialstatementsasof-september30-2026-mo0irc.pdf" },
   chuPAE:    { t: "Gobierno del Chubut – Anuncio de la inversión de US$ 1.200 M de PAE en Cerro Dragón y solicitud RIGI (1-oct-2026)", u: "https://noticias.chubut.gob.ar/notas/gobierno/5481/torres-encabezo-en-la-sede-de-la-ocde-el-anuncio-de-una-inversion-de-usd-1200-millones-de-pae-para-cerro-dragon.html" },
+  fqmRIGI:   { t: "First Quantum – Solicitud de adhesión al RIGI de Taca Taca (anuncio del 23-dic-2026, vía El Tribuno)", u: "https://www.eltribuno.com/mineria/2026-12-23-18-35-0-first-quantum-minerals-solicito-la-adhesion-al-rigi-del-proyecto-de-cobre-taca-taca" },
   portalRIGI:{ t: "Ministerio de Economía – Portal oficial del RIGI", u: "https://www.argentina.gob.ar/economia/rigi" }
 };
 
@@ -178,6 +179,9 @@ const RIGI = {
     total:2744, comp:2299, adh:"2025-05-19", min2a:1294, limite:"2029-06-30",
     cap:"53.000 t/año de carbonato de litio grado batería por extracción directa (DLE), con potencial de 60.000 t/año. Etapa 1 de jul-2024 a dic-2027; etapa 2 de 2026 a 2029; exportación de la planta de 25.000 t/año estimada para ene-2028. La Res. SM 89/2026 (27-oct-2026) sumó 7 posiciones de bienes de capital al listado importable con franquicia",
     verif:"bo_extracto", src:["bo735_25","sm89_26"] },
+  "mi-taca": { st:"presentado", vpu:"First Quantum Minerals (el anuncio no nombra el vehículo)", tipo:"Proyecto estratégico de exportación de largo plazo", total:5600,
+    cap:"Mina de cobre a cielo abierto en la Puna salteña, con oro y molibdeno: más de 290.000 t/año de cobre los primeros diez años y vida útil inicial de más de 35 años. La empresa estima hasta 4.000 puestos en construcción y unos 2.000 directos en operación. Solicitud anunciada el 23-dic-2026, sin resolución todavía",
+    verif:"empresa", src:["fqmRIGI"] },
   "mi-sdv": { st:"presentado", vpu:"Rio Tinto (Sal de Vida)", total:638, verif:"empresa", src:["rtQ2rigi"] },
   "mi-hualilan": { st:"presentado", vpu:"Challenger Gold (el comunicado no nombra el vehículo)",
     cap:"Oro-plata-zinc en Ullum (San Juan): lixiviación en pilas y luego flotación; primera producción comercial prevista para principios de 2029. Challenger informó a la ASX el 4-dic-2026 que pidió la adhesión al RIGI y que espera la confirmación en el primer semestre de 2027; el comunicado no informa el monto declarado ni la fecha exacta de presentación",

@@ -64,6 +64,7 @@ const GEN = {
   "ln-tgnn": { u:"MMm³/d", h:{v:28, per:"capacidad", s:"tgnSis", cap:true} },
   "ln-tgnco":{ u:"MMm³/d", h:{v:32, per:"capacidad", s:"tgnSis", cap:true} },
   "ln-dup":  { u:"bbl/d", h:{v:540000, per:"capacidad", s:"oldDup", cap:true} },
+  "ln-vmoc": { u:"bbl/d", h:{v:377000, per:"capacidad", s:"ypf20F25", cap:true}, n:"Capacidad de transporte, no producción. Alimenta al VMOS y a Oldelval: no se suma con ellos." },
   "ln-dupn": { u:"bbl/d", h:{v:0, per:"en obra", s:"oldProsp26"}, p:[[2027,220000]], s:"oldProsp26" },
   "ln-gsm":  { u:"MMm³/d", h:{v:0, per:"en proyecto", s:"bo873_26"}, p:[[2027,0],[2028,18],[2029,27]], s:"bo873_26", pt:{pae:null}, n:"Operación desde may-2028: ese año cuenta ocho meses." },
   // ---------- LITIO ----------

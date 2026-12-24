@@ -278,6 +278,12 @@ const TEC = {
     nums:[["Red total de TGS (todos sus gasoductos)","9.248 km","tgsTr"],["Plantas compresoras de TGS","32, con 772.100 HP instalados","tgsTr"]],
     nota:"TGS publica las cifras de su red completa; las de este gasoducto por separado se cargan cuando haya fuente oficial.",
     src:["tgsTr"] },
+  "ln-vmoc": { met:"Oleoducto de YPF que concentra el crudo del núcleo de Vaca Muerta y lo entrega en Allen a dos sistemas troncales: Oldelval y VMOS.",
+    proc:["Recepción del crudo tratado en Loma Campana","Oleoducto de ≈ 130 km hasta Allen (Río Negro)","Entrega a Oldelval: refinería La Plata o exportación por Puerto Rosales","Entrega al VMOS: exportación por Punta Colorada"],
+    prod:"Petróleo crudo Medanito",
+    nums:[["Longitud","≈ 130 km (Loma Campana – Allen)","vmocDic"],["Capacidad","377.000 bbl/d","ypf20F25"],["Ampliación prevista","Hasta 472.000 bbl/d","vmocDic"],["Aporte al VMOS","≈ 500.000 bbl/d, según el presidente de YPF; supera la capacidad actual del ducto","vmocDic"],["Bloques que conecta","Loma Campana, La Amarga Chica, Bandurria Sur y Aguada del Chañar","ypf20F25"]],
+    hitos:[["2T 2025","Empieza a operar"],["22-dic-2026","YPF anuncia la conexión con el VMOS en Allen"]],
+    src:["ypf20F25","vmocDic"] },
   "ln-dupn": { met:"Oleoducto troncal de crudo en 24 pulgadas que amplía el tramo norte del sistema de Oldelval, desde Puesto Hernández hasta Allen, donde empalma con Duplicar y con el VMOS.",
     proc:["Recepción de crudo en la cabecera Puesto Hernández","Oleoducto de 24\" por Auca Mahuida y Medanito","Unidad automática de medición en Allen","Transferencia al sistema troncal a Puerto Rosales y al VMOS"],
     prod:"Petróleo crudo Medanito",
@@ -368,8 +374,9 @@ const TEC = {
   "mi-taca": {
     met:"Pórfido de cobre-oro-molibdeno a cielo abierto en la Puna salteña (First Quantum).",
     proc:TEC_GEN["mi-cu"].proc, prod:"Concentrado de cobre; oro y molibdeno como subproductos",
-    nums:[["Producción (primeros 10 años)","291.000 t/año de cobre","tacaT"],["Inversión","US$ 5.250 M (antes US$ 3.600 M)","tacaT"],["Vida útil","35 años","tacaT"],["Inversión (informe técnico, dic-2025)","US$ 4.232 M iniciales para 40 Mt/año + US$ 1.019 M para ampliar a 60 Mt/año desde el año 5","fqmTaca"],["Costos","C1 US$ 0,97/lb los primeros 10 años y US$ 1,26/lb en la vida útil · AISC US$ 1,60/lb (oro a US$ 3.000/oz y molibdeno a US$ 18/lb como subproductos)","fqmTaca"],["VAN / TIR","VAN8 US$ 5.917 M · TIR 19,3% después de impuestos, con cobre a US$ 4,50/lb; repago en 9 años","fqmTaca"],["Oro y molibdeno","133.000 oz de oro por año los primeros 10 años; ≈ 3.000 t/año de molibdeno","fqmTaca"],["RIGI","La empresa prepara la solicitud; el plazo para adherir se extendió a jul-2027","fqmTaca"]],
-    src:["tacaT","fqmTaca"]
+    nums:[["Producción (primeros 10 años)","291.000 t/año de cobre","tacaT"],["Inversión","US$ 5.250 M (antes US$ 3.600 M)","tacaT"],["Vida útil","35 años","tacaT"],["Inversión (informe técnico, dic-2025)","US$ 4.232 M iniciales para 40 Mt/año + US$ 1.019 M para ampliar a 60 Mt/año desde el año 5","fqmTaca"],["Costos","C1 US$ 0,97/lb los primeros 10 años y US$ 1,26/lb en la vida útil · AISC US$ 1,60/lb (oro a US$ 3.000/oz y molibdeno a US$ 18/lb como subproductos)","fqmTaca"],["VAN / TIR","VAN8 US$ 5.917 M · TIR 19,3% después de impuestos, con cobre a US$ 4,50/lb; repago en 9 años","fqmTaca"],["Oro y molibdeno","133.000 oz de oro por año los primeros 10 años; ≈ 3.000 t/año de molibdeno","fqmTaca"],["RIGI","US$ 5.600 M declarados en la solicitud, como proyecto estratégico de exportación de largo plazo; sin resolución","fqmRIGI"]],
+    hitos:[["23-dic-2026","First Quantum anuncia la solicitud de adhesión al RIGI"]],
+    src:["tacaT","fqmTaca","fqmRIGI"]
   },
   "mi-psj": {
     met:"Yacimiento de cobre-oro en Uspallata, con flotación convencional.",

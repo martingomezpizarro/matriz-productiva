@@ -232,6 +232,8 @@ Object.assign(SRC, {
   sdvAkm23:{ t:"Allkem – Actualización de Sal de Vida (25-sep-2023): costos, recursos y reservas", u:"https://globenewswire.com/news-release/2023/09/25/2748301/0/en/Sal-de-Vida-Update-Delivers-Improved-Economics-Resource-and-Reserve.html" },
   rtQ3:    { t:"Rio Tinto – Revisión de operaciones del 3T 2026 (ASX, 14-oct-2026)", u:"https://announcements.asx.com.au/asxpdf/20261014/pdf/07591gbn3g6c6g.pdf" },
   eramH1:  { t:"Eramet – Resultados del 1S 2026 (29-jul-2026)", u:"https://www.eramet.com/en/news/ebitda-rebound-in-h1-2026-execution-of-the-funding-plan-underway-essential-for-the-group-in-h2/" },
+  ypf20F25:{ t:"YPF – Informe anual 2025 (SEC 20-F): oleoducto Vaca Muerta Oil Centro (VMOC)", u:"https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm" },
+  vmocDic: { t:"Shale24 – YPF conectó Vaca Muerta Centro con el VMOS en Allen (anuncio de YPF, 22-dic-2026)", u:"https://www.shale24.com/oil-gas/ypf-conecto-vaca-muerta-centro-vmos-allen-habilito-llenado-oleoducto-exportador-n2365" },
   fqmTaca: { t:"First Quantum – Informe técnico NI 43-101 de Taca Taca (19-feb-2026)", u:"https://www.globenewswire.com/news-release/2026/02/19/3241601/0/en/first-quantum-files-ni-43-101-technical-report-for-taca-taca.html" },
   aldePR25:{ t:"Aldebaran Resources – Comunicado de la PEA de Altar (30-oct-2025)", u:"https://wp-aldebaranresources-2023.s3.ca-central-1.amazonaws.com/media/2025/10/29162541/2025-Oct-30-PRESS-PEA-FINAL-R.pdf" },
   celASX26:{ t:"Challenger Gold – Prefactibilidad de Hualilán (ASX, 18-may-2026)", u:"https://announcements.asx.com.au/asxpdf/20260518/pdf/06zpms1stxbw15.pdf" },
