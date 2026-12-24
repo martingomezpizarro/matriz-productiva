@@ -100,7 +100,7 @@ function hitosRigi(r){
       let k = key;
       if(!k){
         k = "x-"+nom.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-        if(!EMP[k]) EMP[k] = { n:nom, tipo:`Controlante según SIACAM${orig?" · origen "+orig:""}`, t:[], w:null };
+        if(!EMP[k]) EMP[k] = { n:nom, tipo:`Controlante según ${o.ctrlS?"la empresa":"SIACAM"}${orig?" · origen "+orig:""}`, t:[], w:null };
       }
       return [k, pct!=null ? `Controlante ${String(pct).replace(".",",")}%` : "Controlante"];
     });
@@ -432,7 +432,7 @@ function stepAsset(d){
 }
 // Descripción en detalle (data/manual/descripciones.js): qué es, cómo funciona, historia y tiempos.
 const fuenteS = k => SRC[k] ? `<a class="fu" href="${SRC[k].u}" target="_blank" rel="noopener" title="${SRC[k].t.replace(/"/g,"&quot;")}">fuente</a>` : "";
-const descDe = a => (typeof DESC!=="undefined" && DESC[a.id]) || null;
+const descDe = a => (typeof DESC!=="undefined" && (DESC[a.id]||descAuto(a))) || null;
 function descBlock(a,T){
   const d=descDe(a), et=a.estOf&&ETAPA_EXP[a.estOf];
   const etapa = et ? `<p class="etapa"><b>${a.estOf}.</b> ${et}</p>` : "";

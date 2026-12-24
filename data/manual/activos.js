@@ -131,5 +131,9 @@ const LNS = [
 // Se aplica sólo mientras SIACAM siga listando a `si` (el accionista que ya salió); cuando la cartera se actualiza, deja de actuar.
 // ctrl: [nombre, %, origen, clave de EMP] · s: fuente del dato.
 const SIACAM_AJ = {
-  "mi-azules": { si:"Stellantis", s:"muxRT", ctrl:[["McEwen Inc.",46.3,"Canadá","mcewen"],["Rio Tinto (vía Nuton)",35.4,"Reino Unido - Australia","riotinto"],["Otros",18.3,"",null]] }
+  "mi-azules": { si:"Stellantis", s:"muxRT", ctrl:[["McEwen Inc.",46.3,"Canadá","mcewen"],["Rio Tinto (vía Nuton)",35.4,"Reino Unido - Australia","riotinto"],["Otros",18.3,"",null]] },
+  "mi-manantial-espejo-cose": { si:"Pan American", s:"cerrQ3f", ctrl:[["Cerrado Gold",100,"Canadá","cerrado"]] },
+  "mi-don-julio": { si:"South32", s:"e_sabDJ", ctrl:[["Sable Resources Ltd.",100,"Canadá",null]] },
+  "mi-la-manchuria": { si:"Fomicruz", s:"e_as80", ctrl:[["Astra Exploration",80,"Canadá",null],["Patagonia Gold",20,"Canadá",null]] },
+  "mi-el-pantano": { si:"Deseado Dorado", s:"e_oroJul", ctrl:[["Orosur Mining Inc.",100,"Canadá",null]] }
 };
