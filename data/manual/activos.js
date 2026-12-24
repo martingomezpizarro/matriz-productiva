@@ -133,6 +133,9 @@ const LNS = [
 const SIACAM_AJ = {
   "mi-azules": { si:"Stellantis", s:"muxRT", ctrl:[["McEwen Inc.",46.3,"Canadá","mcewen"],["Rio Tinto (vía Nuton)",35.4,"Reino Unido - Australia","riotinto"],["Otros",18.3,"",null]] },
   "mi-manantial-espejo-cose": { si:"Pan American", s:"cerrQ3f", ctrl:[["Cerrado Gold",100,"Canadá","cerrado"]] },
+  "mi-don-sixto": { si:"Pan American", s:"f_dsUno", ctrl:[["Patagonia Gold",100,"Canadá",null]] },
+  "mi-jaguelito": { si:"Corporación América", s:"f_jaTsj", ctrl:[["Shandong Gold (concesión de la provincia)",null,"China","shandong"]] },
+  "mi-las-flechas-northern-properties": { si:"Pan American", s:"f_paas", ctrl:[["BHP (vía Vicuña Corp.)",50,"Australia","bhp"],["Lundin Mining (vía Vicuña Corp.)",50,"Canadá","lundin"]] },
   "mi-don-julio": { si:"South32", s:"e_sabDJ", ctrl:[["Sable Resources Ltd.",100,"Canadá",null]] },
   "mi-la-manchuria": { si:"Fomicruz", s:"e_as80", ctrl:[["Astra Exploration",80,"Canadá",null],["Patagonia Gold",20,"Canadá",null]] },
   "mi-el-pantano": { si:"Deseado Dorado", s:"e_oroJul", ctrl:[["Orosur Mining Inc.",100,"Canadá",null]] }
