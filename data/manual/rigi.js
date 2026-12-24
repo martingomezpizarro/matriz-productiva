@@ -25,7 +25,7 @@
 // ============================================================
 
 const RIGI_META = {
-  actualizado: "2026-12-23",
+  actualizado: "2026-12-24",
   nota: "Montos de las resoluciones del Boletín Oficial. Cuando la resolución informa activos computables y total, se muestran ambos.",
   portal: "https://www.argentina.gob.ar/economia/rigi"
 };
@@ -64,6 +64,7 @@ const RIGI_SRC = {
   bo1976_26: { t: "Boletín Oficial – Res. ME 1976/2026 y 1977/2026 (proyecto NGL de TGS: Midstream de Gas del Sur y Procesadora de Gas del Sur), 13-nov-2026", u: BO("2026-11-13", 350287) },
   bo1848_26: { t: "Boletín Oficial – Res. ME 1848/2026 (planta de vehículos electrificados de Toyota en Zárate), 22-oct-2026", u: BO("2026-10-22", 349428) },
   bo2027_26: { t: "Boletín Oficial – Res. ME 2027/2026 (Argentina LNG: MIDCO ARLNG I S.A. y UPCO ARLNG I S.A.), 26-nov-2026", u: BO("2026-11-26", 350818) },
+  bo2201_26: { t: "Boletín Oficial – Res. ME 2201/2026 (Loma Jarillosa Este y Puesto Silva Oeste: GeoPark con Gas y Petróleo del Neuquén), 23-dic-2026", u: BO("2026-12-23") },
   bo1983_26: { t: "Boletín Oficial – Res. ME 1983/2026 (Parque Eólico La Rinconada, Vientos La Rinconada S.A.U.), 16-nov-2026", u: BO("2026-11-16") },
   sm107_26:  { t: "Boletín Oficial – Res. Secretaría de Minería 107/2026 (Vicuña: nuevo listado de mercaderías importables con la franquicia del RIGI), 16-dic-2026", u: BO("2026-12-16") },
   sm89_26:   { t: "Boletín Oficial – Res. Secretaría de Minería 89/2026 (Rincón: nuevo listado de mercaderías importables con la franquicia del RIGI), 27-oct-2026", u: BO("2026-10-27") },
@@ -137,9 +138,10 @@ const RIGI = {
   "og-naramb": { st:"presentado", vpu:"YPF S.A. (operador, 50%) con Compañía de Desarrollo No Convencional S.R.L. (50%, Chevron)", total:11688,
     cap:"Petróleo no convencional con gas asociado en el área Narambuena, norte de Vaca Muerta: ≈ 606 pozos en la vida del proyecto (21 años), meseta de ≈ 80.000 bbl/d de petróleo y ≈ 3 MMm³/d de gas entre 2035 y 2045, y exportaciones por ≈ US$ 33.000 M entre 2027 y 2059. Segundo RIGI del «Hub Norte» de YPF; solicitud presentada el 24-nov-2026, sin resolución todavía",
     verif:"empresa", src:["ypfNaramb"] },
-  "og-gprk": { st:"en_evaluacion", vpu:"GeoPark con Gas y Petróleo del Neuquén (VPU que integra los dos bloques)",
-    cap:"Desarrollo integrado de Loma Jarillosa Este y Puesto Silva Oeste (petróleo no convencional): inversión de más de US$ 1.000 M para pasar de ≈ 1.500 a ≈ 20.000 bbl/d en tres años, según GeoPark. Solicitud presentada en may-2026; el Comité Evaluador la aprobó (anuncio del Ministerio de Economía del 1-dic-2026) y el Gobierno del Neuquén informó una inversión de US$ 1.068 M, pico de 20.000 bbl/d, 680 puestos en construcción y exportaciones por más de US$ 400 M anuales. Al 21-dic-2026 la resolución todavía no salió en el Boletín Oficial (los montos se cargarán con ella)",
-    verif:"empresa", src:["gprkRIGI","nqnGprk"] },
+  "og-gprk": { st:"aprobado", res:"2201/2026", bo:"2026-12-23", vpu:"Unión transitoria de GeoPark con Gas y Petróleo del Neuquén", tipo:"Proyecto estratégico de exportación de largo plazo",
+    total:1068, adh:"2026-11-26", min2a:457.1, limite:"2030-12-31",
+    cap:"Desarrollo conjunto de Loma Jarillosa Este y Puesto Silva Oeste (49,02 km² en Añelo): 52 pozos horizontales en 12 plataformas, planta central de procesamiento en Puesto Silva Oeste de 20.000 bbl/d de crudo y ≈ 25 km de interconexión entre los bloques. Producción total proyectada de 49,9 millones de barriles equivalentes, con 96,8% del crudo exportado (US$ 3.165,8 M acumulados). Inversión mínima exigida: US$ 600 M hasta el 31-dic-2030; compromiso de los dos primeros años: US$ 182 M y US$ 275,1 M. Al menos 20% del monto para proveedores destinado a proveedores locales. Solicitud de may-2026; Comité Evaluador, 1-dic-2026",
+    verif:"bo_extracto", src:["bo2201_26","gprkRIGI","nqnGprk"] },
 
   "og-lllo": { st:"presentado", vpu:"YPF S.A. (100%)", total:25000,
     cap:"LLL Oil: desarrollo de petróleo no convencional en 6 bloques de Vaca Muerta, con más de 1.150 pozos y US$ 25.000 M en 15 años. Meseta desde 2032 de ≈ 240.000 bbl/d de petróleo y ≈ 10 MMm³/d de gas, con exportación por el VMOS. YPF anunció la solicitud el 15-may-2026, sin resolución todavía",
