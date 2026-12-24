@@ -491,7 +491,7 @@ AREAS = {  # nombre normalizado del área en Capítulo IV -> id del activo en el
 OPERADORES = {  # inicio del nombre normalizado de la empresa -> clave de empresas.js
     "ypf": "ypf", "pan american": "pae", "pluspetrol": "pluspetrol", "vista": "vista", "shell": "shell",
     "chevron": "chevron", "tecpetrol": "tecpetrol", "pampa": "pampa", "total austral": "total",
-    "totalenergies": "total",
+    "totalenergies": "total", "geopark": "geopark",
 }
 NOMBRE_OP = {"pecom": "PECOM", "phoenix": "Phoenix Global Resources", "capex": "Capex", "cgc": "CGC",
              "compania general de combustibles": "CGC", "president": "President Petroleum",
@@ -509,14 +509,20 @@ def nombre_operador(emp):
     return None, corto
 
 
-def paso_energia(E: Estado):
+CAPIV = {}  # el archivo del año se baja una sola vez por corrida (lo usan energia y consorcios)
+
+
+def capitulo_iv():
+    """Capítulo IV del año, último mes completo y totales por mes."""
+    if CAPIV:
+        return CAPIV
     pk = get(ENERGIA, params={"id": "produccion-de-petroleo-y-gas-por-pozo"}, timeout=60).json()["result"]
     anio = HOY.year if HOY.month > 2 else HOY.year - 1  # en ene/feb todavía se completa el año anterior
     res = next(r for r in pk["resources"] if str(anio) in (r.get("name") or "") and "ddjj" not in norm(r.get("name"))
                and (r.get("format") or "").lower() == "csv")
     df = pd.read_csv(io.BytesIO(get(res["url"], timeout=900).content), low_memory=False)
     df.columns = [c.strip().lower() for c in df.columns]
-    need = {"mes", "prod_pet", "prod_gas", "empresa", "areapermisoconcesion", "provincia", "tipo_de_recurso"}
+    need = {"mes", "prod_pet", "prod_gas", "empresa", "areapermisoconcesion", "idareapermisoconcesion", "provincia", "tipo_de_recurso"}
     if need - set(df.columns):
         raise ValueError(f"Capítulo IV cambió de formato; faltan {need - set(df.columns)}")
     for c in ("prod_pet", "prod_gas"):
@@ -529,6 +535,68 @@ def paso_energia(E: Estado):
     ult = meses[-1]
     while len(meses) > 1 and bbl[ult] < 0.9 * bbl[meses[meses.index(ult) - 1]]:
         ult = meses[meses.index(ult) - 1]
+    CAPIV.update(df=df, anio=anio, res=res, tot=tot, dias=dias, bbl=bbl, meses=meses, ult=ult)
+    return CAPIV
+
+
+# Razón social (inicio, normalizada) -> clave de empresas.js. Las sociedades vehículo van con su dueña.
+SOCIAS = {**OPERADORES, "vaca muerta inversiones": "ypf", "compania de hidrocarburo no convencional": "chevron",
+          "compania de desarrollo no convencional": "chevron", "wintershall": "harbour", "pbbpolisur": "dow"}
+
+
+def armar_consorcios(prod, cons, anio, mes):
+    """prod: filas del mes (idareapermisoconcesion, areapermisoconcesion, empresa, prod_pet, prod_gas).
+    cons: «Conformación de consorcios (Listado Oficial)», que es histórico: vale la última asignación
+    de cada área anterior al fin del mes. Devuelve (áreas, avisos)."""
+    d = calendar.monthrange(anio, mes)[1]
+    corte = f"{anio}-{mes:02d}-{d}"
+    cons = cons.dropna(subset=["codigodesesco", "fechaasignacion"]).copy()
+    cons["c"] = cons["codigodesesco"].astype(str).str.strip()
+    cons["f"] = cons["fechaasignacion"].astype(str).str[:10]
+    cons = cons[cons["f"] <= corte]
+    clave = lambda e: next((v for p, v in SOCIAS.items() if norm(e).startswith(p)), None)
+    areas, avisos = [], []
+    for c, g in prod.groupby("idareapermisoconcesion"):
+        pet, gas = g["prod_pet"].sum(), g["prod_gas"].sum()
+        if pet + gas <= 0:
+            continue
+        ops = g.groupby("empresa")["prod_pet"].sum() + g.groupby("empresa")["prod_gas"].sum()
+        op = str(ops.idxmax()).strip()
+        n = re.sub(r"\s+", " ", str(g["areapermisoconcesion"].iloc[0])).strip()
+        h = cons[cons["c"] == str(c).strip()]
+        h = h[h["f"] == h["f"].max()] if len(h) else h
+        ps = [[clave(e), str(e).strip(), round(float(x), 2)] for e, x in zip(h["empresa"], h["participacion"]) if pd.notna(x)]
+        if abs(sum(x[2] for x in ps) - 100) > 0.5:
+            avisos.append(n)
+        k, corto = nombre_operador(op)
+        areas.append({"c": str(c).strip(), "n": n, "op": k, "opn": corto or op, "pet": round(pet * BBL / d), "gas": round(gas / 1000 / d, 3),
+                      "f": h["f"].max() if len(h) else None, "p": sorted(ps, key=lambda x: -x[2])})
+    return sorted(areas, key=lambda x: (-x["pet"], -x["gas"])), avisos
+
+
+def escribir_consorcios(areas, anio, mes):
+    escribir_js(AUTO / "consorcios.js", "CONS", {"mes": f"{anio}-{mes:02d}", "areas": areas},
+                "// GENERADO por scripts/actualizar.py (paso consorcios). Todas las áreas con producción en el mes, según Capítulo IV,\n"
+                "// con su operadora y las participaciones del registro de consorcios de la Secretaría de Energía.\n"
+                "// pet bbl/d · gas MMm³/d · f fecha de la última asignación · p [clave de EMP, razón social, %].\n"
+                "// Las correcciones al registro van en data/manual/participaciones.js, no acá.")
+
+
+def paso_consorcios(E: Estado):
+    pk = get(ENERGIA, params={"id": "registro-de-empresas-de-hidrocarburos-del-upstream"}, timeout=60).json()["result"]
+    res = next(r for r in pk["resources"] if "conformacion de consorcios" in norm(r.get("name")))
+    cons = pd.read_csv(io.BytesIO(get(res["url"]).content))
+    V = capitulo_iv()
+    areas, avisos = armar_consorcios(V["df"][V["df"]["mes"] == V["ult"]], cons, V["anio"], V["ult"])
+    if len(areas) < 100:
+        raise ValueError(f"sólo {len(areas)} áreas con producción")
+    escribir_consorcios(areas, V["anio"], V["ult"])
+    return f"{V['anio']}-{V['ult']:02d}: {len(areas)} áreas" + (f"; sin participación completa: {', '.join(avisos[:8])}" if avisos else "")
+
+
+def paso_energia(E: Estado):
+    V = capitulo_iv()
+    df, anio, res, tot, dias, bbl, meses, ult = (V[k] for k in ("df", "anio", "res", "tot", "dias", "bbl", "meses", "ult"))
     m = df[df["mes"] == ult]
     d = calendar.monthrange(anio, ult)[1]
     pet = lambda x: round(x * BBL / d)
@@ -825,7 +893,7 @@ PASOS = {
     "comercio": ("nube", paso_comercio), "emae": ("nube", paso_emae), "faena": ("nube", paso_faena),
     "provincias": ("nube", paso_provincias), "agricola": ("nube", paso_agricola),
     "actividad": ("nube", paso_actividad), "metales": ("nube", paso_metales),
-    "energia": ("energia", paso_energia),
+    "energia": ("energia", paso_energia), "consorcios": ("energia", paso_consorcios),
 }
 
 

@@ -798,24 +798,43 @@ function mkBlock(k){
     ${m.mg!=null?f("Margen EBITDA",`${m.mg}%`):""}
   </div></div>`;
 }
-// De lo operado (100% del área) a la parte de la empresa, con las áreas que opera otra (data/manual/participaciones.js)
-function netoBlock(k){
-  const X=typeof PARTIC!=="undefined"&&PARTIC[k]; if(!X) return "";
-  const A=typeof PAREA!=="undefined"?PAREA.areas:{}, pc=v=>v.toLocaleString("es-AR",{maximumFractionDigits:2})+"%";
-  const q=r=>r.id?(A[r.id]?A[r.id].pet:null):r.pet, ord=l=>[...l].filter(r=>q(r)!=null).sort((a,b)=>q(b)*b.part-q(a)*a.part);
-  const op=ord(X.op), no=ord(X.no), g=l=>l.reduce((s,r)=>s+q(r),0), net=l=>l.reduce((s,r)=>s+q(r)*r.part/100,0), n0=v=>fmtN(Math.round(v));
-  const tr=r=>{ const m=r.id&&(A[r.id].pmes||A[r.id].mes)!==X.mes?ymTxt(A[r.id].pmes||A[r.id].mes):"", sm=[r.o?"opera "+r.o:"",r.n2||"",m].filter(Boolean).join(" · ");
-    return `<tr><td>${r.id?`<a href="#" data-cmap="${r.id}">${r.n}</a>`:r.n}${sm?`<small>${sm}</small>`:""}</td><td>${n0(q(r))}</td><td>${pc(r.part)}</td><td><b>${n0(q(r)*r.part/100)}</b></td></tr>`; };
-  const gr=(t,l)=>`<tr class="g"><th scope="rowgroup">${t}</th><th>${n0(g(l))}</th><th></th><th>${n0(net(l))}</th></tr>${l.map(tr).join("")}`;
-  const tot=typeof PAREA!=="undefined"&&PAREA.mes===X.mes&&PAREA.ops[k], falta=tot?tot-g(op):0;
-  return `<div class="proyblock"><div class="evhead"><p class="eyebrow">De lo que opera a lo que es suyo · petróleo, ${ymTxt(X.mes)}</p>${infoB("La Secretaría de Energía anota <b>todo</b> el petróleo de un área a nombre de quien la opera, aunque tenga socios. La empresa informa sólo <b>su parte</b>, e incluye la que tiene en áreas que operan otras. Por eso las dos cifras no coinciden.<br><br>«Su parte» es una cuenta propia: producción del área × participación.")}</div>
-    <div class="vtabw"><table class="vtab neto"><thead><tr><th>Área</th><th>Total<br>bbl/d</th><th>Su %</th><th>Su parte<br>bbl/d</th></tr></thead>
-      <tbody>${gr("Las opera "+EMP[k].n,op)}${gr("Las opera otra empresa",no)}</tbody>
-      <tfoot><tr><th scope="row" colspan="3">Su parte en estas áreas</th><td><b>${n0(net(op)+net(no))}</b></td></tr></tfoot></table></div>
-    ${falta>0?`<p class="note" style="margin:0">Faltan ${n0(falta)} bbl/d que también opera, en áreas menores y convencionales sin detalle publicado.</p>`:""}
-    ${X.sin.length?`<details><summary>Otras ${X.sin.length} áreas donde tiene parte y opera otra empresa</summary><ul class="proy">${X.sin.map(([n,p,o])=>`<li><b>${n}</b>: ${p}. Opera ${o}.</li>`).join("")}</ul><p class="note" style="margin:6px 0 0">Participaciones al 31-12-2025. Las fuentes usadas no traen su petróleo de octubre; varias son sobre todo de gas.</p></details>`:""}
-    ${srcRow(X.s)}</div>`;
+// De lo operado (100% del área) a la parte de la empresa, con las áreas que opera otra.
+// Datos: CONS (data/auto/consorcios.js) con las correcciones de data/manual/participaciones.js
+const NETO={ q:null };
+function netoFilas(k){
+  if(typeof CONS==="undefined") return [];
+  return CONS.areas.map(a=>{ const F=(typeof PARTIC_FIX!=="undefined"&&PARTIC_FIX[a.c])||{};
+    let part=F.p&&k in F.p?F.p[k]:a.p.filter(x=>x[0]===k&&!(F.sale&&F.sale.test(x[1]))).reduce((s,x)=>s+x[2],0);
+    return {...a, part, mio:a.op===k, nt:F.n&&F.n[k], s:F.p&&k in F.p?F.s:null}; }).filter(r=>r.part>0||r.mio);
 }
+const areaTit = n => { const R=/^(i{1,3}|iv|vi{0,3}|rn|lp|cnq|cn|a)$/i, m=/^(de|del|la|las|el|los|y)$/i;
+  return n.toLowerCase().split(/(\s+|-|\/)/).map((w,i)=>R.test(w)&&!(w==="a"&&i===0)?w.toUpperCase():i&&m.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join("").replace(/\bPaso De\b/,"Paso de"); };
+function netoTabla(k){
+  const X=netoFilas(k), n2=v=>v.toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}), pc=v=>v.toLocaleString("es-AR",{maximumFractionDigits:2})+"%";
+  const net=(l,q)=>l.reduce((s,r)=>s+r[q]*r.part/100,0), q=NETO.q||(net(X,"pet")>=net(X,"gas")*5886?"pet":"gas"), nn=q==="pet"?v=>fmtN(Math.round(v)):n2;
+  const U=q==="pet"?"bbl/d":"MMm³/d", min=q==="pet"?0.5:0.005, L=X.filter(r=>r[q]>=min).sort((a,b)=>b[q]*b.part-a[q]*a.part), op=L.filter(r=>r.mio), no=L.filter(r=>!r.mio), g=l=>l.reduce((s,r)=>s+r[q],0);
+  const V=(typeof PARTIC_VENTA!=="undefined"&&PARTIC_VENTA[k])||[], M=typeof PARTIC_MAPA!=="undefined"?PARTIC_MAPA:{};
+  const tr=r=>{ const id=M[r.c]&&byId[M[r.c]]?M[r.c]:null, sm=[r.mio?"":"opera "+(r.op?EMP[r.op].n.replace(/ \(.*\)$/,""):areaTit(r.opn)),V.includes(r.c)?"en venta":"",r.nt||""].filter(Boolean).join(" · ");
+    return `<tr><td>${id?`<a href="#" data-cmap="${id}">${areaTit(r.n)}</a>`:areaTit(r.n)}${sm?`<small>${sm}</small>`:""}</td><td>${nn(r[q])}</td><td>${pc(r.part)}</td><td><b>${nn(r[q]*r.part/100)}</b></td></tr>`; };
+  // las chicas (menos del 1,5% de la suma) van plegadas
+  const T=net(L,q), gr=(t,l,id)=>{ if(!l.length) return ""; const a=l.filter((r,i)=>i<3||r[q]*r.part/100>=T*.015), b=l.filter(r=>!a.includes(r)), ab=NETO.ab===id;
+    return `<tr class="g"><th scope="rowgroup">${t}</th><th>${nn(g(l))}</th><th></th><th>${nn(net(l,q))}</th></tr>${(ab||b.length<2?l:a).map(tr).join("")}${b.length>1?`<tr class="mas"><td><button type="button" class="lnk" data-nab="${ab?"":id}">${ab?"Ver menos":`Otras ${b.length} áreas`}</button></td>${ab?"<td></td><td></td><td></td>":`<td>${nn(g(b))}</td><td></td><td>${nn(net(b,q))}</td>`}</tr>`:""}`; };
+  const chip=(v,t)=>`<button type="button" data-nq="${v}" aria-pressed="${q===v}">${t}</button>`, ss=[...new Set(["consReg",...L.map(r=>r.s).filter(Boolean)])].filter(x=>SRC[x]);
+  return `<div class="evctl"><div class="seg" role="group" aria-label="Producto">${chip("pet","Petróleo")}${chip("gas","Gas")}</div></div>
+    <div class="vtabw"><table class="vtab neto"><thead><tr><th>Área</th><th>Total<br>${U}</th><th>Su %</th><th>Su parte<br>${U}</th></tr></thead>
+      <tbody>${gr("Las opera "+EMP[k].n.replace(/ \(.*\)$/,""),op,"op")}${gr("Las opera otra empresa",no,"no")}</tbody>
+      <tfoot><tr><th scope="row" colspan="3">Su parte en total</th><td><b>${nn(T)}</b></td></tr></tfoot></table></div>
+    ${srcRow(ss)}`;
+}
+function netoBlock(k){
+  if(!netoFilas(k).some(r=>r.part>0)) return "";
+  NETO.q=null; NETO.ab=null;
+  return `<div class="proyblock"><div class="evhead"><p class="eyebrow">De lo que opera a lo que es suyo · ${ymTxt(CONS.mes)}</p>${infoB("La Secretaría de Energía anota <b>toda</b> la producción de un área a nombre de quien la opera, aunque tenga socios. La empresa informa sólo <b>su parte</b>, e incluye la que tiene en áreas que operan otras. Por eso las dos cifras no coinciden.<br><br>«Su parte» es una cuenta propia: producción del área × participación del registro oficial de consorcios, corregida donde la empresa informa un cambio más nuevo.")}</div>
+    <div id="neto" data-k="${k}">${netoTabla(k)}</div></div>`;
+}
+document.addEventListener("click",ev=>{ const b=ev.target.closest("[data-nq],[data-nab]"), e=b&&b.closest("#neto"); if(!e) return;
+  if(b.dataset.nq){ NETO.q=b.dataset.nq; NETO.ab=null; } else NETO.ab=b.dataset.nab||null;
+  e.innerHTML=netoTabla(e.dataset.k); e.querySelectorAll("[data-cmap]").forEach(x=>x.onclick=v=>{ v.preventDefault(); setView("map"); select(x.dataset.cmap); }); });
 const coSec=(n,t,sub)=>`<div class="cosec"><span class="cosec-n">${n}</span><h3>${t}</h3>${infoB(sub)}</div>`;
 function openProfile(k, opt){
   st.coSel=k; if(st.view!=="co") setView("co");

@@ -1,36 +1,31 @@
 // ============================================================
-// PARTICIPACIONES POR ÁREA: qué parte de cada área es de la empresa, la opere o no.
-// Sirve para pasar de lo «operado al 100%» (Capítulo IV) a lo «neto» (lo que informa la empresa), y para ver
-// las áreas donde tiene parte pero que el Capítulo IV anota a nombre de otra operadora.
-//
-//   op / no: áreas que opera la empresa / que opera otra
-//   id   id del mapa: la producción sale de PAREA.areas (no repetirla acá)
-//   pet  bbl/d al 100% cuando el área no está en el mapa; es del mes PARTIC[k].mes
-//   part % de la empresa · o operadora · n aclaración
-// Al actualizar PAREA (produccion-areas.js) hay que actualizar también los «pet» de acá y «mes».
-// Los % salen de la nota 30 de los estados contables anuales; revisar cada marzo y ante compras o ventas.
+// CORRECCIONES AL REGISTRO DE CONSORCIOS (data/auto/consorcios.js).
+// El registro de la Secretaría de Energía trae las participaciones de todas las áreas, pero algunas compras y
+// ventas tardan en figurar. Acá va sólo lo que está mal o atrasado, con la fuente que lo muestra.
+//   código del área en Capítulo IV → { p:{ clave de EMP: % } (pisa o agrega), sale:/razón social que ya no está/, n aclaración, s fuente }
+// Revisar cuando cambia el registro: si ya trae el dato nuevo, borrar la corrección.
 // ============================================================
 Object.assign(SRC, {
+  consReg:{ t:"Secretaría de Energía – Producción por pozo (Capítulo IV) y Conformación de consorcios, listado oficial (descarga del 24-dic-2026)", u:"http://datos.energia.gob.ar/dataset/registro-de-empresas-de-hidrocarburos-del-upstream" },
   ypfEF25:{ t:"YPF – Estados financieros al 31-12-2025, nota 30: uniones transitorias y consorcios, con participación y operador", u:"https://inversores.ypf.com/documents/asamblea-accionistas/2026/Asamblea30-04-2026-EEFFdeYPFSAal31-12-2025.pdf" },
-  ypfIP3T:{ t:"YPF – Presentación a inversores del 3T 2026: producción neta y participación por bloque", u:"https://investors.ypf.com/documents/presentaciones/YPF%20-%20Investor%20Presentation%203Q26.pdf" }
+  ypfIP3T:{ t:"YPF – Presentación a inversores del 3T 2026: producción neta y participación por bloque", u:"https://investors.ypf.com/documents/presentaciones/YPF%20-%20Investor%20Presentation%203Q26.pdf" },
+  ypfEF3T:{ t:"YPF – Estados financieros al 30-9-2026 (SEC 6-K): compras y ventas de áreas", u:"https://www.sec.gov/Archives/edgar/data/904851/000119312526447423/d141724d6k.htm" },
+  vistaLAC:{ t:"Vista – Resultados del 1T 2026: producción neta por área (50% de La Amarga Chica)", u:"https://www.bmv.com.mx/docs-pub/eventemi/eventemi_1553171_1.pdf" },
+  vistaEq:{ t:"Vista – Compra de los activos de Equinor: 25,1% de Bandurria Sur y 35% de Bajo del Toro (SEC 6-K)", u:"https://quantisnow.com/insight/sec-form-6-k-filed-by-vista-energy-sab-de-cv-6368885" }
 });
-const PARTIC = {
-  ypf:{ mes:"2026-10", s:["paOct","ypfEF25","ypfIP3T"],
-    op:[
-      { n:"Loma Campana", id:"og-lc", part:50 },
-      { n:"La Amarga Chica", id:"og-lac", part:50 },
-      { n:"Bandurria Sur", id:"og-bs", part:44.9 },
-      { n:"La Angostura Sur I y II", id:"og-lllo", part:100 },
-      { n:"Aguada del Chañar", pet:16718, part:51, n2:"en venta" },
-      { n:"Bajo del Toro Norte", id:"og-bdt", part:65 },
-      { n:"Narambuena", id:"og-naramb", part:50 }
-    ],
-    no:[
-      { n:"La Calera", pet:32763, part:50, o:"Pluspetrol" },
-      { n:"Lindero Atravesado", pet:15152, part:37.5, o:"Pan American Energy" },
-      { n:"Bajada de Añelo", pet:8452, part:50, o:"Shell" }
-    ],
-    // con participación pero sin producción de petróleo publicada para el mes
-    sin:[["Aguada Pichana Oeste y Aguada de Castro","40%","Pan American Energy"],["Aguada Pichana Este","16,9% en Vaca Muerta y 27,27% en el resto","TotalEnergies"],["San Roque","34,11%","TotalEnergies"],["Sierra Chata","54,45%","Pampa Energía"],["Magallanes","50%","ENAP Sipetrol"],["CAM-2/A Sur","50%","ENAP Sipetrol"],["Aguaragüe","53%","Tecpetrol"],["Ramos","42%","Tecpetrol"],["Acambuco","22,5%","Pan American Energy"],["CNQ 7/A","50%, en venta","Pluspetrol"]]
-  }
+const PARTIC_FIX = {
+  LAC:  { p:{vista:50}, sale:/petronas/i, s:"vistaLAC" },
+  BTN:  { p:{ypf:65,vista:35}, sale:/equinor/i, s:"vistaEq" },
+  BDTO: { p:{ypf:65,vista:35}, sale:/equinor/i, s:"vistaEq" },
+  SICH: { p:{ypf:54.45}, sale:/mobil/i, s:"ypfEF25" },
+  LAES: { p:{ypf:25,pluspetrol:20}, s:"ypfEF3T" },
+  RLCZ: { p:{ypf:25,pluspetrol:20}, s:"ypfEF3T" },
+  // En estas dos el % cambia según la formación: se pondera por el gas de cada una (3T 2026)
+  RDM:  { p:{ypf:97.5,pampa:2.5}, n:{ypf:"100% en Vaca Muerta; 50% en el resto",pampa:"50%, sólo fuera de Vaca Muerta"}, s:"ypfIP3T" },
+  APE:  { p:{ypf:18.1}, n:{ypf:"16,9% en Vaca Muerta; 27,27% en el resto"}, s:"ypfEF25" },
+  DIA:  { sale:/ypf/i }   // la opera CAPSA; el registro la da 100% a YPF, que no la informa entre sus áreas
 };
+// Áreas en venta, todavía a nombre de la empresa
+const PARTIC_VENTA = { ypf:["AGUH","CHAS","CEME","PHE","CSN","JCPA","ODO","PUPI"] };
+// Área del registro → activo del mapa
+const PARTIC_MAPA = { LCAM:"og-lc", LAC:"og-lac", BNDS:"og-bs", BAPO:"og-bdpo", FOR:"og-fp", APE:"og-ape", LDL:"og-lll", ANG:"og-cd", CRRD:"og-cd", BCLI:"og-bdc", RDA:"og-rda", LAS1:"og-lllo", LAS2:"og-lllo", BTN:"og-bdt", BDTO:"og-bdt", NRBN:"og-naramb", LTE2:"og-ltoldos", LOJE:"og-gprk" };
