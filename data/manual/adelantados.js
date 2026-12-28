@@ -32,7 +32,7 @@
 //   { k:"crushing", g:"ag", n:"Molienda de soja", u:"miles de t", org:"CIARA-CEC",
 //     d:{ "2026-11":{ v:3500, ia:5.2, s:"ciara_nov26", f:"2026-12-05" } } }
 // ============================================================
-const ADEL_META = { actualizado: "2026-12-24" };
+const ADEL_META = { actualizado: "2026-12-28" };
 
 const ADEL_SRC = {
   fiel_ipi_nov26:   { t:"FIEL – Índice de Producción Industrial, noviembre de 2026 (parte de prensa Nº 1095, dato preliminar)", u:"https://fiel.org/publicaciones/PartesDePrensa//PTE_PRENSA_1797441449723.pdf" },
@@ -53,12 +53,13 @@ const ADEL_SRC = {
   bcra_imm_nov26:   { t:"BCRA – Informe Monetario Mensual, noviembre de 2026 (préstamos en pesos al sector privado, variación real s.e.)", u:"https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/informe-monetario-mensual-2026-11.pdf" },
   abc_faena_nov26:  { t:"Consorcio de Exportadores de Carnes Argentinas (ABC) – faena vacuna de noviembre de 2026, vía Infobae", u:"https://www.infobae.com/revista-chacra/2026/12/12/la-faena-vacuna-ante-una-senal-de-recuperacion-o-una-oferta-que-sigue-ajustandose/" },
   ciara_oct26:      { t:"CIARA-CEC – Monitor Agroindustrial de noviembre de 2026 (molienda de octubre), vía Infobae", u:"https://www.infobae.com/revista-chacra/2026/12/09/la-agroindustria-exportadora-rompe-records-maiz-trigo-y-girasol-impulsaron-un-octubre-historico/" },
+  se_petro_nov26:   { t:"Secretaría de Energía – producción de petróleo de noviembre de 2026, vía Infobae (25-dic-2026)", u:"https://www.infobae.com/economia/2026/12/25/produce-casi-el-doble-en-tres-anos-la-argentina-volvio-a-romper-un-record-mensual-de-produccion-de-petroleo-en-noviembre/" },
   afcp_nov26:       { t:"AFCP – Despachos de cemento de noviembre de 2026 (informe provisorio), vía eduardogerman.com", u:"https://eduardogerman.com/2026/12/03/despacho-cemento-noviembre-2026-afcp/" },
 };
 
 const ADEL = [
   { k: "emae",     d: {} },
-  { k: "petroleo", d: { "2026-09": { ia:15.6, s:"indec_ipimin_sep26", f:"2026-11-06" }, "2026-10": { ia:13.8, s:"indec_ipimin_oct26", f:"2026-12-09" } } },
+  { k: "petroleo", d: { "2026-09": { ia:15.6, s:"indec_ipimin_sep26", f:"2026-11-06" }, "2026-10": { ia:13.8, s:"indec_ipimin_oct26", f:"2026-12-09" }, "2026-11": { v:977.4, ia:13.8, s:"se_petro_nov26", f:"2026-12-25" } } },
   { k: "gas", d: { "2026-10": { v:4210.0, ia:9.5, s:"indec_ipimin_oct26", f:"2026-12-09" } } },
   { k: "nafta",    d: {} },
   { k: "gasoil",   d: {} },
