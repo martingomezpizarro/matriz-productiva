@@ -25,7 +25,7 @@
 // ============================================================
 
 const RIGI_META = {
-  actualizado: "2026-12-28",
+  actualizado: "2026-12-29",
   nota: "Montos de las resoluciones del Boletín Oficial. Cuando la resolución informa activos computables y total, se muestran ambos.",
   portal: "https://www.argentina.gob.ar/economia/rigi"
 };
@@ -80,6 +80,7 @@ const RIGI_SRC = {
   jujCNGR:   { t: "Gobierno de Jujuy – Jujuy avanza con un nuevo proyecto de litio que busca adherir al RIGI (CNGR, 30-mar-2026)", u: "https://prensa.jujuy.gob.ar/jujuy/jujuy-avanza-un-nuevo-proyecto-litio-que-busca-adherir-al-rigi-n123117" },
   celRIGI:   { t: "Challenger Gold – Comunicado a la ASX «Hualilan Development Advances with Clear Funding Pathway» (4-dic-2026): solicitud de adhesión al RIGI de Hualilán", u: "https://www.marketindex.com.au/asx/cel/announcements/hualilan-development-advances-with-clear-funding-pathway-6A1358898" },
   ngexRIGI:  { t: "NGEx Minerals – Resumen de sustentabilidad 2025: solicitud RIGI completada en abr-2026 (14-may-2026)", u: "https://ngexminerals.com/news/ngex-releases-2025-sustainability-summary-122811/" },
+  oldRIGI:   { t: "Oldelval – Comunicado «Oldelval obtuvo la aprobación del RIGI para Duplicar Norte, una inversión estratégica de USD 382 millones» (28-dic-2026)", u: "https://www.oldelval.com/oldelval-obtuvo-la-aprobacion-del-rigi-para-duplicar-norte-una-inversion-estrategica-de-usd-382-millones/" },
   oldProsp26:{ t: "Oldelval – Actualización del prospecto 2026 (29-jun-2026): proyecto Duplicar Norte y solicitud RIGI", u: "https://www.oldelval.com/wp-content/uploads/2026/07/2026-06-29-Actualizacion-Prospecto-2026.pdf" },
   ypfLLL:    { t: "YPF – Presentación a inversores del 2T 2026 (ago-2026): proyecto LLL Oil", u: "https://investors.ypf.com/documents/presentaciones/YPF%20-%20Investor%20Presentation%202Q26.pdf" },
   vistQ3tr:  { t: "Vista Energy – Conferencia de resultados del 3T 2026 (transcripción, 29-oct-2026): solicitud RIGI de Bandurria Norte", u: "https://www.fool.com/earnings/call-transcripts/2026/10/29/vista-energy-vist-q3-2026-earnings-call-transcript/" },
@@ -153,10 +154,10 @@ const RIGI = {
   "og-cd": { st:"presentado", vpu:"Pan American Energy", total:1200,
     cap:"Recuperación terciaria con polímeros en Cerro Dragón: 22 plantas de inyección nuevas, 100 pozos nuevos (productores e inyectores) y 600 pozos a intervenir, para sumar 46 millones de barriles de petróleo y 30 BCF de gas, con un pico de más de 16.600 bbl/d adicionales. Primer proyecto de petróleo convencional presentado al régimen; anuncio del 1-oct-2026, sin resolución todavía",
     verif:"empresa", src:["chuPAE"] },
-  "ln-dupn": { st:"presentado", vpu:"Oleoductos del Valle S.A. – Sucursal Dedicada", tipo:"Ampliación de proyecto preexistente",
+  "ln-dupn": { st:"en_evaluacion", vpu:"Oleoductos del Valle S.A. – Sucursal Dedicada", tipo:"Ampliación de proyecto preexistente",
     total:382, comp:362.8,
-    cap:"Duplicar Norte: oleoducto nuevo de 24\" y ≈ 207 km entre Puesto Hernández y Allen, que suma 35.000 m³/d (≈ 220.000 bbl/d) de transporte. Solicitud presentada el 3-mar-2026; según el prospecto de jun-2026 estaba pendiente de resolución",
-    verif:"empresa", src:["oldProsp26"] },
+    cap:"Duplicar Norte: oleoducto nuevo de 24\" y ≈ 207 km hasta la cabecera Allen (Río Negro), que suma 35.000 m³/d (≈ 220.000 bbl/d) de transporte; 87% de la inversión con proveedores locales y puesta en marcha prevista en el 1T 2027. Solicitud presentada el 3-mar-2026; Oldelval informó el 28-dic-2026 que el Gobierno Nacional aprobó la adhesión. Al 29-dic-2026 la resolución todavía no salió en el Boletín Oficial (los montos computables y plazos se cargarán con ella)",
+    verif:"empresa", src:["oldProsp26","oldRIGI"] },
 
   // ---------------- MINERÍA · LITIO ----------------
   "mi-3q": { st:"aprobado", res:"1153/2026", bo:"2026-07-29", vpu:"Liex S.A. – Sucursal dedicada",
