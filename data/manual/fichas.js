@@ -60,7 +60,7 @@ const TEC = {
     met:"Convencional, cuenca del Golfo San Jorge: miles de pozos verticales con recuperación secundaria (inyección de agua para empujar el crudo) y pilotos de recuperación terciaria con polímeros.",
     proc:["Pozos verticales con bombeo mecánico","Inyección de agua en capas productoras","Baterías y planta de tratamiento","Oleoducto a terminal Caleta Córdova","Exportación o refinerías locales"],
     prod:"Crudo Escalante: mediano-pesado (~24° API), muy demandado por refinerías de Asia y EE.UU.",
-    nums:[["Petróleo (oct-2026)","64.573 bbl/d: 55.573 en Chubut y 9.000 en Santa Cruz, 7,9% menos que un año antes","paOctCD"],["Gas (ago-2026)","4,76 MMm³/d, sumando la parte de Chubut y la de Santa Cruz","cap4"],["Ranking","4ª área petrolera del país y primera convencional (ago-2026)","cap4"],["Operador","Pan American Energy","seConc"],["Proyecto RIGI (solicitud)","US$ 1.200 M en recuperación terciaria: 22 plantas de polímeros, 100 pozos nuevos y 600 a intervenir","chuPAE"],["Producción adicional prevista","46 millones de barriles de petróleo y 30 BCF de gas; pico de más de 16.600 bbl/d","chuPAE"]],
+    nums:[["Petróleo (oct-2026)","64.573 bbl/d: 55.573 en Chubut y 9.000 en Santa Cruz, 7,9% menos que un año antes","paOctCD"],["Gas (sep-2026)","≈ 4,7 MMm³/d, sumando la parte de Chubut y la de Santa Cruz","paSep"],["Ranking","4ª área petrolera del país y primera convencional (ago-2026)","cap4"],["Operador","Pan American Energy","seConc"],["Proyecto RIGI (solicitud)","US$ 1.200 M en recuperación terciaria: 22 plantas de polímeros, 100 pozos nuevos y 600 a intervenir","chuPAE"],["Producción adicional prevista","46 millones de barriles de petróleo y 30 BCF de gas; pico de más de 16.600 bbl/d","chuPAE"]],
     hitos:[["1-oct-2026","PAE informa la solicitud de adhesión al RIGI para la recuperación terciaria"]],
     nota:"Es el mayor yacimiento convencional del país; produce más del 90% de su crudo sin fractura.", src:["cap4","seConc","chuPAE"]
   },
@@ -98,7 +98,7 @@ const TEC = {
     met:"Planta fraccionadora: separa los líquidos que llegan por el poliducto en productos puros.",
     proc:["Recepción de NGL","Torres de fraccionamiento","Etano → Dow (petroquímica)","Propano, butano y gasolina → buques de exportación"],
     prod:"Etano, propano, butano y gasolina natural",
-    nums:[["Nuevo tren (2026)","+2.500 t/día, inversión ~US$ 250 M","mega"],["Techo previsto","7.000–7.200 t/día","mega"],["Destino del volumen nuevo","80% exportación · 20% mercado interno (etano)","mega"]],
+    nums:[["Nuevo tren (inaugurado en jun-2026)","+2.500 t/día previstas","mega"],["Inversión del tren nuevo","US$ 260 M; suma hasta 50% de producción de líquidos","megaIna"],["Techo previsto","7.000–7.200 t/día","mega"],["Destino del volumen nuevo","80% exportación · 20% mercado interno (etano)","mega"]],
     src:["mega"]
   },
   "og-cerri": {
@@ -193,8 +193,8 @@ const TEC = {
     met:"Salmuera procesada en pozas de evaporación, en el Salar de Laguna Verde (más de 4.300 m de altura).",
     proc:["Pozos de salmuera","Pozas de evaporación","Planta de carbonato"],
     prod:"Carbonato de litio",
-    nums:[["Fase 1","20.000 t/año","tresQ"],["Fase 2","30.000 t/año","tresQ"],["Fase 3","50.000 t/año","tresQ"],["Vida útil","Hasta 2043","tresQ"]],
-    src:["tresQ"]
+    nums:[["Fase 1","20.000 t/año","tresQ"],["Fase 2","30.000 t/año","tresQ"],["Fase 3","50.000 t/año","tresQ"],["Vida útil","Hasta 2043","tresQ"],["Estado","En producción: Zijin informó en el 3T 2026 que sigue subiendo de ritmo. No publica las toneladas de esta mina por separado","zijQ3"]],
+    src:["tresQ","zijQ3"]
   },
   "mi-sal-de-oro": {
     met:"Salmuera del Salar del Hombre Muerto con pozas de evaporación. La conversión se hace en dos plantas: fosfato de litio en el salar e hidróxido en Güemes (Salta).",
@@ -293,8 +293,8 @@ const TEC = {
   "ln-dup": { met:"Oleoducto troncal de crudo, de la cuenca Neuquina a la costa atlántica; el crudo se impulsa con estaciones de bombeo y se almacena en cabecera (Allen) y en destino (Puerto Rosales).",
     proc:["Recepción de crudo de los yacimientos en Allen (Río Negro)","Estaciones de bombeo (Chichinales, Zorrilla, Río Colorado, Salitral y otras)","Oleoducto troncal y paralelo Duplicar (525 km)","Entrega en Puerto Rosales a refinerías y a la terminal de exportación"],
     prod:"Petróleo crudo Medanito",
-    nums:[["Capacidad con Duplicar Plus","86.000 m³/d (≈ 540.000 bbl/d)","oldDup"],["Capacidad previa","36.000 m³/d","oldDup"],["Nuevo ducto","525 km, de los cuales 455 km en 24 pulgadas","oldDup"],["Inversión de Duplicar","US$ 1.200 M, 79% financiado con contratos ship-or-pay a 15 años","oldDup"],["Concesión","Prorrogada hasta 2037 (Res. 643/22)","oldDup"]],
-    hitos:[["sep-2022","Inicio de obra de Duplicar"],["oct-2023","Primer hito: +20.000 bbl/d"],["2025","Habilitación completa prevista por la empresa"]],
+    nums:[["Capacidad con Duplicar Plus","86.000 m³/d (≈ 540.000 bbl/d)","oldDup"],["Capacidad previa","36.000 m³/d","oldDup"],["Nuevo ducto","525 km, de los cuales 455 km en 24 pulgadas","oldDup"],["Inversión de Duplicar","US$ 1.400 M","oldIna"],["Financiamiento","79% con contratos ship-or-pay a 15 años","oldDup"],["Concesión","Prorrogada hasta 2037 (Res. 643/22)","oldDup"]],
+    hitos:[["sep-2022","Inicio de obra de Duplicar"],["oct-2023","Primer hito: +20.000 bbl/d"],["4-abr-2025","Inauguración, con la obra terminada: la capacidad pasa de 225.000 a 540.000 bbl/d"]],
     src:["oldDup"] },
   "og-pr": { met:"Terminal marítima de almacenaje y carga de crudo con monoboyas en aguas profundas, alimentada por los oleoductos de Oldelval.",
     proc:["Recepción de crudo por oleoducto","Tanques de almacenaje","Bombeo a monoboyas (Punta Ancla y Punta Cigüeña)","Carga de buques tanque para cabotaje y exportación"],

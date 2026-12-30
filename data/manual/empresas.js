@@ -7,7 +7,7 @@ const EMP = {
   chevron:   { n: "Chevron", tipo: "Cotiza", t: [["NYSE","CVX"]], pqo:{t:"24.381 bbl/d de petróleo operado en El Trapial Este (ago-2026).", s:"cap4"}, w: "https://www.chevron.com" },
   geopark:   { n: "GeoPark", tipo: "Cotiza", t: [["NYSE","GPRK"]], w: "https://www.geo-park.com" },
   vista:     { n: "Vista Energy", tipo: "Cotiza", t: [["NYSE","VIST"],["BYMA","VIST"]], ceo: "Miguel Galuccio", pqo:{t:"81.531 bbl/d de petróleo operado en Argentina (ago-2026). La cifra de la compañía incluye participaciones no operadas.", s:"cap4"}, w: "https://vistaenergy.com",
-    pq: { act:{t:"169.023 boe/d en el 3T 2026 (+33% interanual), de los cuales 147.126 bbl/d son petróleo.", s:"vist3T"}, meta:{t:"Guía 2026: 158.000 boe/d promedio; 170.000 boe/d previstos para el 4T 2026.", s:"vist2T"}, bar:[169,170,"mil boe/d"] } },
+    pq: { act:{t:"169.023 boe/d en el 3T 2026 (+33% interanual), de los cuales 147.126 bbl/d son petróleo.", s:"vist3T"}, meta:{t:"185.000 boe/d promedio en 2027, guía que la empresa ratificó en octubre.", s:"vist3Tc"}, bar:[169,185,"mil boe/d"] } },
   tecpetrol: { n: "Tecpetrol (Grupo Techint)", tipo: "Privada", t: [], ceo: "Ricardo Markous", pqo:{t:"22,82 MMm³/d de gas y 22.574 bbl/d de petróleo operados (ago-2026).", s:"cap4"}, w: "https://www.tecpetrol.com" },
   total:     { n: "TotalEnergies", tipo: "Cotiza", t: [["EPA","TTE"],["NYSE","TTE"]], pqo:{t:"35,32 MMm³/d de gas operados (ago-2026): el mayor operador de gas del país.", s:"cap4"}, w: "https://totalenergies.com" },
   pae:       { n: "Pan American Energy", tipo: "Privada", t: [], ceo: "Marcos Bulgheroni", pqo:{t:"104.314 bbl/d de petróleo y 17,10 MMm³/d de gas operados (ago-2026).", s:"cap4"}, w: "https://www.pan-energy.com" },

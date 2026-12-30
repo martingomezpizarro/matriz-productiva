@@ -239,4 +239,8 @@ Object.assign(SRC, {
   celASX26:{ t:"Challenger Gold – Prefactibilidad de Hualilán (ASX, 18-may-2026)", u:"https://announcements.asx.com.au/asxpdf/20260518/pdf/06zpms1stxbw15.pdf" },
   frdPR26: { t:"Fredonia Mining – Resultados de la PEA de El Dorado Monserrat (31-ago-2026)", u:"https://www.taiwannews.com.tw/news/6431100" },
   gprkAcq: { t:"GeoPark – Comunicado: cierre de la compra de Loma Jarillosa Este y Puesto Silva Oeste a Pluspetrol (16-oct-2025)", u:"https://www.geo-park.com/press_releases/geopark-completes-acquisition-in-vaca-muerta-and-initiates-operatorship-of-two-high-quality-blocks/" },
+  vist3Tc: { t:"Vista Energy – Conferencia de resultados del 3T 2026 (transcripción vía The Motley Fool, 29-oct-2026)", u:"https://www.fool.com/earnings/call-transcripts/2026/10/29/vista-energy-vist-q3-2026-earnings-call-transcript/" },
+  megaIna: { t:"Compañía Mega – Inauguración del tren de fraccionamiento de Bahía Blanca (vía Infobae, 5-jun-2026)", u:"https://www.infobae.com/economia/2026/06/05/ypf-petrobras-y-dow-realizaron-una-inversion-de-usd-260-millones-para-potenciar-el-crecimiento-en-vaca-muerta/" },
+  oldIna:  { t:"Oldelval – Inauguración del Proyecto Duplicar (comunicado del 31-mar-2025)", u:"https://www.oldelval.com/oldelval-inaugura-el-proyecto-duplicar/" },
+  zijQ3:   { t:"Zijin Mining – Informe del 3T 2026 (23-oct-2026)", u:"https://www.zijinmining.com/upload/file/2026/10/23/064a5e4ea6744257958ea250d150aa82.pdf" },
 });
