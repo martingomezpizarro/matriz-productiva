@@ -25,7 +25,7 @@
 // ============================================================
 
 const RIGI_META = {
-  actualizado: "2026-12-30",
+  actualizado: "2026-12-31",
   nota: "Montos de las resoluciones del Boletín Oficial. Cuando la resolución informa activos computables y total, se muestran ambos.",
   portal: "https://www.argentina.gob.ar/economia/rigi"
 };
@@ -156,7 +156,7 @@ const RIGI = {
     verif:"empresa", src:["chuPAE"] },
   "ln-dupn": { st:"en_evaluacion", vpu:"Oleoductos del Valle S.A. – Sucursal Dedicada", tipo:"Ampliación de proyecto preexistente",
     total:382, comp:362.8,
-    cap:"Duplicar Norte: oleoducto nuevo de 24\" y ≈ 207 km hasta la cabecera Allen (Río Negro), que suma 35.000 m³/d (≈ 220.000 bbl/d) de transporte; 87% de la inversión con proveedores locales y puesta en marcha prevista en el 1T 2027. Solicitud presentada el 3-mar-2026; Oldelval informó el 28-dic-2026 que el Gobierno Nacional aprobó la adhesión. Al 30-dic-2026 la resolución todavía no salió en el Boletín Oficial (los montos computables y plazos se cargarán con ella)",
+    cap:"Duplicar Norte: oleoducto nuevo de 24\" y ≈ 207 km hasta la cabecera Allen (Río Negro), que suma 35.000 m³/d (≈ 220.000 bbl/d) de transporte; 87% de la inversión con proveedores locales y puesta en marcha prevista en el 1T 2027. Solicitud presentada el 3-mar-2026; Oldelval informó el 28-dic-2026 que el Gobierno Nacional aprobó la adhesión. Al 31-dic-2026 la resolución todavía no salió en el Boletín Oficial (los montos computables y plazos se cargarán con ella)",
     verif:"empresa", src:["oldProsp26","oldRIGI"] },
 
   // ---------------- MINERÍA · LITIO ----------------
